@@ -1257,6 +1257,46 @@ img,svg{display:block;max-width:100%}
   .dock-btn .di{font-size:21px}
   #enter-pill{bottom:calc(110px + env(safe-area-inset-bottom))}
 }
+/* ============================================================
+   캐롤 미니 플레이어 (YouTube 연속 재생 · 폴백)
+   ============================================================ */
+#carol-mini{
+  position:absolute;right:calc(12px + env(safe-area-inset-right));
+  top:calc(56px + env(safe-area-inset-top));
+  width:172px;border-radius:14px;overflow:hidden;display:none;
+  background:rgba(9,15,28,.88);border:1px solid var(--line);
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+#carol-mini.on{display:block}
+#carol-mini.playing{border-color:#2f6b52}
+.cm-head{display:flex;align-items:center;gap:4px;padding:5px 6px 5px 8px}
+.cm-dot{width:6px;height:6px;border-radius:50%;background:#5b6b8c;flex:0 0 auto;transition:background .2s ease,box-shadow .2s ease}
+#carol-mini.playing .cm-dot{background:var(--green);box-shadow:0 0 8px rgba(74,222,128,.9)}
+.cm-tt{flex:1 1 auto;min-width:0;font-size:9.5px;font-weight:800;color:#cfe0ff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.1px}
+.cm-btn{width:19px;height:19px;flex:0 0 auto;border-radius:6px;border:0;padding:0;
+  background:rgba(255,255,255,.09);color:#dbe6ff;font-size:10px;line-height:1;
+  display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.cm-btn:hover{background:rgba(255,255,255,.18)}
+.cm-btn:active{transform:scale(.94)}
+.cm-body{position:relative;height:97px;overflow:hidden;background:#0a1224;border-top:1px solid rgba(255,255,255,.06)}
+#carol-mini.fold .cm-body{height:0;border-top:0}
+#carol-mini.slim .cm-body{display:none}
+.cm-frame{position:absolute;left:0;top:0;width:172px;height:97px}
+.cm-frame iframe{width:100%;height:100%;border:0;display:block}
+.cm-play{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;place-items:center;
+  background:rgba(6,10,20,.55);color:#fff;font-size:22px;-webkit-tap-highlight-color:transparent}
+#carol-mini.tap .cm-play{display:grid}
+#carol-mini.tap .cm-body{height:97px;border-top:1px solid rgba(255,255,255,.06)}
+@media (max-width:620px){
+  #carol-mini{width:136px;top:calc(52px + env(safe-area-inset-top))}
+  .cm-body,.cm-frame,#carol-mini.tap .cm-body{height:77px}
+  .cm-frame{width:136px}
+  .cm-tt{font-size:9px}
+  .cm-btn{width:18px;height:18px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
@@ -1291,6 +1331,20 @@ img,svg{display:block;max-width:100%}
         <span class="avatar" id="me-avatar">?</span>
         <span class="lbl" id="me-nick">닉네임</span>
       </button>
+    </div>
+  </div>
+
+  <!-- 🎵 캐롤 미니 플레이어 — 유튜브 연속 재생, 막히면 carol.mp3 로 자동 전환 -->
+  <div id="carol-mini" aria-label="캐롤 BGM 플레이어">
+    <div class="cm-head">
+      <span class="cm-dot" aria-hidden="true"></span>
+      <span class="cm-tt" id="cm-title">🎵 캐롤</span>
+      <button class="cm-btn" type="button" data-act="carol-next" id="cm-next" title="다음 곡" aria-label="다음 곡">⏭</button>
+      <button class="cm-btn" type="button" data-act="carol-fold" id="cm-fold" title="접기" aria-label="접기">▾</button>
+    </div>
+    <div class="cm-body" id="cm-body">
+      <div class="cm-frame"><div id="yt-host"></div></div>
+      <button class="cm-play" type="button" data-act="carol-play" id="cm-play" title="캐롤 재생" aria-label="캐롤 재생">▶</button>
     </div>
   </div>
 
@@ -8685,10 +8739,34 @@ function submitWho() {
 }
 
 /* ==========================================================================
-   13. BGM — 크리스마스 캐롤 (Web Audio, 외부 파일 없음)
+   13. BGM — 크리스마스 캐롤 (유튜브 연속 재생 + carol.mp3 + 8비트 합성음 폴백)
+   --------------------------------------------------------------------------
+   · 입장/첫 터치 제스처에서 시작 (브라우저 자동재생 정책)
+   · 곡이 끝나면(ENDED) 다음 곡으로 자동 연결, ⏭️ 로 직접 넘길 수도 있어요
+   · 유튜브가 막히면(150/153 · 인앱브라우저 · 광고차단) carol.mp3 → 합성음
    ========================================================================== */
 const BGM = { ctx: null, master: null, on: false, timer: null, ev: [], total: 0, i: 0, start: 0, tempo: 104 };
 const BGM_LS = 'oni_carol_off';
+
+/* 퍼가기(임베드) 허용이 확인된 캐롤 — 믹스 먼저, 그다음 팝 히트곡 */
+const CAROL_TRACKS = [
+  { id: 'e7BYosD-p3A', t: '크리스마스 팝 캐롤 3시간' },
+  { id: 'yXQViqx6GMY', t: 'All I Want For Christmas Is You' },
+  { id: 'nlR0MkrRklg', t: 'Santa Tell Me' },
+  { id: 'E8gmARGvPlI', t: 'Last Christmas' },
+  { id: '0bhsXykXxfg', t: "It's Beginning to Look a Lot Like Christmas" },
+  { id: 'EM2Fnp_qnE8', t: 'Underneath the Tree' },
+  { id: 'LUjn3RpkcKY', t: 'Mistletoe' },
+  { id: 'TFsZy9t-qDc', t: "Rockin' Around the Christmas Tree" },
+  { id: 'BfGyG-Dy6o0', t: '크리스마스 팝송 2시간' },
+  { id: '9dS6LVifW84', t: 'Top Christmas Songs 2시간' }
+];
+const CAROL_AUDIO_SRC = 'carol.mp3';
+const CAROL = {
+  on: false, src: 'none', i: 0, errs: 0, dead: {}, log: [], cbs: [],
+  yt: null, api: 0, apiScript: 0, audio: null, audioDead: false,
+  watch: 0, fadeT: 0, fold: false
+};
 
 const CAROL_MELODY = (function () {
   /* [midi, beats] — 0 은 쉼표. 징글벨 + We Wish You a Merry Christmas */
@@ -8794,7 +8872,7 @@ function unlockAudioCtx(ctx) {
 }
 const BGM_VOL = 0.9;        /* 최종 볼륨 — 폰 스피커에서도 또렷하게 */
 const BGM_FADE = 0.25;      /* 페이드인 0.25초 — 누르자마자 들리게 */
-function startBGM() {
+function synthStart() {
   try {
     if (!BGM.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -8830,7 +8908,7 @@ function startBGM() {
     return false;
   }
 }
-function stopBGM() {
+function synthStop() {
   BGM.on = false;
   if (BGM.timer) { clearInterval(BGM.timer); BGM.timer = null; }
   if (BGM.ctx && BGM.master) {
@@ -8843,17 +8921,308 @@ function stopBGM() {
   }
   renderBgmBtn();
 }
+/* ---------- 캐롤 컨트롤러 (유튜브 → mp3 → 합성음) ---------- */
+function carolLog(s) {
+  CAROL.log.push(String(s));
+  if (CAROL.log.length > 24) CAROL.log.shift();
+}
+function carolTrack() { return CAROL_TRACKS[CAROL.i % CAROL_TRACKS.length]; }
+function carolAllDead() {
+  for (let k = 0; k < CAROL_TRACKS.length; k++) { if (!CAROL.dead[CAROL_TRACKS[k].id]) return false; }
+  return true;
+}
+function carolMiniEl() { return $('#carol-mini'); }
+function carolCls(name, on) {
+  const m = carolMiniEl();
+  if (m) m.classList.toggle(name, !!on);
+}
+function carolTitleText() {
+  const t = $('#cm-title');
+  if (!t) return;
+  let txt = '🎵 캐롤';
+  if (CAROL.src === 'yt') txt = '🎵 ' + carolTrack().t;
+  else if (CAROL.src === 'ytwait') txt = '🎵 연결 중…';
+  else if (CAROL.src === 'mp3') txt = '🎵 캐롤 (음원)';
+  else if (CAROL.src === 'synth') txt = '🎵 캐롤 (8비트)';
+  if (t.textContent !== txt) t.textContent = txt;
+}
+function carolSetFold(f) {
+  CAROL.fold = !!f;
+  carolCls('fold', CAROL.fold);
+  const b = $('#cm-fold');
+  if (b) {
+    b.textContent = CAROL.fold ? '▸' : '▾';
+    b.title = CAROL.fold ? '펼치기' : '접기';
+    b.setAttribute('aria-label', b.title);
+  }
+}
+
+/* 유튜브 IFrame API 로더 — 늦게 붙어도 콜백을 모았다가 한 번에 */
+function carolApi(cb) {
+  if (window.YT && window.YT.Player) { cb(true); return; }
+  CAROL.cbs.push(cb);
+  if (CAROL.api === 1) return;
+  CAROL.api = 1;
+  if (!CAROL.apiScript) {
+    CAROL.apiScript = 1;
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.async = true;
+    s.onerror = function () { carolLog('api:script-error'); carolFlushApi(false); };
+    document.head.appendChild(s);
+  }
+  const t0 = Date.now();
+  const iv = setInterval(function () {
+    if (window.YT && window.YT.Player) { clearInterval(iv); carolFlushApi(true); }
+    else if (Date.now() - t0 > 8000) { clearInterval(iv); CAROL.api = 2; carolFlushApi(false); }
+  }, 140);
+}
+function carolFlushApi(ok) {
+  CAROL.api = ok ? 3 : 2;
+  const cbs = CAROL.cbs.slice();
+  CAROL.cbs = [];
+  cbs.forEach(function (f) { try { f(!!ok); } catch (e) { /* 무시 */ } });
+}
+window.onYouTubeIframeAPIReady = function () {
+  if (window.YT && window.YT.Player) carolFlushApi(true);
+};
+
+function carolEnsurePlayer() {
+  if (CAROL.yt) { carolYtLoad(); return; }
+  const host = document.getElementById('yt-host');
+  if (!host) { carolUseAudio('no-host'); return; }
+  try {
+    CAROL.yt = new window.YT.Player(host, {
+      width: 344,
+      height: 194,
+      videoId: carolTrack().id,
+      playerVars: {
+        autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, rel: 0,
+        playsinline: 1, modestbranding: 1, iv_load_policy: 3,
+        origin: (location.protocol.indexOf('http') === 0 ? location.origin : '')
+      },
+      events: { onReady: carolYtReady, onStateChange: carolYtState, onError: carolYtError }
+    });
+  } catch (e) {
+    carolLog('yt:create-fail');
+    carolUseAudio('create');
+  }
+}
+function carolYtReady() {
+  carolLog('yt:ready');
+  if (!CAROL.on) return;
+  try { CAROL.yt.setVolume(78); CAROL.yt.unMute(); } catch (e) { /* 무시 */ }
+  carolYtPlay();
+}
+function carolYtPlay() {
+  if (!CAROL.yt) return;
+  try {
+    CAROL.yt.setVolume(78);
+    CAROL.yt.unMute();
+    CAROL.yt.playVideo();
+  } catch (e) { carolLog('yt:play-fail'); }
+}
+function carolYtLoad() {
+  CAROL.src = 'ytwait';
+  carolCls('slim', false);
+  carolTitleText();
+  if (!CAROL.yt) { carolEnsurePlayer(); return; }
+  try {
+    if (CAROL.yt.loadVideoById) CAROL.yt.loadVideoById(carolTrack().id);
+    else if (CAROL.yt.cueVideoById) CAROL.yt.cueVideoById(carolTrack().id);
+  } catch (e) { carolLog('yt:load-fail'); }
+  carolYtPlay();
+  carolWatchdog(6000);
+}
+function carolWatchdog(ms) {
+  clearTimeout(CAROL.watch);
+  CAROL.watch = setTimeout(function () {
+    if (!CAROL.on) return;
+    if (CAROL.src !== 'ytwait') return;
+    carolLog('yt:stalled');
+    carolCls('tap', true);      /* ▶ 한 번 탭하면 유튜브로 다시 시도 */
+    carolUseAudio('stalled');
+  }, ms);
+}
+function carolYtState(ev) {
+  const st = ev && ev.data;
+  if (st === 1) {                    /* 재생 중 */
+    CAROL.src = 'yt';
+    CAROL.errs = 0;
+    clearTimeout(CAROL.watch);
+    carolCls('tap', false);
+    carolCls('slim', false);
+    carolFadeAudio(0, 450);
+    setTimeout(function () {
+      if (CAROL.src === 'yt' && CAROL.audio && !CAROL.audio.paused) {
+        try { CAROL.audio.pause(); } catch (e) { /* 무시 */ }
+      }
+    }, 620);
+    if (BGM.on) synthStop();
+    renderBgmBtn();
+  } else if (st === 0) {             /* 곡 끝 → 다음 곡 */
+    carolNext();
+  }
+}
+function carolYtError(ev) {
+  const code = ev && ev.data;
+  carolLog('yt:err:' + code + ':' + carolTrack().id);
+  CAROL.dead[carolTrack().id] = true;
+  CAROL.errs++;
+  if (carolAllDead() || CAROL.errs >= 3) { carolUseAudio('err' + code); return; }
+  carolNext();
+}
+
+/* ---- carol.mp3 (같은 폴더에 함께 업로드) ---- */
+function carolAudioArm() {
+  try {
+    if (!CAROL.audio) {
+      const a = new Audio();
+      a.src = CAROL_AUDIO_SRC;
+      a.loop = true;
+      a.preload = 'auto';
+      a.volume = 0;                 /* 제스처 안에서 잠금만 풀어 둔다 */
+      a.addEventListener('error', function () {
+        CAROL.audioDead = true;
+        carolLog('mp3:error');
+        if (CAROL.on && CAROL.src !== 'yt') carolUseSynth();
+      });
+      a.addEventListener('stalled', function () { /* 무시 */ });
+      CAROL.audio = a;
+    }
+    const p = CAROL.audio.play();
+    if (p && p.catch) p.catch(function () { carolLog('mp3:arm-blocked'); });
+  } catch (e) { carolLog('mp3:arm-fail'); }
+}
+function carolFadeAudio(target, ms) {
+  const a = CAROL.audio;
+  if (!a) return;
+  const from = a.volume, t0 = Date.now();
+  if (CAROL.fadeT) clearInterval(CAROL.fadeT);
+  CAROL.fadeT = setInterval(function () {
+    if (!CAROL.audio) { clearInterval(CAROL.fadeT); CAROL.fadeT = 0; return; }
+    const k = Math.min(1, (Date.now() - t0) / Math.max(1, ms));
+    try { CAROL.audio.volume = Math.max(0, Math.min(1, from + (target - from) * k)); } catch (e) { /* 무시 */ }
+    if (k >= 1) { clearInterval(CAROL.fadeT); CAROL.fadeT = 0; }
+  }, 40);
+}
+function carolUseAudio(reason) {
+  if (!CAROL.on) return;
+  carolLog('fallback:' + reason);
+  if (!CAROL.audio || CAROL.audioDead) { carolUseSynth(); return; }
+  CAROL.src = 'mp3';
+  carolCls('slim', true);
+  carolTitleText();
+  const a = CAROL.audio;
+  try { a.loop = true; a.currentTime = 0; } catch (e) { /* 무시 */ }
+  const p = a.play();
+  if (p && p.catch) p.catch(function () { carolLog('mp3:blocked'); carolUseSynth(); });
+  carolFadeAudio(0.85, 620);
+  renderBgmBtn();
+  setTimeout(function () {
+    if (!CAROL.on || CAROL.src !== 'mp3') return;
+    if (CAROL.audio && CAROL.audio.paused) carolUseSynth();
+  }, 1800);
+}
+function carolUseSynth() {
+  if (!CAROL.on) return;
+  CAROL.src = 'synth';
+  carolLog('synth');
+  if (CAROL.audio) { try { CAROL.audio.pause(); CAROL.audio.volume = 0; } catch (e) { /* 무시 */ } }
+  if (CAROL.yt) { try { CAROL.yt.pauseVideo(); } catch (e) { /* 무시 */ } }
+  carolCls('slim', true);
+  carolTitleText();
+  if (!synthStart()) carolLog('synth:fail');
+  renderBgmBtn();
+}
+
+/* ---- 공개 컨트롤 ---- */
+function carolNext() {
+  if (!CAROL.on) return;
+  if (carolAllDead()) { carolUseAudio('all-dead'); return; }
+  let guard = 0;
+  do {
+    CAROL.i = (CAROL.i + 1) % CAROL_TRACKS.length;
+    guard++;
+  } while (CAROL.dead[carolTrack().id] && guard <= CAROL_TRACKS.length + 1);
+  carolLog('next:' + carolTrack().id);
+  carolCls('tap', false);
+  if (CAROL.yt) carolYtLoad();
+  else carolStartYT();
+  renderBgmBtn();
+}
+function carolStartYT() {
+  if (!CAROL.on) return;
+  CAROL.src = 'ytwait';
+  carolTitleText();
+  carolWatchdog(8000);
+  carolApi(function (ok) {
+    if (!CAROL.on) return;
+    if (!ok) { carolLog('api:fail'); carolUseAudio('api'); return; }
+    carolEnsurePlayer();
+  });
+}
+function carolTapPlay() {
+  carolCls('tap', false);
+  if (!CAROL.on) { AUDIO_ARMED = true; startBGM(); return; }
+  AUDIO_ARMED = true;
+  CAROL.errs = 0;
+  if (CAROL.yt) carolYtLoad();
+  else carolStartYT();
+  renderBgmBtn();
+}
+function carolNudge() {
+  /* 제스처마다: 유튜브가 멈춰 있으면 다시 재생 + 소리 확보 */
+  if (!CAROL.on || !CAROL.yt || !CAROL.yt.getPlayerState) return;
+  try {
+    const st = CAROL.yt.getPlayerState();
+    if (st === 1) { CAROL.yt.setVolume(78); CAROL.yt.unMute(); }
+    else if (st === 2 || st === 5 || st === -1) {
+      CAROL.yt.setVolume(78);
+      CAROL.yt.unMute();
+      CAROL.yt.playVideo();
+    }
+  } catch (e) { /* 무시 */ }
+}
+
 function renderBgmBtn() {
   const b = $('#bgm-btn');
   if (!b) return;
-  b.setAttribute('aria-pressed', BGM.on ? 'true' : 'false');
-  b.title = BGM.on ? '크리스마스 캐롤 BGM 끄기' : '크리스마스 캐롤 BGM 켜기';
+  b.setAttribute('aria-pressed', CAROL.on ? 'true' : 'false');
+  b.title = CAROL.on ? '캐롤 BGM 끄기' : '캐롤 BGM 켜기';
   const i = $('#bgm-ico');
-  if (i) i.textContent = BGM.on ? '🔊' : '🔇';
-  b.classList.toggle('live', BGM.on);
+  if (i) i.textContent = CAROL.on ? '🔊' : '🔇';
+  b.classList.toggle('live', CAROL.on);
+  carolCls('playing', CAROL.on && (CAROL.src === 'yt' || CAROL.src === 'mp3' || CAROL.src === 'synth'));
+  carolTitleText();
+}
+function startBGM() {
+  if (CAROL.on) return true;
+  CAROL.on = true;
+  CAROL.errs = 0;
+  AUDIO_ARMED = true;
+  carolCls('on', true);
+  carolSetFold(CAROL.fold);
+  carolAudioArm();          /* 제스처 안에서 mp3 잠금 해제(무음) */
+  renderBgmBtn();
+  carolStartYT();
+  return true;
+}
+function stopBGM() {
+  CAROL.on = false;
+  clearTimeout(CAROL.watch);
+  carolCls('on', false);
+  carolCls('tap', false);
+  carolCls('slim', false);
+  carolCls('playing', false);
+  if (CAROL.yt && CAROL.yt.pauseVideo) { try { CAROL.yt.pauseVideo(); } catch (e) { /* 무시 */ } }
+  if (CAROL.audio) { try { CAROL.audio.pause(); CAROL.audio.volume = 0; } catch (e) { /* 무시 */ } }
+  if (BGM.on) synthStop();
+  CAROL.src = 'none';
+  renderBgmBtn();
 }
 function toggleBGM() {
-  if (BGM.on) { stopBGM(); writeLS(BGM_LS, '1'); }
+  if (CAROL.on) { stopBGM(); writeLS(BGM_LS, '1'); }
   else { const ok = startBGM(); writeLS(BGM_LS, ok ? '0' : '1'); }
 }
 const BGM_PREF_VER = 'oni_carol_pref_ver';
@@ -8868,15 +9237,34 @@ function migrateBgmPref() {
 let AUDIO_ARMED = false;
 function armAudio() {
   /* 이미 켜져 있으면: 브라우저가 잠근 오디오를 매 제스처마다 다시 깨운다 */
-  if (BGM.ctx) {
-    if (BGM.ctx.state === 'suspended' && BGM.ctx.resume) { try { BGM.ctx.resume(); } catch (e) { /* 무시 */ } }
-    if (BGM.on) { AUDIO_ARMED = true; return; }
+  if (BGM.ctx && BGM.ctx.state === 'suspended' && BGM.ctx.resume) {
+    try { BGM.ctx.resume(); } catch (e) { /* 무시 */ }
   }
+  if (CAROL.on) { AUDIO_ARMED = true; carolNudge(); return; }
   if (AUDIO_ARMED) return;
   AUDIO_ARMED = true;
   if (readLS(BGM_LS) === '1') { renderBgmBtn(); return; }
   if (!startBGM()) AUDIO_ARMED = false;   /* 실패하면 다음 터치에서 바로 다시 시도 */
 }
+/* 진단용 (테스트/문제 확인) */
+window.carolStatus = function () {
+  let st = null, vol = null, muted = null;
+  try {
+    if (CAROL.yt && CAROL.yt.getPlayerState) {
+      st = CAROL.yt.getPlayerState();
+      vol = CAROL.yt.getVolume ? CAROL.yt.getVolume() : null;
+      muted = CAROL.yt.isMuted ? CAROL.yt.isMuted() : null;
+    }
+  } catch (e) { /* 무시 */ }
+  return {
+    on: CAROL.on, src: CAROL.src, track: carolTrack().id, i: CAROL.i,
+    ytState: st, ytVol: vol, ytMuted: muted, errs: CAROL.errs,
+    dead: Object.keys(CAROL.dead),
+    audioPaused: CAROL.audio ? CAROL.audio.paused : null,
+    audioVol: CAROL.audio ? Math.round(CAROL.audio.volume * 100) / 100 : null,
+    synth: BGM.on, log: CAROL.log.slice(-12)
+  };
+};
 
 /* ==========================================================================
    14. 눈
@@ -9102,9 +9490,12 @@ function bindEvents() {
     else if (act === 'who') { openWho(); }
     else if (act === 'bgm') {
       AUDIO_ARMED = true;
-      if (BGM.on) { stopBGM(); writeLS(BGM_LS, '1'); }
+      if (CAROL.on) { stopBGM(); writeLS(BGM_LS, '1'); }
       else { const ok = startBGM(); writeLS(BGM_LS, ok ? '0' : '1'); }
     }
+    else if (act === 'carol-next') { AUDIO_ARMED = true; carolNext(); }
+    else if (act === 'carol-fold') { carolSetFold(!CAROL.fold); }
+    else if (act === 'carol-play') { carolTapPlay(); }
     else if (act === 'close-sheet') { closeSheet(); }
     else if (act === 'modal-close') { closeModal(); }
     else if (act === 'enter-near') { enterNear(); }
@@ -9347,15 +9738,15 @@ function bindEvents() {
     try { onWorldTap(e); } catch (err) { /* 무시 */ }
   });
 
-  /* 첫 터치/클릭에 캐롤 BGM 시작 (토글 버튼은 자기 상태로 처리) */
+  /* 첫 터치/클릭에 캐롤 BGM 시작 (토글 · 플레이어 버튼은 자기 상태로 처리) */
   document.addEventListener('pointerdown', function (e) {
     if (!e.isTrusted) return;
-    if (e.target && e.target.closest && e.target.closest('#bgm-btn')) return;
+    if (e.target && e.target.closest && e.target.closest('#bgm-btn, #carol-mini')) return;
     armAudio();
   }, true);
   /* 포인터 이벤트가 없는 예전 브라우저 대비 */
   document.addEventListener('touchstart', function (e) {
-    if (e.target && e.target.closest && e.target.closest('#bgm-btn')) return;
+    if (e.target && e.target.closest && e.target.closest('#bgm-btn, #carol-mini')) return;
     armAudio();
   }, { capture: true, passive: true });
 
@@ -9417,8 +9808,12 @@ function bindEvents() {
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
       if (BGM.on && BGM.ctx) { try { BGM.ctx.suspend(); } catch (e) { /* 무시 */ } }
+      if (CAROL.on && CAROL.yt && CAROL.src === 'yt') { try { CAROL.yt.pauseVideo(); } catch (e) { /* 무시 */ } }
     } else {
       if (BGM.on && BGM.ctx) { try { BGM.ctx.resume(); } catch (e) { /* 무시 */ } }
+      if (CAROL.on && CAROL.yt && CAROL.src === 'yt') {
+        try { CAROL.yt.setVolume(78); CAROL.yt.unMute(); CAROL.yt.playVideo(); } catch (e) { /* 무시 */ }
+      }
       if (LIVE && state.sheet !== 'edit') {
         Store.reload().then(function () { renderAll(); }).catch(function () { /* 무시 */ });
       }

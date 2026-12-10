@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube 캐롤 임베드 테스트</title>
+<style>
+ body{background:#0b1220;color:#e8f0ff;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;padding:16px}
+ h1{font-size:15px;margin:0 0 4px}
+ p{color:#93a4c4;font-size:11.5px;margin:0 0 12px}
+ table{border-collapse:collapse;width:100%;max-width:820px}
+ td,th{border-bottom:1px solid #23304a;padding:4px 6px;text-align:left;font-size:11.5px;vertical-align:top}
+ th{color:#93a4c4;font-weight:800;font-size:10.5px}
+ .ok{color:#4ade80;font-weight:800}
+ .bad{color:#ff7b7b;font-weight:800}
+ .wait{color:#ffc93c}
+ #stage{margin-top:14px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+ #player{width:320px;height:180px;background:#000;flex:0 0 auto}
+ #now{font-size:11.5px;color:#93a4c4}
+</style>
+</head>
+<body>
+<h1>YouTube 캐롤 임베드 테스트</h1>
+<p>IFrame API 로 실제 로드·재생 상태를 확인합니다. (mute 자동재생 → playVideo)</p>
+<table>
+  <thead><tr><th>#</th><th>ID</th><th>제목</th><th>상태</th><th>에러</th><th>state</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<div id="stage"><div id="player"></div><div id="now">대기 중…</div></div>
+<script>
+const IDS = [
+  ['e7BYosD-p3A','크리스마스 팝 캐롤 3시간'],
+  ['yXQViqx6GMY','All I Want For Christmas Is You'],
+  ['nlR0MkrRklg','Santa Tell Me'],
+  ['E8gmARGvPlI','Last Christmas'],
+  ['0bhsXykXxfg',"It's Beginning to Look a Lot Like Christmas"],
+  ['EM2Fnp_qnE8','Underneath the Tree'],
+  ['LUjn3RpkcKY','Mistletoe'],
+  ['TFsZy9t-qDc',"Rockin' Around the Christmas Tree"],
+  ['BfGyG-Dy6o0','크리스마스 팝송 2시간'],
+  ['9dS6LVifW84','Top Christmas Songs 2시간'],
+  ['vjb1m_QXWXk','Top 50 Christmas Songs 2:18'],
+  ['hROpGaBAqKs','TOP Christmas Songs 2026 1:09']
+];
+window.__T = [];
+const rowsEl = document.getElementById('rows');
+const nowEl = document.getElementById('now');
+const trs = [];
+IDS.forEach(function (t, i) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + t[0] + '</td><td>' + t[1] +
+    '</td><td class="st wait">대기</td><td class="er">-</td><td class="sn">-</td>';
+  rowsEl.appendChild(tr);
+  trs.push(tr);
+});
+
+let idx = 0, player = null, timer = 0, settled = null, curState = null, curErr = null, startedAt = 0;
+
+function setCell(i, cls, txt) {
+  const c = trs[i].querySelector(cls);
+  c.textContent = txt;
+}
+function stateName(s) {
+  return ({ '-1': 'UNSTARTED', 0: 'ENDED', 1: 'PLAYING', 2: 'PAUSED', 3: 'BUFFERING', 5: 'CUED' })[String(s)] || String(s);
+}
+
+window.onYouTubeIframeAPIReady = function () { run(0); };
+
+function run(i) {
+  idx = i;
+  if (i >= IDS.length) { nowEl.textContent = '완료 — ' + window.__T.filter(function (r) { return r.ok; }).length + ' / ' + IDS.length + ' 재생 확인'; return; }
+  const id = IDS[i][0];
+  curState = null; curErr = null; settled = null;
+  setCell(i, '.st', '로딩…');
+  setCell(i, '.st', '로딩…');
+  trs[i].querySelector('.st').className = 'st wait';
+  nowEl.textContent = '(' + (i + 1) + '/' + IDS.length + ') ' + id + ' 시작';
+  try {
+    if (player && player.destroy) player.destroy();
+  } catch (e) {}
+  player = new YT.Player('player', {
+    width: 320, height: 180, videoId: id,
+    playerVars: { autoplay: 1, mute: 1, controls: 1, rel: 0, playsinline: 1,
+      origin: location.origin, enablejsapi: 1 },
+    events: {
+      onReady: function () {
+        try { player.mute(); player.playVideo(); } catch (e) {}
+        nowEl.textContent = '(' + (i + 1) + '/' + IDS.length + ') ' + id + ' ready → play';
+      },
+      onStateChange: function (ev) {
+        curState = ev.data;
+        setCell(i, '.sn', stateName(ev.data));
+        if (ev.data === 1 && !settled) {
+          settled = 'ok';
+          trs[i].querySelector('.st').className = 'st ok';
+          setCell(i, '.st', '재생 OK');
+          window.__T.push({ id: id, ok: true, state: ev.data, err: null });
+          setTimeout(function () { run(i + 1); }, 1600);
+        }
+      },
+      onError: function (ev) {
+        curErr = ev.data;
+        setCell(i, '.er', 'code ' + ev.data);
+        trs[i].querySelector('.st').className = 'st bad';
+        setCell(i, '.st', '실패');
+        window.__T.push({ id: id, ok: false, state: curState, err: ev.data });
+        setTimeout(function () { run(i + 1); }, 900);
+      }
+    }
+  });
+  clearTimeout(timer);
+  timer = setTimeout(function () {
+    if (settled === 'ok' || curErr) return;
+    trs[i].querySelector('.st').className = 'st bad';
+    setCell(i, '.st', '무응답');
+    window.__T.push({ id: id, ok: false, state: curState, err: 'timeout' });
+    run(i + 1);
+  }, 9000);
+}
+</script>
+</body>
+</html>
