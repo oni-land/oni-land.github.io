@@ -532,6 +532,18 @@ img,svg{display:block;max-width:100%}
 .plaza-switch button.active{background:linear-gradient(180deg,rgba(255,201,60,.24),rgba(255,201,60,.08));color:#ffe6a3;box-shadow:inset 0 0 0 1px rgba(255,201,60,.34)}
 .plaza-switch button.active .n{color:#c9a75a}
 .plaza-switch button:disabled{opacity:.42}
+.plaza-switch .total{
+  display:inline-flex;align-items:center;gap:4px;margin-left:2px;padding:5px 9px;border-radius:999px;
+  background:rgba(58,231,255,.11);border:1px solid rgba(58,231,255,.30);color:#c6eefc;
+  font-size:10px;font-weight:900;letter-spacing:.1px;white-space:nowrap;
+}
+.plaza-switch .total b{font-family:var(--mono);font-size:11px;font-weight:900;color:#eafaff}
+.plaza-switch .total .live-dot{
+  width:5px;height:5px;border-radius:50%;background:#43e97b;box-shadow:0 0 6px rgba(67,233,123,.95);
+  animation:pollPulse 2.4s ease-in-out infinite;
+}
+@keyframes pollPulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){ .plaza-switch .total .live-dot{animation:none} }
 @media (max-width:400px){ .dock-btn{min-width:50px} .dock-btn .di{font-size:18px} }
 
 /* ---------- 오락실 시트 ---------- */
@@ -1103,6 +1115,31 @@ function normMember(m) {
   };
 }
 
+/* 닉네임 비교용 키 — 공백 · 눈에 안 보이는 문자(ZWSP 등)를 지워
+   화면에 똑같이 보이는 두 사람이 생기지 않게 합니다. */
+function nickKey(nick) {
+  return String(nick || '')
+    .replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+/* 같은 사람이 목록에 두 번 들어와도(id 중복 · 닉네임 중복) 광장에 두 번 그려지지 않게 정리합니다. */
+function dedupeMembers(list) {
+  const seenId = {}, seenNick = {}, out = [];
+  (list || []).forEach(function (m) {
+    if (!m || !m.nickname) return;
+    const id = String(m.id || '');
+    const nick = nickKey(m.nickname);
+    if ((id && seenId[id]) || (nick && seenNick[nick])) return;
+    if (id) seenId[id] = true;
+    if (nick) seenNick[nick] = true;
+    out.push(m);
+  });
+  return out;
+}
+
 /* 저장할 때는 무대 좌표(posX/posY)를 character 안에 합쳐서 남깁니다 (DB 스키마 변경 없음) */
 function serializeMembers(list) {
   return (list || []).map(function (m) {
@@ -1236,7 +1273,7 @@ function sampleData() {
 function normalizeData(d) {
   const out = emptyData();
   if (!d || typeof d !== 'object') return out;
-  out.members = Array.isArray(d.members) ? d.members.map(normMember).filter(function (m) { return !!m.nickname; }) : [];
+  out.members = Array.isArray(d.members) ? dedupeMembers(d.members.map(normMember).filter(function (m) { return !!m.nickname; })) : [];
   out.attendance = Array.isArray(d.attendance) ? d.attendance.map(function (a) {
     return { id: String(a.id || uid()), member_id: String(a.member_id || ''), date: String(a.date || ''), created_at: a.created_at || new Date().toISOString() };
   }).filter(function (a) { return a.member_id && /^\d{4}-\d{2}-\d{2}$/.test(a.date); }) : [];
@@ -1269,7 +1306,7 @@ function rememberMadeNick(nick) {
 function creationBlockedMessage(nick) {
   const made = madeNick();
   if (!made) return '';                                   // 아직 만든 계정이 없음
-  if (made.toLowerCase() === String(nick || '').trim().toLowerCase()) return ''; // 같은 닉네임
+  if (nickKey(made) === nickKey(nick)) return '';   // 같은 닉네임
   return "이 브라우저에서는 이미 '" + made + "' 계정을 만들었어요. 기존 닉네임으로 입장해 주세요.";
 }
 
@@ -1342,11 +1379,11 @@ const Store = {
   data: emptyData(),
 
   findByNick: function (nick) {
-    const key = String(nick || '').trim().toLowerCase();
+    const key = nickKey(nick);
     if (!key) return null;
     const list = this.data.members;
     for (let i = 0; i < list.length; i++) {
-      if (list[i].nickname.toLowerCase() === key) return list[i];
+      if (nickKey(list[i].nickname) === key) return list[i];
     }
     return null;
   },
@@ -1424,7 +1461,7 @@ const Store = {
     const attP = sbFetchAll('oni_attendance?select=member_id,date,created_at&date=gte.' + since + '&order=date.asc', 1000);
     const boardP = sbFetch('oni_board?select=*&order=created_at.desc', { headers: { 'Range': '0-119' } });
     return Promise.all([membersP, attP, boardP]).then(function (res) {
-      const members = (res[0] || []).map(normMember).filter(function (m) { return !!m.nickname; });
+      const members = dedupeMembers((res[0] || []).map(normMember).filter(function (m) { return !!m.nickname; }));
       const attendance = (res[1] || []).map(function (a) {
         return { id: String(a.member_id + '_' + a.date), member_id: String(a.member_id || ''), date: String(a.date || ''), created_at: a.created_at || '' };
       }).filter(function (a) { return a.member_id && /^\d{4}-\d{2}-\d{2}$/.test(a.date); });
@@ -1437,7 +1474,7 @@ const Store = {
   },
 
   joinOrCreate: function (nickname) {
-    const nick = String(nickname || '').trim();
+    const nick = String(nickname || '').replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g, '').replace(/\s+/g, ' ').trim();
     const existing = this.findByNick(nick);
     if (existing) return Promise.resolve(existing);   // 기존 닉네임 입장은 항상 허용
     if (nick.length < 2) return Promise.reject(new Error('닉네임은 2자 이상으로 적어 주세요.'));
@@ -1461,10 +1498,12 @@ const Store = {
       headers: { 'Prefer': 'return=representation' }
     }).then(function (rows) {
       const member = normMember(rows[0]);
-      Store.data.members.push(member);
+      /* 응답이 늦게 와서 이미 목록에 들어와 있으면 또 넣지 않음 (광장에 두 번 그려지는 원인) */
+      const dupe = Store.memberById(member.id) || Store.findByNick(member.nickname);
+      if (!dupe) Store.data.members.push(member);
       rememberMadeNick(member.nickname);
       Store.persistCache();
-      return member;
+      return dupe || member;
     }).catch(function (err) {
       // 같은 닉네임이 이미 만들어졌을 수 있으니 한 번 더 확인
       return Store.reload().then(function () {
@@ -1599,7 +1638,7 @@ const Store = {
     }
     return Promise.all(jobs).then(function (res) {
       if (withMembers && res[2]) {
-        const fresh = res[2].map(normMember).filter(function (m) { return !!m.nickname; });
+        const fresh = dedupeMembers(res[2].map(normMember).filter(function (m) { return !!m.nickname; }));
         if (fresh.length) Store.data.members = fresh;
       }
       const board = (res[0] || []).slice().reverse().map(function (b) {
@@ -1610,7 +1649,13 @@ const Store = {
       });
       const keep = Store.data.attendance.filter(function (a) { return a.date !== today; });
       Store.data.attendance = keep.concat(todayRows);
-      Store.data.board = board;
+      /* 게시판은 최근 30개만 받아 오므로 예전 글은 그대로 두고 합칩니다 */
+      const seen = {};
+      board.forEach(function (b) { seen[b.id] = true; });
+      const older = Store.data.board.filter(function (b) { return !seen[b.id]; });
+      Store.data.board = older.concat(board).sort(function (a, b) {
+        return String(a.created_at).localeCompare(String(b.created_at));
+      }).slice(-200);
       Store.persistCache();
     });
   },
@@ -3051,11 +3096,32 @@ function slotOfMember(m) {
 function plazaLabel(m) { return plazaOfMember(m) + '광장 · ' + memberNo(m.id) + '번'; }
 
 function houseRoster() {
-  return plazaMembers().slice().sort(function (a, b) { return memberNo(a.id) - memberNo(b.id); });
+  /* 같은 사람(id 또는 닉네임)이 목록에 두 번 들어와도 보급상자는 한 번만 */
+  const seenId = {}, seenNick = {};
+  return plazaMembers().slice().sort(function (a, b) { return memberNo(a.id) - memberNo(b.id); })
+    .filter(function (m) {
+      const id = String(m.id || '');
+      const nick = nickKey(m.nickname);
+      if ((id && seenId[id]) || (nick && seenNick[nick])) return false;
+      if (id) seenId[id] = true;
+      if (nick) seenNick[nick] = true;
+      return true;
+    });
 }
 function npcRoster() {
   const me = meMember();
-  return houseRoster().filter(function (m) { return !(me && m.id === me.id); });
+  const myNick = me ? nickKey(me.nickname) : '';
+  const seenId = {}, seenNick = {};
+  return houseRoster().filter(function (m) {
+    const id = String(m.id || '');
+    const nick = nickKey(m.nickname);
+    /* 내 캐릭터는 아래에서 따로 그리므로 절대 NPC 로 또 그리지 않음 */
+    if (me && (id === me.id || (myNick && nick === myNick))) return false;
+    if ((id && seenId[id]) || (nick && seenNick[nick])) return false;
+    if (id) seenId[id] = true;
+    if (nick) seenNick[nick] = true;
+    return true;
+  });
 }
 function assignSlots(list) {
   const map = {};
@@ -3066,12 +3132,17 @@ function assignSlots(list) {
   return map;
 }
 
+function lookKey(m) {
+  /* 광장에 보이는 꾸미기만 추림 (좌표·게임 기록은 넣지 않아 불필요한 다시 그리기를 막아요) */
+  const c = (m && m.character) || {};
+  return [c.hat, c.outfit, c.face, c.item, c.color, c.gender].join(',');
+}
 function entitySig() {
   const hs = houseRoster().map(function (m) {
     const s = ENT.slots[m.id] || {};
-    return m.id + '@' + s.x + ',' + s.y + '#' + m.house_theme + (attendedToday(m.id) ? '1' : '0') + m.role + m.nickname;
+    return m.id + '@' + s.x + ',' + s.y + '#' + m.house_theme + '/' + m.house_bg + (attendedToday(m.id) ? '1' : '0') + m.role + m.nickname;
   }).join('|');
-  const ns = npcRoster().map(function (m) { return m.id + ':' + buttOf(m); }).join('|');
+  const ns = npcRoster().map(function (m) { return m.id + ':' + buttOf(m) + ':' + lookKey(m); }).join('|');
   return hs + '//' + ns + '//' + (state.meId || '') + '//' + Math.round(view.w) + '//P' + (state.plaza || 1) + '/' + plazaCount();
 }
 function buttOf(m) { return bubbleOf(m) || ((m.status_msg || '').slice(0, 18)); }
@@ -3164,7 +3235,11 @@ function npcHome(m, idx) {
 function buildEntities(force) {
   if (!entEl) return;
   const sig = entitySig();
-  if (!force && sig === ENT.sig && ENT.built) { refreshMeActor(); return; }
+  if (!force && sig === ENT.sig && ENT.built) {
+    const meNow = meMember();
+    /* 내 캐릭터 요소가 빠져 있으면 다시 그리기 (아니면 숫자만 새로 고침) */
+    if (!(meNow && (!meEl || meEl.parentNode !== entEl))) { refreshMeActor(); return; }
+  }
   ENT.sig = sig;
 
   const me = meMember();
@@ -3570,14 +3645,16 @@ function renderHud() {
   const dc = $('#dock-check');
   if (dc) {
     const done = !!(m && attendedToday(m.id));
-    dc.innerHTML = '<span class="di">' + (done ? '✅' : '📅') + '</span><span>출석체크</span>' +
+    const h = '<span class="di">' + (done ? '✅' : '📅') + '</span><span>출석체크</span>' +
       (done ? '' : '<span class="badge" style="background:#ff6b6b;box-shadow:0 0 8px rgba(255,107,107,.9)"></span>');
+    if (dc.innerHTML !== h) dc.innerHTML = h;      /* 8초 갱신마다 불필요한 다시 그리기 방지 */
   }
   const da = $('#dock-arcade');
   if (da) {
     const drewToday = !!(m && m.extra && m.extra.supply && m.extra.supply.date === todayYmd());
-    da.innerHTML = '<span class="di">🎮</span><span>오락실</span>' +
+    const h = '<span class="di">🎮</span><span>오락실</span>' +
       (drewToday ? '' : '<span class="badge" style="background:#ff6b6b;box-shadow:0 0 8px rgba(255,107,107,.9)"></span>');
+    if (da.innerHTML !== h) da.innerHTML = h;
   }
   renderBgmBtn();
   renderPlazaSwitch();
@@ -3634,10 +3711,10 @@ function openSheet(kind) {
   mePos.target = null;
   if (meEl) meEl.classList.remove('walking');
   mePos.moving = false;
-  if (kind === 'check') renderCheckSheet();
+  if (kind === 'check') { renderCheckSheet(); SHEET_SIG.check = checkSheetSig(); }
   else if (kind === 'say') renderSaySheet();
-  else if (kind === 'board') renderBoardSheet();
-  else if (kind === 'map') renderMapSheet();
+  else if (kind === 'board') { renderBoardSheet(); SHEET_SIG.board = boardSheetSig(); }
+  else if (kind === 'map') { renderMapSheet(); SHEET_SIG.map = mapSheetSig(); }
   else if (kind === 'edit') renderEditSheet();
   else if (kind === 'arcade') renderArcadeSheet();
 }
@@ -3762,7 +3839,9 @@ function boardRowHTML(b) {
     '<span class="time">' + esc(fmtRel(b.created_at)) + '</span></div>' +
     '<div class="msg">' + esc(b.message) + '</div></div></div>';
 }
-function renderBoardSheet() {
+function renderBoardSheet(keepScroll) {
+  const prevList = keepScroll ? $('#sheet-body .board-list') : null;
+  const prevTop = prevList ? prevList.scrollTop : 0;
   const me = meMember();
   const posts = Store.data.board.slice(-80).reverse();
   const notices = posts.filter(function (p) { return p.is_notice; }).slice(0, 3);
@@ -3782,7 +3861,7 @@ function renderBoardSheet() {
     '<button class="btn btn-primary" type="submit">보내기</button></form>';
   $('#sheet-body').innerHTML = h;
   const list = $('#sheet-body .board-list');
-  if (list) list.scrollTop = 0;
+  if (list) list.scrollTop = prevTop || 0;
 }
 
 function themeDot(m) {
@@ -4177,11 +4256,13 @@ function plazaMemberCounts() {
   });
   return counts;
 }
+let PLAZA_SW_SIG = '';
 function renderPlazaSwitch() {
   const box = $('#plaza-switch');
   if (!box) return;
   const n = plazaCount();
   const counts = plazaMemberCounts();
+  const total = Store.data.members.length;
   const me = meMember();
   const mine = me ? plazaOfMember(me) : 0;
   let h = '';
@@ -4194,6 +4275,11 @@ function renderPlazaSwitch() {
       (mine === i ? '<span class="n" style="color:#5ee1a0">●</span>' : '') +
       '</button>';
   }
+  /* 실시간 총 인원 — 8초 자동 갱신으로 바로바로 바뀝니다 */
+  h += '<span class="total" title="클랜원 총 ' + total + '명 · 8초마다 자동 갱신">' +
+    '<span class="live-dot"></span>👥 <b>' + total + '</b>명</span>';
+  if (h === PLAZA_SW_SIG) return;          /* 숫자가 그대로면 DOM 그리지 않음 */
+  PLAZA_SW_SIG = h;
   box.innerHTML = h;
 }
 function switchPlaza(n, quiet) {
@@ -4885,7 +4971,7 @@ function submitWho() {
   const input = $('#who-name');
   const err = $('#who-err');
   const btn = $('#who-ok');
-  const nick = input.value.trim().replace(/\s+/g, ' ');
+  const nick = input.value.replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g, '').replace(/\s+/g, ' ').trim();
   err.style.display = 'none';
   if (nick.length < 2) {
     err.textContent = '닉네임은 2자 이상 적어 주세요.';
@@ -5282,14 +5368,46 @@ function travelToMember(id) {
 /* ==========================================================================
    16. 전체 렌더 · 이벤트 · 시작
    ========================================================================== */
+/* 8초 자동 갱신 때 시트를 무조건 다시 그리면 입력 중인 글·스크롤이 날아가므로,
+   내용이 실제로 바뀜 때만 다시 그립니다. */
+const SHEET_SIG = { check: '', board: '', map: '', edit: '' };
+function checkSheetSig() {
+  return [state.rankMode || '', state.meId || '', Store.data.attendance.length, todayYmd()].join('|');
+}
+function boardSheetSig() {
+  const b = Store.data.board;
+  return Store.data.attendance.length + '|' + b.length + '|' + (b.length ? String(b[b.length - 1].id) : '');
+}
+function mapSheetSig() {
+  const last = Store.data.members[Store.data.members.length - 1];
+  return [state.query || '', state.filter || '', state.plaza, Store.data.members.length,
+    Store.data.attendance.length, last ? last.id : ''].join('|');
+}
 function renderAll() {
   refreshAttSet();
   if (state.plaza > plazaCount()) state.plaza = 1;
   renderHud();
   buildEntities();
-  if (state.sheet === 'check') { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') renderCheckSheet(); }
-  else if (state.sheet === 'board') renderBoardSheet();
-  else if (state.sheet === 'map') { const l = $('#map-list'); if (l) l.innerHTML = mapListHTML(); }
+  const typing = !!(document.activeElement && document.activeElement.tagName === 'INPUT');
+  if (state.sheet === 'check') {
+    const sig = checkSheetSig();
+    if (sig !== SHEET_SIG.check && !typing) { SHEET_SIG.check = sig; renderCheckSheet(); }
+  }
+  else if (state.sheet === 'board') {
+    const bIn = $('#board-input');
+    const writing = !!(bIn && (document.activeElement === bIn || bIn.value));
+    const sig = boardSheetSig();
+    if (sig !== SHEET_SIG.board && !writing) { SHEET_SIG.board = sig; renderBoardSheet(true); }
+  }
+  else if (state.sheet === 'map') {
+    const sig = mapSheetSig();
+    if (sig !== SHEET_SIG.map) {
+      SHEET_SIG.map = sig;
+      const sIn = $('#map-search');
+      if (sIn && document.activeElement === sIn) { const l = $('#map-list'); if (l) l.innerHTML = mapListHTML(); }
+      else renderMapSheet();
+    }
+  }
   else if (state.sheet === 'edit') { if (!state.dirty && state.draft) { syncEditorState(); renderPreview(); } }
   if (state.modalMemberId) refreshModalHead();
   state.justStamped = false;
@@ -5562,23 +5680,31 @@ function bindEvents() {
   }, 5600);
 }
 
+/* ---------- 실시간 자동 갱신 ----------
+   클랜원 목록(좌표 · 꾸미기) · 게시판 · 오늘 출석을 8초마다 가볍게 다시 받아옵니다.
+   100명 기준 oni_members 전체 JSON은 수십 KB 수준이라 무료 트래픽 한도 안에서도 충분히 가벼워요.
+   · 탭이 백그라운드(document.hidden)일 때는 멈춥니다.
+   · 꾸미기(내 보급상자 편집) 중에는 저장한 내용이 덮어써지지 않게 멈춥니다.
+   · 45번째(약 6분)마다 60일치 출석 이력까지 통째로 다시 받아 옵니다. */
+const POLL_MS = 8000;
+const POLL_FULL_EVERY = 45;
 function startPolling() {
   let ticks = 0;
+  let busy = false;
   setInterval(function () {
     if (!LIVE || document.hidden) return;
     if (state.sheet === 'edit') return;
+    if (busy) return;                       /* 느린 회선에서 요청이 겹치지 않게 */
     ticks++;
-    let job;
-    if (ticks % 20 === 0) job = Store.reload();
-    else if (ticks % 5 === 0) job = Store.refreshLight(true);
-    else job = Store.refreshLight(false);
+    busy = true;
+    const job = (ticks % POLL_FULL_EVERY === 0) ? Store.reload() : Store.refreshLight(true);
     job.then(function () {
       renderAll();
     }).catch(function (err) {
       LIVE_NOTE = err && err.message ? err.message : String(err);
       renderHud();
-    });
-  }, 60000);
+    }).then(function () { busy = false; });
+  }, POLL_MS);
 }
 
 function buildWorld() {
