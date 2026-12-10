@@ -1258,43 +1258,45 @@ img,svg{display:block;max-width:100%}
   #enter-pill{bottom:calc(110px + env(safe-area-inset-bottom))}
 }
 /* ============================================================
-   캐롤 미니 플레이어 (YouTube 연속 재생 · 폴백)
+   캐롤 음악 바 (YouTube 연속 재생 · 폴백)
+   — 화면에는 '🎵 곡 제목 · ⏭' 알약 하나만. 유튜브 영상 화면은
+     화면 밖(opacity .001)으로 밀어 두어 소리·연속재생은 그대로.
    ============================================================ */
 #carol-mini{
   position:absolute;right:calc(12px + env(safe-area-inset-right));
   top:calc(56px + env(safe-area-inset-top));
-  width:172px;border-radius:14px;overflow:hidden;display:none;
-  background:rgba(9,15,28,.88);border:1px solid var(--line);
-  box-shadow:0 12px 30px rgba(0,0,0,.45);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:none;align-items:center;gap:5px;
+  max-width:min(190px,calc(100vw - 24px));
+  height:25px;padding:0 4px 0 9px;border-radius:999px;
+  background:rgba(9,15,28,.72);border:1px solid var(--line);
+  box-shadow:0 6px 16px rgba(0,0,0,.34);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 }
-#carol-mini.on{display:block}
+#carol-mini.on{display:inline-flex}
 #carol-mini.playing{border-color:#2f6b52}
-.cm-head{display:flex;align-items:center;gap:4px;padding:5px 6px 5px 8px}
-.cm-dot{width:6px;height:6px;border-radius:50%;background:#5b6b8c;flex:0 0 auto;transition:background .2s ease,box-shadow .2s ease}
-#carol-mini.playing .cm-dot{background:var(--green);box-shadow:0 0 8px rgba(74,222,128,.9)}
-.cm-tt{flex:1 1 auto;min-width:0;font-size:9.5px;font-weight:800;color:#cfe0ff;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.1px}
-.cm-btn{width:19px;height:19px;flex:0 0 auto;border-radius:6px;border:0;padding:0;
-  background:rgba(255,255,255,.09);color:#dbe6ff;font-size:10px;line-height:1;
+.cm-dot{width:5px;height:5px;border-radius:50%;background:#5b6b8c;flex:0 0 auto;transition:background .2s ease,box-shadow .2s ease}
+#carol-mini.playing .cm-dot{background:var(--green);box-shadow:0 0 7px rgba(74,222,128,.9)}
+.cm-tt{flex:0 1 auto;min-width:0;max-width:118px;font-size:10px;font-weight:800;color:#cfe0ff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.1px;line-height:1}
+.cm-btn{width:18px;height:18px;flex:0 0 auto;border-radius:50%;border:0;padding:0;
+  background:rgba(255,255,255,.11);color:#dbe6ff;font-size:9.5px;line-height:1;
   display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
-.cm-btn:hover{background:rgba(255,255,255,.18)}
+.cm-btn:hover{background:rgba(255,255,255,.2)}
 .cm-btn:active{transform:scale(.94)}
-.cm-body{position:relative;height:97px;overflow:hidden;background:#0a1224;border-top:1px solid rgba(255,255,255,.06)}
-#carol-mini.fold .cm-body{height:0;border-top:0}
-#carol-mini.slim .cm-body{display:none}
-.cm-frame{position:absolute;left:0;top:0;width:172px;height:97px}
+/* 유튜브 영상 화면 — 화면 밖으로. display:none / 0×0 이면 재생이 멈출 수 있어
+   fixed + left:-9999px + opacity .001 로 '재생은 살리고 화면만 숨김'. */
+.cm-body{
+  position:fixed;left:-9999px;top:0;width:200px;height:113px;
+  opacity:.001;pointer-events:none;overflow:hidden;
+  background:#0a1224;border:0;z-index:-1;
+}
+.cm-frame{position:absolute;left:0;top:0;width:200px;height:113px}
 .cm-frame iframe{width:100%;height:100%;border:0;display:block}
-.cm-play{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;place-items:center;
-  background:rgba(6,10,20,.55);color:#fff;font-size:22px;-webkit-tap-highlight-color:transparent}
-#carol-mini.tap .cm-play{display:grid}
-#carol-mini.tap .cm-body{height:97px;border-top:1px solid rgba(255,255,255,.06)}
+.cm-frame [id^="widget"],.cm-frame #yt-host{width:100%;height:100%}
 @media (max-width:620px){
-  #carol-mini{width:136px;top:calc(52px + env(safe-area-inset-top))}
-  .cm-body,.cm-frame,#carol-mini.tap .cm-body{height:77px}
-  .cm-frame{width:136px}
-  .cm-tt{font-size:9px}
-  .cm-btn{width:18px;height:18px}
+  #carol-mini{top:calc(52px + env(safe-area-inset-top));height:24px;max-width:min(168px,calc(100vw - 22px))}
+  .cm-tt{font-size:9.5px;max-width:100px}
+  .cm-btn{width:17px;height:17px;font-size:9px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -1334,17 +1336,14 @@ img,svg{display:block;max-width:100%}
     </div>
   </div>
 
-  <!-- 🎵 캐롤 미니 플레이어 — 유튜브 연속 재생, 막히면 carol.mp3 로 자동 전환 -->
+  <!-- 🎵 캐롤 음악 바 — 화면엔 '🎵 곡 제목 · ⏭' 알약만.
+       유튜브 영상 화면(.cm-body)은 화면 밖으로 밀어 두어 소리·연속재생만 담당. -->
   <div id="carol-mini" aria-label="캐롤 BGM 플레이어">
-    <div class="cm-head">
-      <span class="cm-dot" aria-hidden="true"></span>
-      <span class="cm-tt" id="cm-title">🎵 캐롤</span>
-      <button class="cm-btn" type="button" data-act="carol-next" id="cm-next" title="다음 곡" aria-label="다음 곡">⏭</button>
-      <button class="cm-btn" type="button" data-act="carol-fold" id="cm-fold" title="접기" aria-label="접기">▾</button>
-    </div>
-    <div class="cm-body" id="cm-body">
+    <span class="cm-dot" aria-hidden="true"></span>
+    <span class="cm-tt" id="cm-title">🎵 캐롤</span>
+    <button class="cm-btn" type="button" data-act="carol-next" id="cm-next" title="다음 곡" aria-label="다음 곡">⏭</button>
+    <div class="cm-body" id="cm-body" aria-hidden="true">
       <div class="cm-frame"><div id="yt-host"></div></div>
-      <button class="cm-play" type="button" data-act="carol-play" id="cm-play" title="캐롤 재생" aria-label="캐롤 재생">▶</button>
     </div>
   </div>
 
