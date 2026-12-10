@@ -906,6 +906,7 @@ let LIVE_NOTE = '';                        // 실시간 연결 실패 시 이유
 const LS_DATA = 'oni_clan_plaza_v1';       // 체험 모드 데이터
 const LS_CACHE = 'oni_clan_plaza_cache_v1'; // 실시간 모드 캐시 (오프라인 대비)
 const LS_ME = 'oni_clan_plaza_me';          // 내 닉네임 기억
+const LS_CREATED_NICK = 'oni_created_nick';  // 이 브라우저에서 계정을 만든 닉네임 (1브라우저 = 1계정)
 
 const THEMES = {
   classic: {
@@ -1255,6 +1256,23 @@ function writeLS(key, val) {
   try { localStorage.setItem(key, val); return true; } catch (e) { return false; }
 }
 
+/* ---- 1브라우저 = 1계정 생성 제한 ---- */
+function madeNick() {
+  const raw = readLS(LS_CREATED_NICK);
+  return raw ? String(raw).trim() : '';
+}
+function rememberMadeNick(nick) {
+  const v = String(nick || '').trim();
+  if (v) writeLS(LS_CREATED_NICK, v);
+}
+// 새 계정 생성이 막혀야 하면 안내 문구를, 허용되면 빈 문자열을 돌려준다.
+function creationBlockedMessage(nick) {
+  const made = madeNick();
+  if (!made) return '';                                   // 아직 만든 계정이 없음
+  if (made.toLowerCase() === String(nick || '').trim().toLowerCase()) return ''; // 같은 닉네임
+  return "이 브라우저에서는 이미 '" + made + "' 계정을 만들었어요. 기존 닉네임으로 입장해 주세요.";
+}
+
 /* ---------- Supabase REST (fetch) ---------- */
 function sbHeaders(extra) {
   const h = {
@@ -1421,8 +1439,10 @@ const Store = {
   joinOrCreate: function (nickname) {
     const nick = String(nickname || '').trim();
     const existing = this.findByNick(nick);
-    if (existing) return Promise.resolve(existing);
+    if (existing) return Promise.resolve(existing);   // 기존 닉네임 입장은 항상 허용
     if (nick.length < 2) return Promise.reject(new Error('닉네임은 2자 이상으로 적어 주세요.'));
+    const blocked = creationBlockedMessage(nick);
+    if (blocked) return Promise.reject(new Error(blocked));
     const row = {
       nickname: nick, role: 'member', house_theme: 'classic', house_bg: 'night', props: {},
       character: { hat: 'none', outfit: 'tracksuit', face: 'smile', item: 'none', color: '#ffd23f', gender: 'm' },
@@ -1431,6 +1451,7 @@ const Store = {
     if (!LIVE) {
       const member = normMember(row);
       this.data.members.push(member);
+      rememberMadeNick(member.nickname);
       this.persistLocal();
       return Promise.resolve(member);
     }
@@ -1441,6 +1462,7 @@ const Store = {
     }).then(function (rows) {
       const member = normMember(rows[0]);
       Store.data.members.push(member);
+      rememberMadeNick(member.nickname);
       Store.persistCache();
       return member;
     }).catch(function (err) {
@@ -4876,6 +4898,14 @@ function submitWho() {
     return;
   }
   const existed = !!Store.findByNick(nick);
+  if (!existed) {
+    const blocked = creationBlockedMessage(nick);
+    if (blocked) {
+      err.textContent = blocked;   // textContent — 닉네임이 그대로 문자로만 표시된다
+      err.style.display = 'block';
+      return;
+    }
+  }
   btn.disabled = true;
   btn.textContent = '입장 중…';
   Store.joinOrCreate(nick).then(function (m) {
