@@ -9019,6 +9019,7 @@ function carolYtPlay() {
   if (!CAROL.yt) return;
   try {
     CAROL.yt.setVolume(78);
+    CAROL.yt.mute();            /* 광고·로딩 구간은 무음 — 그동안은 carol.mp3 가 반주 */
     CAROL.yt.playVideo();
   } catch (e) { carolLog('yt:play-fail'); }
 }
@@ -9029,6 +9030,7 @@ function carolYtLoad() {
   carolAudioCover();          /* 곡이 준비될 때까지 carol.mp3 가 이어서 반주 */
   if (!CAROL.yt) { carolEnsurePlayer(); return; }
   try {
+    CAROL.yt.mute();
     if (CAROL.yt.loadVideoById) CAROL.yt.loadVideoById(carolTrack().id);
     else if (CAROL.yt.cueVideoById) CAROL.yt.cueVideoById(carolTrack().id);
   } catch (e) { carolLog('yt:load-fail'); }
