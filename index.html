@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0a1220" />
-<meta name="description" content="ONI 클랜 광장 — 1광장·2광장을 오가며 100명이 함께 쓰는 2.5D 광장. 보급상자 아지트에서 출석체크하고 집을 꾸미고, 배그 오락실에서 에임 사격과 오늘의 보급 뽑기를 즐겨보세요." />
+<meta name="description" content="ONI 클랜 광장 — 1광장·2광장을 오가며 100명이 함께 쓰는 2.5D 광장. 보급상자 아지트에서 출석체크하고 집을 꾸미고, 배그 오락실에서 에임 사격·사녹 총게임·오늘의 보급 뽑기를 즐겨보세요." />
 <title>ONI 클랜 광장 · 보급상자 월드</title>
 
 <!-- ============================================================
@@ -681,6 +681,229 @@ img,svg{display:block;max-width:100%}
 .aim-bestline{font-size:11.5px;font-weight:800;color:#c2f7ff;line-height:1.6;margin-bottom:12px}
 .aim-result-acts{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
 /* ============================================================
+   5.6 배그 총게임 · 사녹 슈팅 (전체 화면)
+   ============================================================ */
+#shoot-root{
+  position:fixed;inset:0;z-index:96;display:none;overflow:hidden;touch-action:none;
+  user-select:none;-webkit-user-select:none;background:#050d0b;
+}
+#shoot-root.open{display:block}
+.sh-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sh-scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sh-fog{position:absolute;left:-12%;right:-12%;height:22%;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(150,225,190,.16),rgba(150,225,190,0) 68%);
+  animation:shFog 24s ease-in-out infinite alternate}
+.sh-fog.b{bottom:14%;height:26%;opacity:.75;animation-duration:31s;animation-delay:-8s}
+.sh-flies{position:absolute;inset:0;pointer-events:none}
+.sh-flies i{position:absolute;width:3px;height:3px;border-radius:50%;background:#c8ffb0;
+  box-shadow:0 0 8px rgba(190,255,150,.95);opacity:0;animation:shFly 7s ease-in-out infinite}
+@keyframes shFog{from{transform:translate3d(-4%,0,0)}to{transform:translate3d(4%,0,0)}}
+@keyframes shFly{
+  0%{opacity:0;transform:translate3d(0,0,0) scale(.6)}
+  25%{opacity:.9}
+  50%{transform:translate3d(14px,-18px,0) scale(1)}
+  75%{opacity:.55}
+  100%{opacity:0;transform:translate3d(-8px,-34px,0) scale(.6)}
+}
+
+/* ---------- 상단 HUD ---------- */
+.sh-top{position:absolute;left:0;right:0;top:0;z-index:10;display:flex;align-items:flex-start;gap:6px;
+  padding:calc(10px + env(safe-area-inset-top)) 10px 0}
+.sh-hud{display:flex;gap:5px;flex-wrap:wrap;flex:1;min-width:0}
+.sh-stat{display:flex;flex-direction:column;gap:1px;padding:5px 9px;border-radius:11px;
+  background:rgba(5,14,12,.78);border:1px solid rgba(150,220,190,.20);backdrop-filter:blur(8px)}
+.sh-stat .k{font-size:9px;font-weight:800;color:#7fae9b;letter-spacing:.2px;white-space:nowrap}
+.sh-stat b{font-family:var(--mono);font-size:14.5px;font-weight:900;color:#eaf7ef;line-height:1.15}
+.sh-stat b small{font-size:9.5px;color:#7fae9b;margin-left:1px}
+.sh-stat.time b{color:#8df4ff}
+.sh-stat.ammo b{color:#ffe08a}
+.sh-stat.ammo.empty b{color:#ff7a5c}
+.sh-stat.ammo em{font-style:normal;font-size:9px;font-weight:900;color:#ff9d80;margin-left:3px}
+.sh-hp{display:flex;flex-direction:column;gap:3px;padding:5px 9px;border-radius:11px;min-width:82px;
+  background:rgba(5,14,12,.78);border:1px solid rgba(150,220,190,.20);backdrop-filter:blur(8px)}
+.sh-hp .k{font-size:9px;font-weight:800;color:#7fae9b;white-space:nowrap}
+.sh-hp .k em{font-style:normal;font-family:var(--mono);font-weight:900;color:#d8f6e6;margin-left:3px}
+.sh-hp i{display:block;height:6px;border-radius:4px;background:#0b1c18;border:1px solid rgba(150,220,190,.18);overflow:hidden}
+.sh-hp i b{display:block;height:100%;width:100%;border-radius:4px;
+  background:linear-gradient(90deg,#43e97b,#8df4ff);transition:width .18s ease}
+.sh-hp.low i b{background:linear-gradient(90deg,#ff6b4a,#ffc93c)}
+.sh-hp.hit{animation:shHpHit .28s ease both}
+@keyframes shHpHit{0%,100%{box-shadow:none}40%{box-shadow:0 0 0 2px rgba(255,90,70,.75)}}
+.sh-icon{width:36px;height:36px;flex:0 0 auto;border-radius:11px;border:1px solid rgba(150,220,190,.24);
+  background:rgba(5,14,12,.82);color:#c8ead9;font-size:14px;display:grid;place-items:center}
+.sh-icon.quit{font-size:15px}
+.sh-icon.off{color:#7d8f88}
+
+/* ---------- 필드 · 엄폐물 · 적 ---------- */
+.sh-field{position:absolute;inset:0;z-index:4;overflow:hidden;cursor:crosshair}
+.sh-slot{position:absolute;overflow:hidden;pointer-events:none;z-index:2}
+.sh-cover{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2}
+.sh-cover svg{width:100%;height:100%;display:block}
+.sh-enemy{position:absolute;left:0;top:0;z-index:1;will-change:transform;pointer-events:none}
+.sh-enemy svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.sh-enemy.flash svg{filter:brightness(2.1) saturate(.4) drop-shadow(0 0 10px rgba(255,220,120,.9))}
+.sh-enemy.aiming .sh-glint{fill:#ff4a3d;opacity:1}
+.sh-enemy.aiming svg{filter:drop-shadow(0 0 9px rgba(255,70,50,.85))}
+.sh-enemy.down{animation:shDown .42s ease-in forwards}
+@keyframes shDown{to{transform:translate3d(var(--dx,0px),46px,0) rotate(-18deg);opacity:0}}
+.sh-drone{position:absolute;left:0;top:0;z-index:3;will-change:transform;pointer-events:none}
+.sh-drone svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.sh-drone .rotor{animation:shRotor .12s linear infinite;transform-origin:center}
+@keyframes shRotor{to{opacity:.35}}
+.sh-drone.flash svg{filter:brightness(2.2) drop-shadow(0 0 12px rgba(255,220,120,.9))}
+.sh-drone.down{animation:shDown .4s ease-in forwards}
+
+/* ---------- 사격 이펙트 ---------- */
+.sh-cross{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;z-index:8;
+  pointer-events:none;opacity:0}
+.sh-cross i{position:absolute;background:#b6ffe0;box-shadow:0 0 6px rgba(140,255,210,.9);border-radius:2px}
+.sh-cross i:nth-child(1){left:50%;top:0;width:2px;height:11px;margin-left:-1px}
+.sh-cross i:nth-child(2){left:50%;bottom:0;width:2px;height:11px;margin-left:-1px}
+.sh-cross i:nth-child(3){top:50%;left:0;height:2px;width:11px;margin-top:-1px}
+.sh-cross i:nth-child(4){top:50%;right:0;height:2px;width:11px;margin-top:-1px}
+.sh-cross::after{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px solid rgba(182,255,224,.75)}
+.sh-cross.on{animation:shCross .3s ease-out both}
+@keyframes shCross{0%{opacity:0;transform:scale(1.5)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.85)}}
+.sh-tracer{position:absolute;height:2px;transform-origin:0 50%;pointer-events:none;z-index:7;
+  background:linear-gradient(90deg,rgba(255,240,180,.95),rgba(255,200,90,.35),rgba(255,200,90,0));
+  box-shadow:0 0 8px rgba(255,220,140,.85);border-radius:2px;animation:shTracer .14s ease-out forwards}
+@keyframes shTracer{0%{opacity:.95}100%{opacity:0}}
+.sh-hole{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;pointer-events:none;z-index:6;
+  background:radial-gradient(circle,#0a0f0c 0 38%,rgba(90,140,110,.55) 42%,rgba(90,140,110,0) 70%);
+  animation:shHole .55s ease-out forwards}
+@keyframes shHole{0%{opacity:.95;transform:scale(.5)}100%{opacity:0;transform:scale(1.5)}}
+.sh-mark{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;z-index:8;
+  animation:shMark .45s ease-out forwards}
+.sh-mark::before,.sh-mark::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:2.5px;
+  margin:-1.25px 0 0 -11px;border-radius:2px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.7)}
+.sh-mark::before{transform:rotate(45deg)}
+.sh-mark::after{transform:rotate(-45deg)}
+.sh-mark.head::before,.sh-mark.head::after{background:#ffd23f;box-shadow:0 0 10px rgba(255,201,60,.95)}
+@keyframes shMark{0%{opacity:1;transform:scale(.55)}55%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.35)}}
+.sh-dmg{position:absolute;z-index:9;transform:translate(-50%,-50%);pointer-events:none;
+  font-family:var(--mono);font-size:15px;font-weight:900;color:#ffe08a;text-shadow:0 2px 9px rgba(0,0,0,.85);
+  animation:shDmg .8s ease-out both}
+.sh-dmg.head{font-size:17px;color:#ffd23f}
+.sh-dmg small{display:block;font-size:9.5px;color:#c8ffb0;letter-spacing:.4px;text-align:center}
+@keyframes shDmg{0%{opacity:0;transform:translate(-50%,-40%) scale(.7)}
+  22%{opacity:1;transform:translate(-50%,-70%) scale(1.12)}
+  100%{opacity:0;transform:translate(-50%,-155%) scale(1)}}
+.sh-callout{position:absolute;left:0;right:0;top:26%;z-index:9;text-align:center;pointer-events:none;
+  font-size:27px;font-weight:900;letter-spacing:1px;color:#ffd23f;opacity:0;
+  text-shadow:0 8px 26px rgba(0,0,0,.8),0 0 22px rgba(255,201,60,.5);font-family:var(--mono)}
+.sh-callout.show{animation:shCallout .85s ease-out both}
+.sh-callout.green{color:#8dffc0;text-shadow:0 8px 26px rgba(0,0,0,.8),0 0 22px rgba(90,255,170,.45)}
+@keyframes shCallout{
+  0%{opacity:0;transform:scale(.6)}
+  18%{opacity:1;transform:scale(1.08)}
+  32%{transform:scale(1)}
+  75%{opacity:1}
+  100%{opacity:0;transform:translateY(-16px) scale(1)}
+}
+.sh-vign{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;
+  box-shadow:inset 0 0 90px 24px rgba(255,50,40,.85);
+  background:radial-gradient(circle at 50% 50%,rgba(255,40,30,0) 42%,rgba(255,40,30,.22) 100%)}
+.sh-vign.hit{animation:shVign .5s ease-out}
+
+/* ---------- 총 · 재장전 · 중앙 ---------- */
+.sh-gun{position:absolute;right:-24px;bottom:-16px;z-index:5;width:min(320px,68vw);aspect-ratio:240/160;
+  transform-origin:84% 88%;transform:rotate(-30deg);transition:transform .085s ease-out;pointer-events:none;
+  filter:drop-shadow(0 20px 26px rgba(0,0,0,.62))}
+.sh-gun.kick{transition:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6)) brightness(1.25)}
+.sh-gunart{position:absolute;inset:0}
+.sh-gunart svg{width:100%;height:100%;display:block}
+.sh-muzz{position:absolute;left:3%;top:39%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;opacity:0}
+.sh-muzz.fire{animation:shMuzz .11s ease-out}
+.sh-muzz::before,.sh-muzz::after{content:"";position:absolute;left:50%;top:50%;margin:-50% 0 0 -50%;
+  width:44px;height:44px;background:radial-gradient(circle,#fff8d0 0 18%,rgba(255,205,90,.85) 34%,rgba(255,150,40,0) 72%)}
+.sh-muzz::after{width:26px;height:26px;margin:-50% 0 0 -50%;
+  background:radial-gradient(circle,#fff 0 32%,rgba(255,240,180,.9) 52%,rgba(255,190,80,0) 78%)}
+@keyframes shMuzz{0%{opacity:1;transform:scale(.45)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+.sh-reload{position:absolute;left:16px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:9;
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  width:74px;height:74px;border-radius:50%;border:1px solid rgba(255,201,60,.55);
+  background:radial-gradient(circle at 50% 30%,rgba(60,45,15,.95),rgba(12,20,16,.96));
+  color:#ffe6a3;font-size:10px;font-weight:900;letter-spacing:-.2px;
+  box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 0 18px rgba(255,201,60,.12)}
+.sh-reload.show{display:flex}
+.sh-reload b{font-size:19px;line-height:1}
+.sh-reload.need{animation:shNeed .9s ease-in-out infinite}
+@keyframes shNeed{0%,100%{box-shadow:0 0 0 0 rgba(255,140,80,.55),0 10px 26px rgba(0,0,0,.55)}
+  50%{box-shadow:0 0 0 8px rgba(255,140,80,0),0 10px 26px rgba(0,0,0,.55)}}
+.sh-reload i{position:absolute;inset:-4px;border-radius:50%;pointer-events:none}
+.sh-reload i s{position:absolute;inset:0;border-radius:50%;text-decoration:none;
+  background:conic-gradient(#ffd23f calc(var(--p,0) * 1%),rgba(255,255,255,.10) 0);
+  -webkit-mask:radial-gradient(circle,transparent 60%,#000 62%);
+  mask:radial-gradient(circle,transparent 60%,#000 62%)}
+.sh-center{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;pointer-events:none;padding:20px}
+.sh-center .big{font-size:70px;font-weight:900;color:#fff;line-height:1;
+  text-shadow:0 12px 34px rgba(0,0,0,.7);animation:shPop .22s ease both}
+.sh-center .big.go{color:#8dffc0;text-shadow:0 0 40px rgba(90,255,170,.6),0 12px 34px rgba(0,0,0,.7)}
+.sh-center .msg{font-size:12.5px;font-weight:800;color:#cfe9dc;margin-top:12px;line-height:1.65}
+.sh-center .msg b{color:#ffe08a}
+@keyframes shPop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ---------- 총기 선택 ---------- */
+.sh-select{position:absolute;inset:0;z-index:14;display:none;place-items:center;padding:16px;
+  background:rgba(3,10,8,.88);backdrop-filter:blur(7px);overflow-y:auto}
+.sh-select.open{display:grid}
+.sh-sel-card{width:min(460px,100%);border-radius:20px;border:1px solid rgba(150,220,190,.28);
+  background:linear-gradient(170deg,#16302a,#0c1a17 62%,#08110f);padding:16px 15px 15px;
+  box-shadow:0 30px 80px rgba(0,0,0,.75);animation:sheetPop .24s cubic-bezier(.2,.85,.3,1) both}
+.sh-sel-card h3{margin:0 0 5px;font-size:16px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sh-sel-card h3 .tag{font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:999px;
+  background:rgba(58,231,255,.13);border:1px solid #1f5f6b;color:#c2f7ff;margin-left:auto}
+.sh-sel-card > p{margin:0 0 11px;font-size:11.5px;line-height:1.6;color:#a9c9bb}
+.sh-sel-card > p b{color:#ffe6a3}
+.sh-weapons{display:flex;flex-direction:column;gap:8px}
+.sh-wcard{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;
+  border-radius:14px;border:1px solid rgba(150,220,190,.22);background:rgba(8,20,17,.85);
+  transition:border-color .15s ease,transform .12s ease,background .15s ease}
+.sh-wcard:hover{border-color:rgba(255,201,60,.55);background:rgba(20,32,26,.9)}
+.sh-wcard:active{transform:scale(.985)}
+.sh-wcard .art{width:92px;height:56px;flex:0 0 auto;border-radius:9px;overflow:hidden;
+  background:radial-gradient(circle at 40% 30%,#1d3830,#0a1714)}
+.sh-wcard .art svg{width:100%;height:100%;display:block}
+.sh-wcard .meta{flex:1;min-width:0}
+.sh-wcard .nm{font-size:13.5px;font-weight:900;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sh-wcard .nm em{font-style:normal;font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:999px;
+  background:rgba(255,201,60,.16);border:1px solid #6b5220;color:#ffe6a3}
+.sh-wcard .ds{font-size:10.5px;line-height:1.5;color:#9fbdb0;margin-top:2px}
+.sh-wcard .go{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#08110f;padding:7px 11px;border-radius:999px;
+  background:linear-gradient(150deg,#ffe08a,#ffc93c 62%,#efab2b);box-shadow:0 6px 16px rgba(255,201,60,.22)}
+.sh-sel-foot{margin-top:10px;font-size:10.5px;line-height:1.65;color:#8fae9f}
+.sh-sel-foot b{color:#ffe6a3}
+.sh-sel-foot .keys{font-family:var(--mono);font-size:10px;color:#c2f7ff}
+
+/* ---------- 결과 ---------- */
+.sh-result{position:absolute;inset:0;z-index:15;display:none;place-items:center;padding:16px;
+  background:rgba(3,8,6,.80);backdrop-filter:blur(6px);overflow-y:auto}
+.sh-result.open{display:grid}
+.sh-res-card{width:min(430px,100%);border-radius:20px;border:1px solid rgba(150,220,190,.30);
+  background:linear-gradient(180deg,#18302a,#0b1614);padding:18px 16px;text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.75);animation:sheetPop .24s cubic-bezier(.2,.85,.3,1) both}
+.sh-res-card h3{margin:0 0 2px;font-size:17px;font-weight:900}
+.sh-res-card .sub{font-size:11.5px;color:#8fae9f;margin-bottom:10px}
+.sh-res-score{font-family:var(--mono);font-size:46px;font-weight:900;line-height:1;color:#ffe08a;
+  text-shadow:0 10px 26px rgba(255,201,60,.26);margin:2px 0 10px}
+.sh-res-score small{font-size:13px;color:#9fbdb0;margin-left:3px}
+.sh-res-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 8px}
+.sh-res-grid .box{padding:9px 6px;border-radius:11px;background:rgba(6,16,13,.7);border:1px solid rgba(150,220,190,.18)}
+.sh-res-grid .k{display:block;font-size:9.5px;font-weight:800;color:#8fae9f;margin-bottom:2px}
+.sh-res-grid b{font-family:var(--mono);font-size:13.5px;font-weight:900;color:#eaf7ef}
+.sh-res-note{font-size:11.5px;font-weight:800;color:#c2f7ff;line-height:1.65;margin:8px 0 12px}
+.sh-res-note b{color:#ffe6a3}
+.sh-res-acts{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.sh-rank{margin-top:6px}
+@media (max-width:380px){
+  .sh-gun{width:min(280px,72vw)}
+  .sh-stat{padding:4px 7px}
+  .sh-stat b{font-size:13px}
+  .sh-reload{width:66px;height:66px}
+}
+
+/* ============================================================
    6. 보급상자 안 (실내 모달)
    ============================================================ */
 #modal-root{position:fixed;inset:0;z-index:70;display:none}
@@ -1081,6 +1304,20 @@ function charExtrasOf(raw) {
   if (isFinite(plays) && plays > 0) out.aimPlays = Math.min(99999, plays);
   if (typeof raw.aimLastAt === 'string' && raw.aimLastAt) out.aimLastAt = raw.aimLastAt.slice(0, 32);
   if (typeof raw.bestAimAt === 'string' && raw.bestAimAt) out.bestAimAt = raw.bestAimAt.slice(0, 32);
+  /* [총게임] 사녹 슈팅 기록 */
+  const shSc = Math.round(Number(raw.bestShootScore));
+  if (isFinite(shSc) && shSc > 0) out.bestShootScore = Math.min(999999, shSc);
+  const shK = Math.round(Number(raw.bestShootKills));
+  if (isFinite(shK) && shK > 0) out.bestShootKills = Math.min(9999, shK);
+  const shHs = Math.round(Number(raw.bestShootHs));
+  if (isFinite(shHs) && shHs > 0) out.bestShootHs = Math.min(9999, shHs);
+  const shAcc = Math.round(Number(raw.bestShootAcc));
+  if (isFinite(shAcc) && shAcc > 0) out.bestShootAcc = Math.min(100, shAcc);
+  const shPl = Math.round(Number(raw.shootPlays));
+  if (isFinite(shPl) && shPl > 0) out.shootPlays = Math.min(99999, shPl);
+  if (raw.bestShootGun === 'm416' || raw.bestShootGun === 'kar98') out.bestShootGun = raw.bestShootGun;
+  if (typeof raw.bestShootAt === 'string' && raw.bestShootAt) out.bestShootAt = raw.bestShootAt.slice(0, 32);
+  if (typeof raw.shootLastAt === 'string' && raw.shootLastAt) out.shootLastAt = raw.shootLastAt.slice(0, 32);
   const sp = raw.supply;
   if (sp && typeof sp === 'object') {
     const d = String(sp.date || '');
@@ -1185,15 +1422,15 @@ function sampleData() {
   const members = [
     mk('m-yerim', '예림', 'leader', 'classic', 'night',
       { s1: 'crate', s2: 'chair', s3: 'campfire', s4: 'cat', s7: 'trophy', s8: 'neon' },
-      { hat: 'beanie', outfit: 'tracksuit', face: 'smile', item: 'chicken', color: '#ffd23f', gender: 'f', posX: 48.2, posY: 65.2, bestAimScore: 2410, bestAimMs: 398, bestAimAcc: 88 },
+      { hat: 'beanie', outfit: 'tracksuit', face: 'smile', item: 'chicken', color: '#ffd23f', gender: 'f', posX: 48.2, posY: 65.2, bestAimScore: 2410, bestAimMs: 398, bestAimAcc: 88, bestShootScore: 3120, bestShootKills: 14, bestShootHs: 5, bestShootAcc: 78, bestShootGun: 'm416' },
       '오늘 9시 스쿼드 구함! 🍗', -40),
     mk('m-oni', '오니대장', 'officer', 'neon', 'neon',
       { s1: 'airdrop', s5: 'helmet', s3: 'campfire', s4: 'chair', s8: 'neon' },
-      { hat: 'headset', outfit: 'vest', face: 'shades', item: 'gun', color: '#e8524a', posX: 39, posY: 55, bestAimScore: 3180, bestAimMs: 342, bestAimAcc: 94 },
+      { hat: 'headset', outfit: 'vest', face: 'shades', item: 'gun', color: '#e8524a', posX: 39, posY: 55, bestAimScore: 3180, bestAimMs: 342, bestAimAcc: 94, bestShootScore: 4260, bestShootKills: 19, bestShootHs: 8, bestShootAcc: 84, bestShootGun: 'kar98' },
       '네온 아지트에서 대기 중 🌃', -39),
     mk('m-ttuk', '3뚝장인', 'member', 'log', 'sunset',
       { s1: 'pan', s2: 'chair', s3: 'campfire', s5: 'helmet', s4: 'crate' },
-      { hat: 'lvl3', outfit: 'tracksuit', face: 'chic', item: 'pan', color: '#4a8fe8', posX: 60, posY: 54, bestAimScore: 2860, bestAimMs: 371, bestAimAcc: 90 },
+      { hat: 'lvl3', outfit: 'tracksuit', face: 'chic', item: 'pan', color: '#4a8fe8', posX: 60, posY: 54, bestAimScore: 2860, bestAimMs: 371, bestAimAcc: 90, bestShootScore: 3580, bestShootKills: 16, bestShootHs: 6, bestShootAcc: 81, bestShootGun: 'm416' },
       '3뚝만 보면 심장이 뛰어요 🪖', -35),
     mk('m-chicken', '치킨헌터', 'member', 'bungalow', 'night',
       { s1: 'trophy', s2: 'chair', s3: 'campfire', s7: 'cat', s9: 'aid' },
@@ -1201,7 +1438,7 @@ function sampleData() {
       '어제 치킨 두 번 먹음 🍗', -30),
     mk('m-fox', '사녹여우', 'member', 'log', 'sunset',
       { s2: 'chair', s3: 'campfire', s5: 'scope', s7: 'cat' },
-      { hat: 'ghillie', outfit: 'vest', face: 'chic', item: 'pan', color: '#8b6bd9', posX: 36.2, posY: 50, bestAimScore: 3320, bestAimMs: 318, bestAimAcc: 96 },
+      { hat: 'ghillie', outfit: 'vest', face: 'chic', item: 'pan', color: '#8b6bd9', posX: 36.2, posY: 50, bestAimScore: 3320, bestAimMs: 318, bestAimAcc: 96, bestShootScore: 4890, bestShootKills: 22, bestShootHs: 11, bestShootAcc: 88, bestShootGun: 'kar98' },
       '연막 속에서 만나요 🌫', -22),
     mk('m-ddal', '딸피장인', 'member', 'classic', 'neon',
       { s1: 'aid', s2: 'crate', s3: 'campfire', s7: 'neon', s8: 'trophy' },
@@ -4531,6 +4768,7 @@ function renderArcadeSheet() {
     '<p>광장 한가운데 오락실 부스. <b>에임 감각</b>도 <b>오늘의 운</b>도 여기서 점검하고 가세요. 기록은 클랜 모두에게 공유됩니다.</p>' +
     '<div class="chips">' +
     '<span class="chip">에임 기록 <b>' + rows.length + '</b>명</span>' +
+    '<span class="chip">총게임 <b>' + shootRankRows().length + '</b>명</span>' +
     '<span class="chip gold">내 최고 <b>' + (ex.bestAimScore ? fmtNum(ex.bestAimScore) : '—') + '</b></span>' +
     '<span class="chip neon">' + state.plaza + '광장에서 접속 중</span>' +
     '</div></div>';
@@ -4545,6 +4783,20 @@ function renderArcadeSheet() {
     '<p class="hint" style="margin:8px 0 0">보급상자 <b>+100</b> · 과녁 <b>+250</b>, 빨리 맞힐수록 보너스 점수. 15초 동안 점수·정확도·평균 반응속도를 잽니다. 최고 점수는 내 기록으로 저장돼요.</p>' +
     '<div class="sec-title">클랜 에임 랭킹 TOP 10 <span class="hint">최고 점수 기준</span></div>' +
     aimRankHTML() +
+    '</div>';
+  const srows = shootRankRows();
+  const myShoot = me ? (srows.findIndex(function (r) { return r.m.id === me.id; }) + 1) : 0;
+  h += '<div class="card arcade-game">' +
+    '<div class="card-title">🔫 배그 총게임 <span class="tag">[총게임] 30초</span></div>' +
+    '<div class="aim-best">' +
+    '<div class="box"><span class="k">내 최고 점수</span><b>' + (ex.bestShootScore ? fmtNum(ex.bestShootScore) : '—') + '</b></div>' +
+    '<div class="box"><span class="k">최다 킬</span><b>' + (ex.bestShootKills ? ex.bestShootKills : '—') + (ex.bestShootKills ? '<small>킬</small>' : '') + '</b></div>' +
+    '<div class="box"><span class="k">내 순위</span><b>' + (myShoot ? myShoot : '—') + (myShoot ? '<small>위</small>' : '') + '</b></div>' +
+    '</div>' +
+    '<button class="btn btn-primary btn-block" type="button" data-act="shoot-start">' + (ex.bestShootScore ? '🔫 다시 도전 · 30초' : '🔫 총게임 시작 · 30초') + '</button>' +
+    '<p class="hint" style="margin:8px 0 0">M416 <b>30발 연사</b> · Kar98k <b>5발 헤드샷</b>. 엄폐물 사이로 숨었다 나오는 3뚝 적과 드론을 맞히고 <b>30초</b> 동안 살아남으세요. 탄창이 비면 <b>🔄 재장전</b>.</p>' +
+    '<div class="sec-title">클랜 [총게임] 랭킹 TOP 10 <span class="hint">최고 점수 기준</span></div>' +
+    shootRankHTML() +
     '</div>';
   h += '<div class="card arcade-game">' + supplyCardHTML(me) + '</div>';
   $('#sheet-body').innerHTML = h;
@@ -4816,6 +5068,1020 @@ function showAimResult(score, acc, avg) {
     patch.bestAimAt = patch.aimLastAt;
   }
   Store.saveCharacterExtras(me.id, patch).catch(function () { /* 조용히 */ });
+}
+
+/* ==========================================================================
+   10.6 배그 총게임 · 사녹 슈팅 (30초 서바이벌)
+   ========================================================================== */
+const SHOOT_GUNS = {
+  m416: {
+    id: 'm416', name: 'M416', tag: '돌격소총', mag: 30, reload: 1500, cycle: 105,
+    dmgBody: 34, dmgHead: 100, ptBody: 10, ptHead: 60, ptKill: 100,
+    desc: '30발 탄창 · 연사가 빠름 · 몸통 3발 / 헤드 1발',
+    color: '#ffc93c'
+  },
+  kar98: {
+    id: 'kar98', name: 'Kar98k', tag: '볼트액션 저격', mag: 5, reload: 2400, cycle: 820,
+    dmgBody: 60, dmgHead: 250, ptBody: 20, ptHead: 300, ptKill: 150,
+    desc: '5발 탄창 · 느림 · 헤드샷 한 방에 고득점',
+    color: '#8df4ff'
+  }
+};
+const SHOOT_SLOTS = [
+  { fx: 0.13, fy: 0.50, sc: 0.80, cover: 'tree_bush' },
+  { fx: 0.37, fy: 0.45, sc: 0.78, cover: 'rock' },
+  { fx: 0.62, fy: 0.50, sc: 0.82, cover: 'crate' },
+  { fx: 0.87, fy: 0.46, sc: 0.78, cover: 'rock' },
+  { fx: 0.10, fy: 0.76, sc: 1.00, cover: 'crate' },
+  { fx: 0.35, fy: 0.83, sc: 1.05, cover: 'sandbag' },
+  { fx: 0.64, fy: 0.78, sc: 1.00, cover: 'bush' },
+  { fx: 0.89, fy: 0.84, sc: 1.02, cover: 'crate' }
+];
+const SHOOT_SFX_LS = 'oni_sfx_off';
+const SHOOT_PEEK = 0.70;   /* 엄폐물 위로 드러나는 비율 */
+const SHOOT_HEAD = 0.46;   /* 드러난 부분 중 헤드 판정 비율(위에서부터) */
+const SHOOT = {
+  on: false, phase: '', score: 0, kills: 0, hs: 0, shots: 0, hits: 0, hp: 100,
+  gun: 'm416', mag: 30, magSize: 30, reloading: false, reloadEnd: 0, nextShotAt: 0,
+  autoReloadAt: 0, startAt: 0, pausedAt: 0, pausedTotal: 0, endsAt: 30000,
+  raf: 0, lastTs: 0, spawnAt: 0, enemies: [], slots: [], field: null, root: null,
+  size: { w: 390, h: 720, k: 1 }, ended: false, calloutAt: 0
+};
+let SHOOT_NOISE = null;
+
+function shootSoundOn() {
+  try {
+    const v = readLS(SHOOT_SFX_LS);
+    if (v === '1') return false;
+    if (v === '0') return true;
+    return readLS(BGM_LS) !== '1';
+  } catch (e) { return true; }
+}
+function shootNow() {
+  return SHOOT.on ? Math.max(0, performance.now() - SHOOT.startAt - SHOOT.pausedTotal) : 0;
+}
+function shootCtx() {
+  try {
+    if (!SFX.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      SFX.ctx = new AC();
+    }
+    if (SFX.ctx.state === 'suspended' && SFX.ctx.resume) { try { SFX.ctx.resume(); } catch (e) { /* 무시 */ } }
+    return SFX.ctx;
+  } catch (e) { return null; }
+}
+function shootNoiseBuf(ctx) {
+  if (SHOOT_NOISE && SHOOT_NOISE.sampleRate === ctx.sampleRate) return SHOOT_NOISE;
+  const len = Math.max(1, Math.floor(ctx.sampleRate * 0.5));
+  const b = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.6);
+  SHOOT_NOISE = b;
+  return b;
+}
+function shootSfx(kind) {
+  if (!shootSoundOn()) return;
+  const ctx = shootCtx();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + 0.001;
+  const tone = function (f, dur, type, vol, when, f2) {
+    try {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || 'sine';
+      const t = t0 + (when || 0);
+      o.frequency.setValueAtTime(Math.max(20, f), t);
+      if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol || 0.05), t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + dur + 0.04);
+    } catch (e) { /* 무시 */ }
+  };
+  const blast = function (dur, vol, cut, when) {
+    try {
+      const s = ctx.createBufferSource();
+      s.buffer = shootNoiseBuf(ctx);
+      const f = ctx.createBiquadFilter();
+      f.type = 'lowpass';
+      f.frequency.setValueAtTime(cut, t0 + (when || 0));
+      const g = ctx.createGain();
+      const t = t0 + (when || 0);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(f); f.connect(g); g.connect(ctx.destination);
+      s.start(t); s.stop(t + dur + 0.03);
+    } catch (e) { /* 무시 */ }
+  };
+  if (kind === 'm416') { blast(0.085, 0.17, 2600); tone(130, 0.09, 'square', 0.05, 0, 62); tone(1900, 0.03, 'square', 0.02, 0.012); }
+  else if (kind === 'kar98') { blast(0.24, 0.25, 1200); tone(95, 0.22, 'sine', 0.08, 0, 42); tone(2000, 0.05, 'square', 0.03, 0.012); }
+  else if (kind === 'empty') { tone(1400, 0.03, 'square', 0.035); tone(760, 0.04, 'square', 0.026, 0.055); }
+  else if (kind === 'reload') { tone(520, 0.03, 'square', 0.03); tone(300, 0.05, 'square', 0.032, 0.13); tone(780, 0.05, 'triangle', 0.03, 0.3); }
+  else if (kind === 'hit') { tone(300, 0.06, 'triangle', 0.05, 0, 160); }
+  else if (kind === 'head') { tone(1560, 0.1, 'sine', 0.06); tone(2340, 0.16, 'sine', 0.045, 0.02); }
+  else if (kind === 'kill') { tone(660, 0.08, 'triangle', 0.045); tone(990, 0.12, 'triangle', 0.04, 0.07); }
+  else if (kind === 'drone') { tone(1200, 0.06, 'square', 0.04); tone(1800, 0.1, 'sine', 0.035, 0.05); }
+  else if (kind === 'enemy') { blast(0.09, 0.1, 800); tone(72, 0.13, 'sawtooth', 0.05, 0, 40); }
+  else if (kind === 'hurt') { tone(230, 0.2, 'sawtooth', 0.055, 0, 92); }
+  else if (kind === 'tick') { tone(620, 0.07, 'triangle', 0.04); }
+  else if (kind === 'go') { tone(880, 0.12, 'triangle', 0.05); tone(1320, 0.16, 'sine', 0.04, 0.06); }
+  else if (kind === 'end') { tone(660, 0.12, 'triangle', 0.05); tone(520, 0.12, 'triangle', 0.045, 0.13); tone(392, 0.24, 'sine', 0.04, 0.26); }
+}
+function shootToggleSound() {
+  const on = shootSoundOn();
+  writeLS(SHOOT_SFX_LS, on ? '1' : '0');
+  const b = $('#sh-sound');
+  if (b) {
+    b.textContent = on ? '🔇' : '🔊';
+    b.classList.toggle('off', on);
+    b.setAttribute('aria-label', on ? '효과음 켜기' : '효과음 끄기');
+  }
+  if (on) toast('총게임 효과음을 껐어요 🔇');
+  else { toast('총게임 효과음을 켰어요 🔊', 'good'); shootSfx('tick'); }
+}
+
+/* ---------- 그림 (전부 인라인 SVG) ---------- */
+function shootSceneSVG() {
+  let seed = 20261210;
+  const rnd = function () {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return seed / 2147483648;
+  };
+  const trees = [];
+  for (let i = 0; i < 34; i++) {
+    const x = rnd() * 1040 - 40;
+    const h = 76 + rnd() * 96;
+    const baseY = 266 + rnd() * 30;
+    const w = h * (0.18 + rnd() * 0.13);
+    const op = 0.35 + rnd() * 0.4;
+    trees.push(
+      '<path d="M' + x.toFixed(0) + ' ' + baseY.toFixed(0) + ' L' + x.toFixed(0) + ' ' + (baseY - h * 0.55).toFixed(0) + '" stroke="#081712" stroke-width="5" stroke-linecap="round"/>' +
+      '<ellipse cx="' + x.toFixed(0) + '" cy="' + (baseY - h * 0.62).toFixed(0) + '" rx="' + w.toFixed(0) + '" ry="' + (h * 0.30).toFixed(0) + '" fill="#12352c" opacity="' + op.toFixed(2) + '"/>' +
+      '<ellipse cx="' + (x - w * 0.55).toFixed(0) + '" cy="' + (baseY - h * 0.42).toFixed(0) + '" rx="' + (w * 0.62).toFixed(0) + '" ry="' + (h * 0.20).toFixed(0) + '" fill="#1a4136" opacity="' + (op * 0.8).toFixed(2) + '"/>' +
+      '<ellipse cx="' + (x + w * 0.5).toFixed(0) + '" cy="' + (baseY - h * 0.38).toFixed(0) + '" rx="' + (w * 0.5).toFixed(0) + '" ry="' + (h * 0.17).toFixed(0) + '" fill="#153a2f" opacity="' + (op * 0.7).toFixed(2) + '"/>'
+    );
+  }
+  let grass = '';
+  for (let i = 0; i < 42; i++) {
+    const x = rnd() * 1000;
+    const y = 312 + rnd() * 290;
+    const s2 = 5 + rnd() * 10;
+    grass += '<path d="M' + x.toFixed(0) + ' ' + y.toFixed(0) + ' q' + (s2 * 0.4).toFixed(1) + ' -' + s2.toFixed(1) + ' ' + s2.toFixed(1) + ' -' + (s2 * 1.5).toFixed(1) + '" stroke="#1d3d2d" stroke-width="2" fill="none" opacity=".7"/>';
+  }
+  return '<svg class="sh-scene" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<defs>' +
+    '<linearGradient id="shSky" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="#1e4539"/><stop offset=".46" stop-color="#123028"/><stop offset="1" stop-color="#08150f"/>' +
+    '</linearGradient>' +
+    '<linearGradient id="shGnd" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="#1b3527"/><stop offset="1" stop-color="#09150f"/>' +
+    '</linearGradient>' +
+    '<radialGradient id="shMoonGlow"><stop offset="0" stop-color="#b8ffd8" stop-opacity=".22"/><stop offset="1" stop-color="#b8ffd8" stop-opacity="0"/></radialGradient>' +
+    '</defs>' +
+    '<rect width="1000" height="640" fill="url(#shSky)"/>' +
+    '<ellipse cx="500" cy="120" rx="540" ry="200" fill="url(#shMoonGlow)"/>' +
+    '<circle cx="372" cy="86" r="26" fill="#e6f7e6" opacity=".4"/>' +
+    '<circle cx="364" cy="80" r="26" fill="#123028" opacity=".55"/>' +
+    '<path d="M0 206 Q120 176 250 200 T520 190 T760 204 T1000 182 L1000 300 L0 300 Z" fill="#0b1f18" opacity=".85"/>' +
+    trees.join('') +
+    '<path d="M0 268 Q250 254 500 264 T1000 258 L1000 640 L0 640 Z" fill="url(#shGnd)"/>' +
+    '<path d="M0 288 Q300 274 600 286 T1000 278" stroke="#254634" stroke-width="2" fill="none" opacity=".55"/>' +
+    grass +
+    '<rect y="556" width="1000" height="84" fill="#040c08" opacity=".42"/>' +
+    '</svg>';
+}
+function shootSoldierSVG() {
+  return '<svg viewBox="0 0 100 128" aria-hidden="true">' +
+    '<ellipse cx="50" cy="124" rx="26" ry="5" fill="#000" opacity=".4"/>' +
+    '<rect x="36" y="92" width="12" height="30" rx="5" fill="#26331f"/>' +
+    '<rect x="52" y="92" width="12" height="30" rx="5" fill="#26331f"/>' +
+    '<rect x="33" y="116" width="16" height="8" rx="3" fill="#151d14"/>' +
+    '<rect x="51" y="116" width="16" height="8" rx="3" fill="#151d14"/>' +
+    '<path d="M31 60 q19 -8 38 0 l4 36 q-23 7 -46 0 Z" fill="#3d4d36"/>' +
+    '<path d="M31 60 q19 -8 38 0 l1 9 q-20 -7 -40 0 Z" fill="#4d6044"/>' +
+    '<rect x="36" y="76" width="11" height="9" rx="2" fill="#31402c"/>' +
+    '<rect x="53" y="76" width="11" height="9" rx="2" fill="#31402c"/>' +
+    '<rect x="45" y="66" width="10" height="6" rx="2" fill="#293523"/>' +
+    '<path d="M31 60 q-8 4 -9 15 l11 4 q2 -11 6 -15 Z" fill="#465639"/>' +
+    '<path d="M69 60 q8 4 9 15 l-11 4 q-2 -11 -6 -15 Z" fill="#465639"/>' +
+    '<path d="M22 76 q7 7 17 5 l1 9 q-14 3 -20 -5 Z" fill="#38472f"/>' +
+    '<path d="M78 76 q-7 7 -17 5 l-1 9 q14 3 20 -5 Z" fill="#38472f"/>' +
+    '<rect x="16" y="72" width="68" height="8" rx="3" fill="#1c261d"/>' +
+    '<rect x="16" y="72" width="12" height="8" rx="3" fill="#2b3a2c"/>' +
+    '<rect x="64" y="69" width="18" height="5" rx="2" fill="#32412f"/>' +
+    '<rect x="45" y="50" width="10" height="12" fill="#141d15"/>' +
+    '<path d="M34 34 q16 -6 32 0 l-3 19 q-13 5 -26 0 Z" fill="#1a251b"/>' +
+    '<path d="M28 38 q0 -26 22 -26 t22 26 l-2 7 q-20 -7 -40 0 Z" fill="#4d5e42"/>' +
+    '<path d="M30 32 q2 -18 20 -18 t20 18 q-20 -6 -40 0 Z" fill="#6d8560"/>' +
+    '<path d="M34 20 q16 -5 32 0" stroke="#93ad84" stroke-width="1.6" fill="none" opacity=".55"/>' +
+    '<path d="M30 38 q20 -6 40 0 l1 6 q-21 -6 -42 0 Z" fill="#3d4b35"/>' +
+    '<rect x="33" y="41" width="34" height="7" rx="3.5" fill="#091108"/>' +
+    '<rect class="sh-glint" x="36" y="43" width="12" height="3.4" rx="1.7" fill="#ff8a7a" opacity=".75"/>' +
+    '<path d="M40 51 q10 4 20 0 l-2 7 q-8 3 -16 0 Z" fill="#222e23"/>' +
+    '<path d="M46 55 h8" stroke="#0b120b" stroke-width="1.6"/>' +
+    '</svg>';
+}
+function shootDroneSVG() {
+  return '<svg viewBox="0 0 100 76" aria-hidden="true">' +
+    '<g stroke="#3d4d3f" stroke-width="2.6" stroke-linecap="round">' +
+    '<path d="M28 24 L44 38"/><path d="M72 24 L56 38"/><path d="M28 56 L44 44"/><path d="M72 56 L56 44"/>' +
+    '</g>' +
+    '<g class="rotor" fill="#a8dcc4" opacity=".5">' +
+    '<ellipse cx="25" cy="22" rx="17" ry="3.4"/><ellipse cx="75" cy="22" rx="17" ry="3.4"/>' +
+    '<ellipse cx="25" cy="58" rx="17" ry="3.4"/><ellipse cx="75" cy="58" rx="17" ry="3.4"/>' +
+    '</g>' +
+    '<rect x="37" y="30" width="26" height="19" rx="7" fill="#37473a" stroke="#0d1712" stroke-width="1.8"/>' +
+    '<circle cx="50" cy="40" r="6.5" fill="#0a1410"/>' +
+    '<circle cx="50" cy="40" r="3.2" fill="#ff5a4a"/>' +
+    '<path d="M50 48 l-5 9 h10 Z" fill="#2a3830"/>' +
+    '<circle cx="62" cy="34" r="1.8" fill="#8dffc0"/>' +
+    '</svg>';
+}
+function shootCoverSVG(kind) {
+  if (kind === 'crate') {
+    return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+      '<ellipse cx="50" cy="97" rx="47" ry="4" fill="#000" opacity=".45"/>' +
+      '<rect x="5" y="2" width="90" height="94" rx="3" fill="#3b5136" stroke="#0a1310" stroke-width="2"/>' +
+      '<rect x="5" y="2" width="90" height="15" rx="3" fill="#4e6544"/>' +
+      '<rect x="5" y="21" width="90" height="9" fill="#2a3a26"/>' +
+      '<rect x="13" y="38" width="74" height="34" rx="3" fill="none" stroke="#2b3a26" stroke-width="2"/>' +
+      '<path d="M22 74 l7 -34 M78 74 l-7 -34" stroke="#22301e" stroke-width="3"/>' +
+      '<rect x="30" y="9" width="40" height="7" rx="2" fill="#e4a52c" opacity=".9"/>' +
+      '<rect x="42" y="52" width="16" height="9" rx="2" fill="#2b3a26"/>' +
+      '<path d="M13 62 h74" stroke="#2b3a26" stroke-width="2"/>' +
+      '<rect x="5" y="82" width="90" height="14" fill="#22301e" opacity=".85"/>' +
+      '</svg>';
+  }
+  if (kind === 'rock') {
+    return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+      '<ellipse cx="50" cy="97" rx="46" ry="4" fill="#000" opacity=".42"/>' +
+      '<path d="M6 96 L11 46 L27 14 L52 3 L75 16 L92 50 L94 96 Z" fill="#3a4a44" stroke="#0b1411" stroke-width="2"/>' +
+      '<path d="M11 46 L33 30 L52 38 L44 60 L21 62 Z" fill="#4c5d55"/>' +
+      '<path d="M52 6 L75 16 L82 46 L63 53 L56 26 Z" fill="#46564f"/>' +
+      '<path d="M21 62 L44 60 L52 78 L27 80 Z" fill="#33413b"/>' +
+      '<path d="M74 52 L88 58 L90 82 L69 76 Z" fill="#2f3d38"/>' +
+      '<path d="M27 14 L40 8 L35 21 Z" fill="#79b189" opacity=".55"/>' +
+      '<path d="M60 19 L70 25 L61 33 Z" fill="#79b189" opacity=".4"/>' +
+      '<path d="M30 82 q8 -6 16 -2" stroke="#79b189" stroke-width="3" opacity=".35" fill="none"/>' +
+      '</svg>';
+  }
+  if (kind === 'sandbag') {
+    let bags = '';
+    const row = function (y, n, off) {
+      for (let i = 0; i < n; i++) {
+        const w = 100 / n;
+        bags += '<ellipse cx="' + (off + w * (i + 0.5)).toFixed(1) + '" cy="' + y + '" rx="' + (w * 0.54).toFixed(1) + '" ry="11" fill="#5b5a42" stroke="#141810" stroke-width="1.6"/>' +
+          '<path d="M' + (off + w * i + 3).toFixed(1) + ' ' + (y - 4) + ' q' + (w * 0.3).toFixed(1) + ' -6 ' + (w * 0.62).toFixed(1) + ' 0" stroke="#6d6c50" stroke-width="1.6" fill="none" opacity=".7"/>';
+      }
+    };
+    row(93, 3, 0); row(76, 4, 4); row(59, 3, 0); row(42, 4, 4); row(25, 3, 0);
+    return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+      '<ellipse cx="50" cy="97" rx="46" ry="4" fill="#000" opacity=".42"/>' + bags + '</svg>';
+  }
+  let leaves = '';
+  const blobs = [[26, 84, 24], [50, 88, 22], [74, 84, 24], [36, 66, 22], [64, 64, 22], [50, 48, 26], [20, 52, 16], [80, 52, 16], [50, 30, 20]];
+  blobs.forEach(function (b, i) {
+    leaves += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="' + (i % 3 === 0 ? '#1f4231' : (i % 3 === 1 ? '#264d38' : '#1b3a2b')) + '"/>';
+  });
+  blobs.slice(0, 6).forEach(function (b) {
+    leaves += '<circle cx="' + (b[0] - 4) + '" cy="' + (b[1] - 6) + '" r="' + (b[2] * 0.5) + '" fill="#2f5c43" opacity=".75"/>';
+  });
+  leaves += '<circle cx="34" cy="60" r="2.6" fill="#ff6b6b"/><circle cx="62" cy="72" r="2.4" fill="#ff6b6b"/><circle cx="52" cy="42" r="2.2" fill="#ff9f43"/>';
+  return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+    '<ellipse cx="50" cy="97" rx="45" ry="4" fill="#000" opacity=".4"/>' + leaves + '</svg>';
+}
+function shootGunArtSVG(id) {
+  if (id === 'kar98') {
+    return '<svg viewBox="0 0 240 160" aria-hidden="true">' +
+      '<defs><linearGradient id="shWood" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#8b5c34"/><stop offset=".5" stop-color="#6a4226"/><stop offset="1" stop-color="#482b18"/>' +
+      '</linearGradient></defs>' +
+      '<rect x="8" y="65" width="126" height="7" rx="3" fill="#3d474f"/>' +
+      '<rect x="4" y="62" width="14" height="14" rx="3" fill="#2a333a"/>' +
+      '<rect x="84" y="40" width="60" height="14" rx="6" fill="#232c32"/>' +
+      '<rect x="90" y="34" width="10" height="9" rx="3" fill="#2f3a41"/>' +
+      '<rect x="128" y="34" width="10" height="9" rx="3" fill="#2f3a41"/>' +
+      '<circle cx="88" cy="47" r="6" fill="#8df4ff" opacity=".5"/>' +
+      '<rect x="118" y="59" width="54" height="27" rx="5" fill="#39434b"/>' +
+      '<path d="M150 66 l16 -13" stroke="#59656e" stroke-width="5" stroke-linecap="round"/>' +
+      '<circle cx="169" cy="51" r="5" fill="#6d7a84"/>' +
+      '<path d="M168 60 q36 -2 54 7 l5 31 q-31 10 -61 2 Z" fill="url(#shWood)"/>' +
+      '<path d="M120 78 q11 13 7 31 l-15 -2 q4 -16 0 -27 Z" fill="url(#shWood)"/>' +
+      '<path d="M150 86 q10 5 12 17" stroke="#2b343a" stroke-width="4" fill="none"/>' +
+      '<rect x="96" y="72" width="26" height="5" rx="2" fill="#2b343a"/>' +
+      '</svg>';
+  }
+  return '<svg viewBox="0 0 240 160" aria-hidden="true">' +
+    '<rect x="8" y="64" width="60" height="8" rx="4" fill="#3a444c"/>' +
+    '<rect x="4" y="60" width="16" height="16" rx="3" fill="#2a333a"/>' +
+    '<rect x="66" y="57" width="58" height="23" rx="4" fill="#333d44"/>' +
+    '<path d="M70 62 h48 M70 69 h48 M70 76 h48" stroke="#212930" stroke-width="2"/>' +
+    '<rect x="120" y="55" width="60" height="27" rx="4" fill="#39434b"/>' +
+    '<rect x="126" y="42" width="36" height="13" rx="3" fill="#2a333a"/>' +
+    '<circle cx="132" cy="48" r="4" fill="#8df4ff" opacity=".55"/>' +
+    '<path d="M139 82 q-7 19 -2 31 l23 2 q2 -17 8 -31 Z" fill="#2e3840"/>' +
+    '<path d="M170 82 q9 12 6 27 l-15 0 q2 -15 -2 -27 Z" fill="#333d44"/>' +
+    '<path d="M178 58 q31 -4 53 3 l3 25 q-29 8 -59 0 Z" fill="#333d44"/>' +
+    '<rect x="225" y="57" width="11" height="32" rx="4" fill="#2a333a"/>' +
+    '<path d="M150 54 l15 -7" stroke="#4c5860" stroke-width="3" stroke-linecap="round"/>' +
+    '<rect x="96" y="80" width="14" height="7" rx="3" fill="#2a333a"/>' +
+    '</svg>';
+}
+function shootFlyHTML() {
+  let out = '';
+  for (let i = 0; i < 16; i++) {
+    out += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (24 + Math.random() * 64).toFixed(1) + '%;' +
+      'animation-delay:' + (-Math.random() * 7).toFixed(2) + 's;animation-duration:' + (5.5 + Math.random() * 4).toFixed(2) + 's"></i>';
+  }
+  return out;
+}
+function shootSelectHTML() {
+  const me = meMember();
+  const ex = (me && me.extra) || {};
+  const card = function (id) {
+    const g = SHOOT_GUNS[id];
+    const best = (ex.bestShootGun === id && ex.bestShootScore) ? ('내 최고 ' + fmtNum(ex.bestShootScore) + '점 · ') : '';
+    return '<button class="sh-wcard" type="button" data-act="shoot-pick" data-gun="' + id + '">' +
+      '<span class="art">' + shootGunArtSVG(id) + '</span>' +
+      '<span class="meta"><span class="nm">' + g.name + ' <em>' + g.tag + '</em></span>' +
+      '<span class="ds">' + best + g.desc + '</span></span>' +
+      '<span class="go">선택</span></button>';
+  };
+  return '<div class="sh-sel-card">' +
+    '<h3>🔫 배그 총게임 <span class="tag">[총게임] 30초</span></h3>' +
+    '<p>사녹 정글에서 <b>30초 서바이벌</b>. 엄폐물 사이로 3뚝 적과 드론이 숨었다 나옵니다. 화면을 터치해 <b>조준·사격</b>하고, 탄창이 비면 <b>🔄 재장전</b>! 헤드샷은 한 방에 킬.</p>' +
+    '<div class="sh-weapons">' + card('m416') + card('kar98') + '</div>' +
+    '<div class="sh-sel-foot">' +
+    (ex.bestShootScore ? '내 최고 <b>' + fmtNum(ex.bestShootScore) + '점</b> · 최다 <b>' + (ex.bestShootKills || 0) + '킬</b> · ' : '') +
+    'PC에서는 <span class="keys">R</span> 재장전, <span class="keys">ESC</span> 나가기. 기록은 <b>[총게임] 랭킹</b>에 저장돼요.' +
+    '</div></div>';
+}
+function shootRootEl() {
+  let root = $('#shoot-root');
+  if (root) return root;
+  root = document.createElement('div');
+  root.id = 'shoot-root';
+  root.setAttribute('aria-hidden', 'true');
+  root.innerHTML =
+    '<div class="sh-top">' +
+    '<div class="sh-hud">' +
+    '<div class="sh-stat time"><span class="k">남은 시간</span><b id="sh-time">30.0</b></div>' +
+    '<div class="sh-stat"><span class="k">점수</span><b id="sh-score">0</b></div>' +
+    '<div class="sh-stat"><span class="k">킬</span><b id="sh-kills">0</b></div>' +
+    '<div class="sh-stat ammo"><span class="k" id="sh-gunname">M416</span><b id="sh-ammo">30<small>/30</small></b></div>' +
+    '<div class="sh-hp"><span class="k">체력 <em id="sh-hptxt">100</em></span><i><b id="sh-hpbar"></b></i></div>' +
+    '</div>' +
+    '<button class="sh-icon" type="button" id="sh-sound" data-act="sh-sound" aria-label="효과음 끄기">🔊</button>' +
+    '<button class="sh-icon quit" type="button" data-act="shoot-quit" aria-label="총게임 닫기">✕</button>' +
+    '</div>' +
+    '<div class="sh-field" id="sh-field"></div>' +
+    '<div class="sh-gun" id="sh-gun"><div class="sh-gunart" id="sh-gunart"></div><div class="sh-muzz" id="sh-muzz"></div></div>' +
+    '<div class="sh-callout" id="sh-callout"></div>' +
+    '<button class="sh-reload" type="button" id="sh-reload" data-act="shoot-reload">' +
+    '<b>🔄</b><span>재장전</span><i><s id="sh-reloadbar"></s></i></button>' +
+    '<div class="sh-center" id="sh-center"></div>' +
+    '<div class="sh-select" id="sh-select"></div>' +
+    '<div class="sh-result" id="sh-result"></div>';
+  document.body.appendChild(root);
+  SHOOT.root = root;
+  SHOOT.field = $('#sh-field');
+  SHOOT.field.addEventListener('pointerdown', onShootPointer, true);
+  document.addEventListener('keydown', function (e) {
+    if (!SHOOT.on) return;
+    if (e.key === 'r' || e.key === 'R') { e.preventDefault(); startReload(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); endShootGame(true); }
+    else if (SHOOT.phase === 'select' && (e.key === '1' || e.key === '2')) { beginShootRound(e.key === '1' ? 'm416' : 'kar98'); }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (!SHOOT.on || SHOOT.phase !== 'play') return;
+    if (document.hidden) { SHOOT.pausedAt = performance.now(); }
+    else if (SHOOT.pausedAt) {
+      SHOOT.pausedTotal += performance.now() - SHOOT.pausedAt;
+      SHOOT.pausedAt = 0;
+      SHOOT.lastTs = 0;
+    }
+  });
+  return root;
+}
+
+/* ---------- 판 준비 · 배치 ---------- */
+function shootBuildField() {
+  const f = SHOOT.field;
+  if (!f) return;
+  f.innerHTML = '';
+  const bg = document.createElement('div');
+  bg.className = 'sh-bg';
+  bg.innerHTML = shootSceneSVG() + '<div class="sh-fog"></div><div class="sh-fog b"></div>' +
+    '<div class="sh-flies">' + shootFlyHTML() + '</div>';
+  f.appendChild(bg);
+  SHOOT.slots = SHOOT_SLOTS.map(function (def) {
+    const box = document.createElement('div');
+    box.className = 'sh-slot';
+    const cov = document.createElement('div');
+    cov.className = 'sh-cover';
+    cov.innerHTML = shootCoverSVG(def.cover);
+    box.appendChild(cov);
+    f.appendChild(box);
+    return { def: def, el: box, coverEl: cov, x: 0, baseY: 0, w: 0, h: 0, W: 0, cw: 0, ch: 0 };
+  });
+  const cross = document.createElement('div');
+  cross.className = 'sh-cross';
+  cross.id = 'sh-cross';
+  cross.innerHTML = '<i></i><i></i><i></i><i></i>';
+  f.appendChild(cross);
+  const vign = document.createElement('div');
+  vign.className = 'sh-vign';
+  vign.id = 'sh-vign';
+  f.appendChild(vign);
+  layoutShoot();
+}
+function layoutShoot() {
+  const f = SHOOT.field;
+  if (!f) return;
+  const W = f.clientWidth || window.innerWidth;
+  const H = f.clientHeight || window.innerHeight;
+  const k = Math.max(0.58, Math.min(1.4, Math.min(W / 390, H / 720)));
+  SHOOT.size = { w: W, h: H, k: k };
+  SHOOT.slots.forEach(function (s) {
+    const d = s.def;
+    const cw = 118 * d.sc * k, ch = 134 * d.sc * k;
+    const ew = 90 * d.sc * k, eh = 134 * d.sc * k;
+    const boxW = cw + 24 * k;
+    const x = W * d.fx, baseY = H * d.fy;
+    s.x = x; s.baseY = baseY; s.w = ew; s.h = eh; s.W = boxW; s.cw = cw; s.ch = ch;
+    s.el.style.left = (x - boxW / 2).toFixed(1) + 'px';
+    s.el.style.top = (baseY - eh).toFixed(1) + 'px';
+    s.el.style.width = boxW.toFixed(1) + 'px';
+    s.el.style.height = (eh + ch).toFixed(1) + 'px';
+    s.coverEl.style.left = ((boxW - cw) / 2).toFixed(1) + 'px';
+    s.coverEl.style.top = eh.toFixed(1) + 'px';
+    s.coverEl.style.width = cw.toFixed(1) + 'px';
+    s.coverEl.style.height = ch.toFixed(1) + 'px';
+  });
+  SHOOT.enemies.forEach(function (en) {
+    if (en.kind === 'drone') { placeDrone(en); }
+    else { placeSoldier(en); }
+  });
+}
+function placeSoldier(en) {
+  const s = SHOOT.slots[en.slot];
+  if (!s || !en.el) return;
+  en.w = s.w; en.h = s.h;
+  en.baseY = s.baseY;
+  en.x = s.x + en.dx;
+  en.range = Math.max(6, (s.W - en.w) / 2);
+  en.el.style.width = en.w.toFixed(1) + 'px';
+  en.el.style.height = en.h.toFixed(1) + 'px';
+  en.el.style.transform = 'translate3d(' + (((s.W - en.w) / 2) + en.dx).toFixed(1) + 'px,' +
+    (en.h * (1 - en.p * SHOOT_PEEK)).toFixed(1) + 'px,0)';
+}
+function placeDrone(en) {
+  if (!en.el) return;
+  en.el.style.width = en.w.toFixed(1) + 'px';
+  en.el.style.height = en.h.toFixed(1) + 'px';
+  en.el.style.transform = 'translate3d(' + (en.x - en.w / 2).toFixed(1) + 'px,' + (en.y - en.h / 2).toFixed(1) + 'px,0)';
+}
+function shootMaxLive() {
+  return Math.min(5, 2 + Math.floor(shootNow() / 6200));
+}
+function shootSpawnGap() {
+  const d = Math.min(1, shootNow() / 30000);
+  return 1020 - 660 * d + Math.random() * 220;
+}
+function spawnShootEnemy() {
+  const live = SHOOT.enemies.filter(function (e) { return !e.dead; });
+  if (live.length >= shootMaxLive()) return;
+  const d = Math.min(1, shootNow() / 30000);
+  if (shootNow() > 5200 && Math.random() < 0.2) { spawnDrone(); return; }
+  const used = {};
+  live.forEach(function (e) { if (e.slot !== null && e.slot !== undefined) used[e.slot] = true; });
+  const free = [];
+  SHOOT.slots.forEach(function (s, i) { if (!used[i]) free.push(i); });
+  if (!free.length) return;
+  const si = free[Math.floor(Math.random() * free.length)];
+  const s = SHOOT.slots[si];
+  const el = document.createElement('div');
+  el.className = 'sh-enemy';
+  el.innerHTML = shootSoldierSVG();
+  el.style.width = s.w + 'px';
+  el.style.height = s.h + 'px';
+  s.el.appendChild(el);
+  const now = shootNow();
+  const hold = (1480 - 600 * d) * (0.72 + Math.random() * 0.6);
+  const en = {
+    kind: 'soldier', slot: si, el: el, hp: 100, dead: false, p: 0, state: 'down', rose: false,
+    dx: (Math.random() * 2 - 1) * 6, dir: Math.random() < 0.5 ? -1 : 1,
+    speed: 16 + 46 * d + Math.random() * 18,
+    range: 20, w: s.w, h: s.h, x: s.x, baseY: s.baseY,
+    riseAt: now + 140 + Math.random() * 420, hideAt: 0, aimAt: 0, hold: hold,
+    shot: false, drew: false, peaked: false
+  };
+  SHOOT.enemies.push(en);
+  placeSoldier(en);
+}
+function spawnDrone() {
+  const W = SHOOT.size.w, H = SHOOT.size.h, k = SHOOT.size.k;
+  const fromLeft = Math.random() < 0.5;
+  const w = 76 * k, h = 58 * k;
+  const y = H * (0.20 + Math.random() * 0.15);
+  const el = document.createElement('div');
+  el.className = 'sh-drone';
+  el.innerHTML = shootDroneSVG();
+  el.style.width = w + 'px';
+  el.style.height = h + 'px';
+  SHOOT.field.appendChild(el);
+  const en = {
+    kind: 'drone', slot: null, el: el, hp: 60, dead: false, p: 1,
+    w: w, h: h, x: fromLeft ? -w : W + w, y: y, baseY: y, bob: 7 * k, t: 0,
+    vx: (fromLeft ? 1 : -1) * (105 + Math.random() * 75) * k
+  };
+  SHOOT.enemies.push(en);
+  placeDrone(en);
+}
+
+/* ---------- 게임 루프 ---------- */
+function shootTick(ts) {
+  if (SHOOT.phase !== 'play') return;
+  const dt = SHOOT.lastTs ? Math.min(90, Math.max(0, ts - SHOOT.lastTs)) : 16;
+  SHOOT.lastTs = ts;
+  const now = shootNow();
+  const left = Math.max(0, SHOOT.endsAt - now);
+  const tEl = $('#sh-time');
+  if (tEl) tEl.textContent = (left / 1000).toFixed(1);
+  if (SHOOT.reloading) {
+    const g = SHOOT_GUNS[SHOOT.gun];
+    const pct = Math.max(0, Math.min(100, 100 - ((SHOOT.reloadEnd - now) / g.reload) * 100));
+    const rb = $('#sh-reload');
+    if (rb) rb.style.setProperty('--p', pct.toFixed(1));
+    if (now >= SHOOT.reloadEnd) {
+      SHOOT.reloading = false;
+      SHOOT.mag = SHOOT.magSize;
+      updateShootHud();
+    }
+  } else if (SHOOT.mag <= 0 && now >= SHOOT.autoReloadAt) {
+    startReload();
+  }
+  if (now >= SHOOT.spawnAt) {
+    spawnShootEnemy();
+    SHOOT.spawnAt = now + shootSpawnGap();
+  }
+  for (let i = SHOOT.enemies.length - 1; i >= 0; i--) {
+    const en = SHOOT.enemies[i];
+    if (!en || en.dead) continue;
+    if (en.kind === 'drone') {
+      en.t += dt;
+      en.x += en.vx * dt / 1000;
+      en.y = en.baseY + Math.sin(en.t / 420) * en.bob;
+      placeDrone(en);
+      if (en.x < -en.w || en.x > SHOOT.size.w + en.w || en.t > 11000) {
+        if (en.el && en.el.parentNode) en.el.parentNode.removeChild(en.el);
+        SHOOT.enemies.splice(i, 1);
+      }
+      continue;
+    }
+    if (en.state === 'up') {
+      en.p = Math.min(1, en.p + dt / 150);
+      if (en.p > 0.02) en.peaked = true;
+      en.dx += en.dir * en.speed * dt / 1000;
+      if (en.dx > en.range) { en.dx = en.range; en.dir = -1; }
+      if (en.dx < -en.range) { en.dx = -en.range; en.dir = 1; }
+      if (!en.drew && now >= en.aimAt) { en.drew = true; if (en.el) en.el.classList.add('aiming'); }
+      if (!en.shot && now >= en.aimAt + 430) { en.shot = true; enemyFire(en); }
+      if (now >= en.hideAt) { en.state = 'down'; if (en.el) en.el.classList.remove('aiming'); }
+    } else {
+      en.p = Math.max(0, en.p - dt / 140);
+      if (!en.rose && now >= en.riseAt) {
+        en.rose = true;
+        en.state = 'up';
+        en.hideAt = now + en.hold;
+        en.aimAt = now + 820 + Math.random() * 260;
+      }
+      if (en.peaked && en.p <= 0) {
+        if (en.el && en.el.parentNode) en.el.parentNode.removeChild(en.el);
+        SHOOT.enemies.splice(i, 1);
+        continue;
+      }
+    }
+    placeSoldier(en);
+  }
+  if (now >= SHOOT.endsAt) { finishShootRound(false); return; }
+  SHOOT.raf = requestAnimationFrame(shootTick);
+}
+function enemyFire(en) {
+  if (SHOOT.phase !== 'play') return;
+  if (en.el) en.el.classList.remove('aiming');
+  shootSfx('enemy');
+  const d = Math.min(1, shootNow() / 30000);
+  SHOOT.hp = Math.max(0, SHOOT.hp - (6 + Math.round(3 * d)));
+  const v = $('#sh-vign');
+  if (v) { v.classList.remove('hit'); void v.offsetWidth; v.classList.add('hit'); }
+  const hp = $('.sh-hp');
+  if (hp) { hp.classList.remove('hit'); void hp.offsetWidth; hp.classList.add('hit'); }
+  shootSfx('hurt');
+  updateShootHud();
+  if (SHOOT.hp <= 0) finishShootRound(true);
+}
+
+/* ---------- 사격 ---------- */
+function shootPick(px, py) {
+  let best = null, bestScore = -1;
+  SHOOT.enemies.forEach(function (en) {
+    if (!en || en.dead) return;
+    if (en.kind === 'drone') {
+      if (px >= en.x - en.w / 2 - 4 && px <= en.x + en.w / 2 + 4 &&
+          py >= en.y - en.h / 2 - 4 && py <= en.y + en.h / 2 + 4) {
+        const sc = en.y;
+        if (sc > bestScore) { best = en; bestScore = sc; }
+      }
+      return;
+    }
+    if (en.p <= 0.06) return;
+    const vis = en.h * en.p * SHOOT_PEEK;
+    const top = en.baseY - vis;
+    if (px < en.x - en.w * 0.48 || px > en.x + en.w * 0.48) return;
+    if (py < top - 4 || py > en.baseY + 4) return;
+    const headBottom = top + vis * SHOOT_HEAD;
+    const sc = (py <= headBottom ? 10000 : 0) + en.baseY + (en.p * 10);
+    if (sc > bestScore) { best = en; bestScore = sc; }
+  });
+  return best;
+}
+function onShootPointer(e) {
+  if (!SHOOT.on || SHOOT.phase !== 'play') return;
+  if (e.cancelable) e.preventDefault();
+  const now = shootNow();
+  if (SHOOT.reloading || now < SHOOT.nextShotAt) return;
+  const rect = SHOOT.field.getBoundingClientRect();
+  const px = e.clientX - rect.left, py = e.clientY - rect.top;
+  if (SHOOT.mag <= 0) {
+    shootSfx('empty');
+    SHOOT.autoReloadAt = now + 160;
+    showCallout('재장전!', 'green');
+    return;
+  }
+  const g = SHOOT_GUNS[SHOOT.gun];
+  SHOOT.mag--;
+  SHOOT.shots++;
+  SHOOT.nextShotAt = now + g.cycle;
+  fireGunVisual(px, py);
+  shootSfx(SHOOT.gun === 'kar98' ? 'kar98' : 'm416');
+  const en = shootPick(px, py);
+  if (!en) {
+    missVisual(px, py);
+    updateShootHud();
+    return;
+  }
+  SHOOT.hits++;
+  let head = false, dmg = g.dmgBody, pts = g.ptBody;
+  if (en.kind === 'drone') { dmg = 60; pts = 14; }
+  else {
+    const vis = en.h * en.p * SHOOT_PEEK;
+    const top = en.baseY - vis;
+    head = py <= top + vis * SHOOT_HEAD;
+    if (head) { dmg = g.dmgHead; pts = g.ptHead; }
+  }
+  en.hp -= dmg;
+  SHOOT.score += pts;
+  hitVisual(px, py, head, pts, en);
+  if (en.el) {
+    en.el.classList.add('flash');
+    setTimeout(function () { if (en.el) en.el.classList.remove('flash'); }, 90);
+  }
+  if (head) shootSfx('head'); else shootSfx(en.kind === 'drone' ? 'drone' : 'hit');
+  if (en.hp <= 0) killShootEnemy(en, head);
+  else updateShootHud();
+}
+function fireGunVisual(px, py) {
+  const gun = $('#sh-gun');
+  const W = SHOOT.size.w || 390;
+  const adj = Math.max(-20, Math.min(16, (px - W * 0.72) / W * 42));
+  if (gun) {
+    gun.style.transform = 'rotate(' + (-30 + adj).toFixed(1) + 'deg)';
+    gun.classList.add('kick');
+    setTimeout(function () {
+      if (!gun) return;
+      gun.classList.remove('kick');
+      gun.style.transform = 'rotate(-30deg)';
+    }, 105);
+  }
+  const mz = $('#sh-muzz');
+  if (mz) { mz.classList.remove('fire'); void mz.offsetWidth; mz.classList.add('fire'); }
+  const cross = $('#sh-cross');
+  if (cross) {
+    cross.style.left = px.toFixed(1) + 'px';
+    cross.style.top = py.toFixed(1) + 'px';
+    cross.classList.remove('on');
+    void cross.offsetWidth;
+    cross.classList.add('on');
+  }
+  const mp = shootMuzzlePoint();
+  tracer(mp.x, mp.y, px, py);
+}
+function shootMuzzlePoint() {
+  const f = SHOOT.field ? SHOOT.field.getBoundingClientRect() : { left: 0, top: 0, width: 390, height: 720 };
+  const mz = $('#sh-muzz');
+  if (!mz) return { x: f.width * 0.82, y: f.height * 0.74 };
+  const r = mz.getBoundingClientRect();
+  return { x: r.left + r.width / 2 - f.left, y: r.top + r.height / 2 - f.top };
+}
+function tracer(x1, y1, x2, y2) {
+  const f = SHOOT.field;
+  if (!f) return;
+  const dx = x2 - x1, dy = y2 - y1;
+  const len = Math.max(1, Math.hypot(dx, dy));
+  const d = document.createElement('div');
+  d.className = 'sh-tracer';
+  d.style.left = x1.toFixed(1) + 'px';
+  d.style.top = y1.toFixed(1) + 'px';
+  d.style.width = len.toFixed(1) + 'px';
+  d.style.transform = 'rotate(' + Math.atan2(dy, dx).toFixed(4) + 'rad)';
+  f.appendChild(d);
+  setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 170);
+}
+function shotNode(cls, px, py, html) {
+  const f = SHOOT.field;
+  if (!f) return null;
+  const d = document.createElement('div');
+  d.className = cls;
+  d.style.left = px.toFixed(1) + 'px';
+  d.style.top = py.toFixed(1) + 'px';
+  if (html) d.innerHTML = html;
+  f.appendChild(d);
+  setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 900);
+  return d;
+}
+function missVisual(px, py) {
+  shotNode('sh-hole', px, py);
+  shotNode('sh-dmg', px + 14, py - 6, 'MISS');
+}
+function hitVisual(px, py, head, pts, en) {
+  shotNode('sh-mark' + (head ? ' head' : ''), px, py);
+  shotNode('sh-dmg' + (head ? ' head' : ''), px, py - 8,
+    '+' + pts + (head ? '<small>HEADSHOT</small>' : ''));
+}
+function showCallout(text, cls) {
+  const c = $('#sh-callout');
+  if (!c) return;
+  c.textContent = text;
+  c.className = 'sh-callout' + (cls ? ' ' + cls : '');
+  void c.offsetWidth;
+  c.classList.add('show');
+  clearTimeout(SHOOT.calloutAt);
+  SHOOT.calloutAt = setTimeout(function () { if (c) c.classList.remove('show'); }, 900);
+}
+function killShootEnemy(en, head) {
+  if (!en || en.dead) return;
+  en.dead = true;
+  const g = SHOOT_GUNS[SHOOT.gun];
+  SHOOT.kills++;
+  if (head) SHOOT.hs++;
+  const bonus = en.kind === 'drone' ? 120 : (head ? g.ptKill + 40 : g.ptKill);
+  SHOOT.score += bonus;
+  shootSfx('kill');
+  if (en.kind === 'drone') showCallout('드론 격추!', 'green');
+  else showCallout(head ? 'HEADSHOT!' : '처치!', head ? '' : 'green');
+  if (en.el) {
+    en.el.style.setProperty('--dx', (en.dx || 0).toFixed(0) + 'px');
+    en.el.classList.add('down');
+    const node = en.el;
+    setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 430);
+  }
+  const i = SHOOT.enemies.indexOf(en);
+  if (i >= 0) SHOOT.enemies.splice(i, 1);
+  updateShootHud();
+}
+
+/* ---------- 재장전 · HUD ---------- */
+function startReload() {
+  if (SHOOT.phase !== 'play' || SHOOT.reloading || SHOOT.mag >= SHOOT.magSize) return;
+  SHOOT.reloading = true;
+  SHOOT.reloadEnd = shootNow() + SHOOT_GUNS[SHOOT.gun].reload;
+  const rb = $('#sh-reload');
+  if (rb) rb.style.setProperty('--p', '0');
+  shootSfx('reload');
+  updateShootHud();
+}
+function updateShootHud() {
+  const score = $('#sh-score');
+  if (score) score.textContent = fmtNum(SHOOT.score);
+  const kills = $('#sh-kills');
+  if (kills) kills.textContent = String(SHOOT.kills);
+  const ammo = $('#sh-ammo');
+  if (ammo) ammo.innerHTML = (SHOOT.reloading ? '···' : String(SHOOT.mag)) + '<small>/' + SHOOT.magSize + '</small>';
+  const abox = $('.sh-stat.ammo');
+  if (abox) abox.classList.toggle('empty', SHOOT.mag <= 0 && !SHOOT.reloading);
+  const hpbar = $('#sh-hpbar');
+  if (hpbar) hpbar.style.width = Math.max(0, SHOOT.hp) + '%';
+  const hptxt = $('#sh-hptxt');
+  if (hptxt) hptxt.textContent = String(Math.max(0, Math.round(SHOOT.hp)));
+  const hbox = $('.sh-hp');
+  if (hbox) hbox.classList.toggle('low', SHOOT.hp <= 40);
+  const rb = $('#sh-reload');
+  if (rb) {
+    rb.classList.toggle('show', SHOOT.reloading || SHOOT.mag < SHOOT.magSize);
+    rb.classList.toggle('need', SHOOT.mag <= 0 && !SHOOT.reloading);
+  }
+}
+
+/* ---------- 시작 · 종료 ---------- */
+function startShootGame() {
+  const root = shootRootEl();
+  closeSheet();
+  root.classList.add('open');
+  root.setAttribute('aria-hidden', 'false');
+  SHOOT.on = true;
+  SHOOT.phase = 'select';
+  SHOOT.ended = false;
+  SHOOT.enemies = [];
+  SHOOT.slots = [];
+  SHOOT.score = 0; SHOOT.kills = 0; SHOOT.hs = 0; SHOOT.shots = 0; SHOOT.hits = 0; SHOOT.hp = 100;
+  SHOOT.reloading = false; SHOOT.mag = SHOOT_GUNS[SHOOT.gun].mag; SHOOT.magSize = SHOOT_GUNS[SHOOT.gun].mag;
+  const gunArt = $('#sh-gunart');
+  if (gunArt) gunArt.innerHTML = shootGunArtSVG(SHOOT.gun);
+  const gn = $('#sh-gunname');
+  if (gn) gn.textContent = SHOOT_GUNS[SHOOT.gun].name;
+  const field = SHOOT.field;
+  if (field) field.innerHTML = '';
+  const center = $('#sh-center');
+  if (center) center.innerHTML = '';
+  const res = $('#sh-result');
+  if (res) { res.classList.remove('open'); res.innerHTML = ''; }
+  const call = $('#sh-callout');
+  if (call) call.classList.remove('show');
+  const sel = $('#sh-select');
+  if (sel) { sel.innerHTML = shootSelectHTML(); sel.classList.add('open'); }
+  const sb = $('#sh-sound');
+  if (sb) {
+    const on = shootSoundOn();
+    sb.textContent = on ? '🔊' : '🔇';
+    sb.classList.toggle('off', !on);
+  }
+  updateShootHud();
+}
+function beginShootRound(gunId) {
+  const g = SHOOT_GUNS[gunId] || SHOOT_GUNS.m416;
+  SHOOT.gun = g.id;
+  SHOOT.mag = g.mag; SHOOT.magSize = g.mag;
+  SHOOT.score = 0; SHOOT.kills = 0; SHOOT.hs = 0; SHOOT.shots = 0; SHOOT.hits = 0;
+  SHOOT.hp = 100; SHOOT.reloading = false; SHOOT.reloadEnd = 0; SHOOT.nextShotAt = 0;
+  SHOOT.autoReloadAt = 0; SHOOT.enemies = []; SHOOT.ended = false;
+  const sel = $('#sh-select');
+  if (sel) sel.classList.remove('open');
+  const res = $('#sh-result');
+  if (res) { res.classList.remove('open'); res.innerHTML = ''; }
+  const gunArt = $('#sh-gunart');
+  if (gunArt) gunArt.innerHTML = shootGunArtSVG(g.id);
+  const gn = $('#sh-gunname');
+  if (gn) gn.textContent = g.name;
+  SHOOT.on = true;
+  shootBuildField();
+  updateShootHud();
+  SHOOT.phase = 'count';
+  const center = $('#sh-center');
+  let n = 3;
+  const show = function () {
+    if (!center || SHOOT.phase !== 'count') return;
+    center.innerHTML = '<div class="big">' + n + '</div><div class="msg">' +
+      (n === 3 ? '화면을 터치해 <b>조준 · 사격</b><br>탄창이 비면 <b>🔄 재장전</b>' :
+        (n === 2 ? '숨었다 나오는 <b>3뚝 적 · 드론</b>을 맞히세요' : '헤드샷은 <b>한 방</b> · <b>30초</b> 서바이벌')) +
+      '</div>';
+    shootSfx('tick');
+  };
+  show();
+  const step = function () {
+    if (SHOOT.phase !== 'count') return;
+    n--;
+    if (n > 0) { show(); setTimeout(step, 680); return; }
+    if (center) center.innerHTML = '<div class="big go">GO!</div>';
+    shootSfx('go');
+    setTimeout(function () {
+      if (SHOOT.phase !== 'count') return;
+      if (center) center.innerHTML = '';
+      SHOOT.phase = 'play';
+      SHOOT.lastTs = 0;
+      SHOOT.startAt = performance.now();
+      SHOOT.pausedAt = 0;
+      SHOOT.pausedTotal = 0;
+      SHOOT.endsAt = 30000;
+      SHOOT.spawnAt = 260;
+      SHOOT.raf = requestAnimationFrame(shootTick);
+      updateShootHud();
+    }, 380);
+  };
+  setTimeout(step, 680);
+}
+function clearShootField() {
+  const f = SHOOT.field;
+  if (f) f.innerHTML = '';
+  SHOOT.enemies.forEach(function (en) { if (en.el && en.el.parentNode) en.el.parentNode.removeChild(en.el); });
+  SHOOT.enemies = [];
+  SHOOT.slots = [];
+}
+function endShootGame(quit) {
+  if (SHOOT.raf) { cancelAnimationFrame(SHOOT.raf); SHOOT.raf = 0; }
+  SHOOT.on = false;
+  SHOOT.phase = '';
+  clearShootField();
+  const root = $('#shoot-root');
+  if (root) { root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); }
+  const sel = $('#sh-select');
+  if (sel) sel.classList.remove('open');
+  const res = $('#sh-result');
+  if (res) { res.classList.remove('open'); res.innerHTML = ''; }
+  if (quit) openSheet('arcade');
+}
+function finishShootRound(downed) {
+  if (SHOOT.phase !== 'play') return;
+  SHOOT.phase = 'result';
+  if (SHOOT.raf) { cancelAnimationFrame(SHOOT.raf); SHOOT.raf = 0; }
+  SHOOT.enemies.forEach(function (en) { if (en.el) en.el.classList.remove('aiming'); });
+  const acc = SHOOT.shots ? Math.round(SHOOT.hits / SHOOT.shots * 100) : 0;
+  const bonus = Math.round(Math.max(0, SHOOT.hp) * 2);
+  SHOOT.score += bonus;
+  shootSfx('end');
+  showShootResult(SHOOT.score, acc, bonus, downed);
+}
+function showShootResult(score, acc, bonus, downed) {
+  const me = meMember();
+  const ex = (me && me.extra) || {};
+  const prevBest = Number(ex.bestShootScore) || 0;
+  const newBest = score > prevBest;
+  const g = SHOOT_GUNS[SHOOT.gun];
+  const others = shootRankRows().filter(function (r) { return !me || r.m.id !== me.id; });
+  const rank = me ? (others.filter(function (r) { return r.score > score; }).length + 1) : 0;
+  const box = function (k, v) {
+    return '<div class="box"><span class="k">' + k + '</span><b>' + v + '</b></div>';
+  };
+  const h = '<div class="sh-res-card">' +
+    '<h3>' + (downed ? '💀 다운 — 생존 실패' : (newBest ? '🏆 새 최고 기록!' : '🔫 30초 종료')) + '</h3>' +
+    '<div class="sub">' + (me ? esc(me.nickname) + '님의 사녹 서바이벌 · ' : '사녹 서바이벌 · ') + g.name + '</div>' +
+    '<div class="sh-res-score">' + fmtNum(score) + '<small>점</small></div>' +
+    '<div class="sh-res-grid">' +
+    box('킬', SHOOT.kills + '킬') + box('헤드샷', SHOOT.hs + '회') + box('명중률', acc + '%') +
+    '</div>' +
+    '<div class="sh-res-grid">' +
+    box('발사', SHOOT.shots + '발') + box('명중', SHOOT.hits + '발') + box('생존 보너스', '+' + fmtNum(bonus)) +
+    '</div>' +
+    '<div class="sh-res-note">' + (me
+      ? (newBest ? '최고 점수를 갈아치웠어요! ' : '') + '내 최고 <b>' + fmtNum(Math.max(prevBest, score)) + '점</b> · 클랜 ' + (rank || 1) + '위'
+      : '닉네임을 정하면 이 기록이 <b>[총게임]</b> 랭킹에 올라가요') + '</div>' +
+    '<div class="sh-res-acts">' +
+    '<button class="btn btn-primary" type="button" data-act="shoot-start">다시 도전</button>' +
+    '<button class="btn btn-sm btn-ghost" type="button" data-act="shoot-close">오락실로 돌아가기</button>' +
+    '</div></div>';
+  const res = $('#sh-result');
+  if (res) { res.innerHTML = h; res.classList.add('open'); }
+  const center = $('#sh-center');
+  if (center) center.innerHTML = '';
+  const rb = $('#sh-reload');
+  if (rb) rb.classList.remove('show', 'need');
+  if (!me) return;
+  const stamp = new Date().toISOString();
+  const patch = { shootPlays: (Number(ex.shootPlays) || 0) + 1, shootLastAt: stamp };
+  if (score > prevBest) {
+    patch.bestShootScore = score;
+    patch.bestShootAcc = acc;
+    patch.bestShootKills = SHOOT.kills;
+    patch.bestShootHs = SHOOT.hs;
+    patch.bestShootGun = SHOOT.gun;
+    patch.bestShootAt = stamp;
+  }
+  Store.saveCharacterExtras(me.id, patch).catch(function () { /* 조용히 */ });
+}
+
+/* ---------- [총게임] 랭킹 ---------- */
+function shootRankRows() {
+  return dedupeMembers(Store.data.members)
+    .filter(function (m) { return !!(m.extra && m.extra.bestShootScore > 0); })
+    .map(function (m) {
+      return {
+        m: m,
+        score: m.extra.bestShootScore || 0,
+        kills: m.extra.bestShootKills || 0,
+        hs: m.extra.bestShootHs || 0,
+        acc: m.extra.bestShootAcc || 0,
+        gun: m.extra.bestShootGun || '',
+        no: memberNo(m.id),
+        plaza: plazaOfMember(m)
+      };
+    })
+    .sort(function (a, b) { return b.score - a.score || b.kills - a.kills; });
+}
+function shootRankHTML() {
+  const rows = shootRankRows();
+  if (!rows.length) return '<div class="empty-state">아직 총게임 기록이 없어요.<br>첫 킬의 주인공이 되어 보세요 🔫</div>';
+  return '<div class="aim-rank">' + rows.slice(0, 10).map(function (r, i) {
+    const mine = r.m.id === state.meId;
+    return '<div class="aim-rank-row' + (i === 0 ? ' top1' : '') + (mine ? ' me' : '') + '">' +
+      '<span class="no">' + (i === 0 ? '👑' : (i + 1)) + '</span>' +
+      '<span class="nm">' + esc(r.m.nickname) +
+      (mine ? '<span class="chip gold" style="padding:0 5px;font-size:9px">나</span>' : '') +
+      '<span class="chip" style="padding:0 5px;font-size:9px">[총게임] ' + (r.kills || 0) + '킬</span></span>' +
+      '<span class="sc">' + fmtNum(r.score) + '</span>' +
+      '<span class="ms">' + (r.hs ? r.hs + '헤드' : '') + '</span>' +
+      '</div>';
+  }).join('') + '</div>';
 }
 
 /* ==========================================================================
@@ -5443,6 +6709,11 @@ function bindEvents() {
     else if (act === 'aim-start') { startAimGame(); }
     else if (act === 'aim-quit') { endAimGame(true); }
     else if (act === 'aim-close') { endAimGame(true); }
+    else if (act === 'shoot-start') { startShootGame(); }
+    else if (act === 'shoot-pick') { beginShootRound(t.dataset.gun || 'm416'); }
+    else if (act === 'shoot-reload') { startReload(); }
+    else if (act === 'shoot-quit' || act === 'shoot-close') { endShootGame(true); }
+    else if (act === 'sh-sound') { shootToggleSound(); }
     else if (act === 'supply-open') { doSupplyOpen(false); }
     else if (act === 'supply-practice') { doSupplyOpen(true); }
     else if (act === 'supply-today') {
