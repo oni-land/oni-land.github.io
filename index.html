@@ -9265,7 +9265,13 @@ function armAudio() {
 setInterval(function () {
   if (!CAROL.on || !CAROL.yt || !CAROL.yt.getPlayerState) return;
   try {
-    if (CAROL.yt.getPlayerState() === 0) { carolLog('tick:ended'); carolNext(); }
+    const st = CAROL.yt.getPlayerState();
+    if (st === 0) { carolLog('tick:ended'); carolNext(); return; }
+    if (st === 2) {                 /* 끝까지 재생된 뒤 멈춰 있는 경우 */
+      const d = CAROL.yt.getDuration ? CAROL.yt.getDuration() : 0;
+      const c = CAROL.yt.getCurrentTime ? CAROL.yt.getCurrentTime() : 0;
+      if (d > 0 && c >= d - 1) { carolLog('tick:end-paused'); carolNext(); }
+    }
   } catch (e) { /* 무시 */ }
 }, 5000);
 
