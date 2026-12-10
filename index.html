@@ -63,8 +63,8 @@ img,svg{display:block;max-width:100%}
 #fx{
   position:fixed;inset:0;pointer-events:none;z-index:5;
   background:
-    radial-gradient(120% 92% at 50% 46%, rgba(4,8,16,0) 52%, rgba(4,8,16,.3) 84%, rgba(4,8,16,.5) 100%),
-    linear-gradient(180deg, rgba(4,8,16,.42) 0%, rgba(4,8,16,0) 15%);
+    radial-gradient(120% 92% at 50% 46%, rgba(20,40,70,0) 62%, rgba(20,40,70,.06) 86%, rgba(20,40,70,.12) 100%),
+    linear-gradient(180deg, rgba(18,34,58,.10) 0%, rgba(18,34,58,0) 12%);
 }
 
 /* 엔티티 공통 */
@@ -1095,6 +1095,74 @@ img,svg{display:block;max-width:100%}
 .orn-row .time{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--muted-2)}
 .orn-row .msg{font-size:11.5px;line-height:1.5;color:#e7edff;margin-top:2px;word-break:break-word}
 .wtabs.three button{font-size:11.5px;padding:9px 4px;gap:4px}
+.wtabs.five{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.wtabs.five button{font-size:11px;padding:8px 3px;gap:3px;border-radius:9px}
+.wtabs.five button span:first-child{font-size:13px}
+
+/* ⚪ 눈덩이 굴리기 */
+.ball-hero{border-color:#3d6a8f;background:
+  radial-gradient(180px 120px at 88% 8%,rgba(120,200,255,.25),transparent 70%),
+  radial-gradient(220px 150px at 6% 96%,rgba(180,225,255,.3),transparent 72%),
+  linear-gradient(160deg,#1b2c40,#16243a 62%,#101a2c)}
+.ball-field{
+  position:relative;height:272px;border-radius:16px;overflow:hidden;touch-action:none;
+  border:1px solid #6d90b4;cursor:grab;
+  background:
+    radial-gradient(240px 120px at 50% 108%,rgba(255,255,255,.85),transparent 72%),
+    radial-gradient(160px 90px at 22% 26%,rgba(255,255,255,.75),transparent 70%),
+    radial-gradient(200px 110px at 84% 62%,rgba(255,255,255,.7),transparent 72%),
+    linear-gradient(180deg,#eaf3ff 0%,#dce9fa 58%,#c9dcf1 100%);
+  box-shadow:inset 0 -18px 34px rgba(150,180,215,.35), inset 0 10px 24px rgba(255,255,255,.6);
+}
+.ball-field::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.9) 1.2px, transparent 1.3px),radial-gradient(rgba(160,190,220,.5) 1px, transparent 1.1px);
+  background-size:46px 46px, 68px 68px;background-position:0 0, 22px 18px;
+}
+.ball-hint{position:absolute;left:0;right:0;top:9px;text-align:center;font-size:10.5px;font-weight:800;color:#6c88a6;letter-spacing:-.1px;pointer-events:none}
+.ball-trail{position:absolute;inset:0;pointer-events:none}
+.ball-obj{
+  position:absolute;left:50%;top:60%;width:30px;height:30px;margin:0;transform:translate(-50%,-50%);
+  border-radius:50%;pointer-events:none;transition:width .08s linear,height .08s linear;
+  background:radial-gradient(circle at 34% 30%,#ffffff,#f2f8ff 55%,#cfe0f2 100%);
+  border:1.5px solid rgba(140,170,205,.9);
+  box-shadow:0 6px 14px rgba(70,105,145,.35), inset -4px -6px 10px rgba(160,190,220,.5);
+}
+.ball-obj span{
+  position:absolute;inset:12%;border-radius:50%;
+  background:radial-gradient(circle at 62% 66%,rgba(255,255,255,.9),transparent 55%);opacity:.7;
+}
+.ball-cm{
+  position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+  padding:5px 13px;border-radius:999px;background:rgba(20,38,60,.82);border:1px solid rgba(180,215,245,.5);
+  color:#eaf6ff;font-family:var(--mono);font-size:13px;font-weight:900;letter-spacing:.4px;pointer-events:none;
+}
+.ball-puff{
+  position:absolute;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;
+  background:#ffffff;box-shadow:0 0 8px rgba(255,255,255,.9);pointer-events:none;
+  animation:ballPuff .9s ease-out forwards;
+}
+@keyframes ballPuff{0%{opacity:.95;transform:scale(.7)}100%{opacity:0;transform:translate(14px,-10px) scale(1.9)}}
+.ball-bar{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.rank-row.me .nick{color:#ffe6a3}
+
+/* 🍢 오뎅바 */
+.oden-hero{border-color:#6b3a2a;background:
+  radial-gradient(180px 120px at 88% 8%,rgba(255,160,90,.28),transparent 70%),
+  radial-gradient(220px 150px at 6% 96%,rgba(226,59,59,.22),transparent 72%),
+  linear-gradient(160deg,#38211a,#2a1a22 62%,#16131c)}
+.oden-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.oden-pick{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 7px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(9,15,28,.55);color:var(--muted)}
+.oden-pick .ico{font-size:22px;line-height:1.1}
+.oden-pick .nm{font-size:11px;font-weight:900;color:#e9eefb}
+.oden-pick .pr{font-size:9px;font-weight:800;color:var(--muted-2)}
+.oden-pick.active{border-color:#ffb15c;background:rgba(255,177,92,.14);box-shadow:inset 0 0 0 1px rgba(255,177,92,.42)}
+.oden-pick.active .pr{color:#ffd9a8}
+.hot-item .cup{width:38px;height:38px;flex:0 0 auto}
+.oden-ico{display:grid;place-items:center;font-size:20px;border-radius:10px;background:rgba(255,177,92,.12);border:1px solid #5c3a22}
+.oden-steam{animation:odenSteam 3.4s ease-in-out infinite}
+@keyframes odenSteam{0%,100%{opacity:.25;transform:translateY(2px)}50%{opacity:.75;transform:translateY(-4px)}}
 
 /* ============================================================
    9. 반응형 · 모션
@@ -1391,7 +1459,8 @@ const state = {
   draft: null,
   dirty: false,
   modalMemberId: '',
-  winterTab: 'hot',        // 겨울 놀이 시트 — 'hot' | 'snow' | 'tree'
+  winterTab: 'hot',        // 겨울 놀이 시트 — 'hot' | 'snow' | 'ball' | 'oden' | 'tree'
+  odenPick: 'skewer',      // 오뎅바에서 고른 메뉴
   hotTo: '',               // 핫초코를 건넬 클랜원 id
   hotTop: 'mallow',        // 고른 토핑
   hotQuery: '',            // 받는 사람 검색어
@@ -1444,6 +1513,12 @@ function charExtrasOf(raw) {
   /* ⛄ 눈사람 (character jsonb 안 snowman — 테이블 변경 없음) */
   const sn = snowmanOf(raw);
   if (sn) out.snowman = { on: 1, name: sn.name, hat: sn.hat, scarf: sn.scarf, face: sn.face, x: sn.x, y: sn.y, at: sn.at };
+  /* ⚪ 눈덩이 굴리기 최고 기록 */
+  const bc = Math.round(Number(raw.snowBestCm));
+  if (isFinite(bc) && bc > 0) out.snowBestCm = Math.min(99999, bc);
+  const br = Math.round(Number(raw.snowRolls));
+  if (isFinite(br) && br > 0) out.snowRolls = Math.min(99999, br);
+  if (typeof raw.snowBestAt === 'string' && raw.snowBestAt) out.snowBestAt = raw.snowBestAt.slice(0, 32);
   /* 🎄 크리스마스 트리 오너먼트 (character jsonb 안 tree — 테이블 변경 없음) */
   const tr = treeOf(raw);
   if (tr) out.tree = { on: 1, kind: tr.kind, msg: tr.msg, at: tr.at };
@@ -1998,27 +2073,36 @@ const Store = {
     });
   },
 
-  /* ☕ 핫초코 행만 따로 가져오기 (게시판 최근 120개 밖으로 밀린 기록까지) — 실패해도 조용히 넘어갑니다 */
+  /* ☕ 핫초코 · 🍢 오뎅바 행만 따로 가져오기 (게시판 최근 120개 밖으로 밀린 기록까지) — 실패해도 조용히 넘어갑니다 */
   loadHotPosts: function () {
     if (!LIVE) return Promise.resolve(false);
-    const q = 'oni_board?select=*&message=like.' + encodeURIComponent('[핫초코]') + '*&order=created_at.desc';
-    return sbFetch(q, { headers: { 'Range': '0-199' } }).then(function (rows) {
-      if (!Array.isArray(rows) || !rows.length) return false;
+    const qs = [
+      'oni_board?select=*&message=like.' + encodeURIComponent('[핫초코]') + '*&order=created_at.desc',
+      'oni_board?select=*&message=like.' + encodeURIComponent('[오뎅바]') + '*&order=created_at.desc'
+    ];
+    return Promise.all(qs.map(function (q) {
+      return sbFetch(q, { headers: { 'Range': '0-199' } }).catch(function () { return []; });
+    })).then(function (sets) {
+      let added = 0;
       const seen = {};
       Store.data.board.forEach(function (b) { seen[String(b.id)] = true; });
       const add = [];
-      rows.forEach(function (b) {
-        const id = String(b.id);
-        if (seen[id]) return;
-        seen[id] = true;
-        add.push({ id: id, writer: String(b.writer || ''), message: String(b.message || ''), is_notice: !!b.is_notice, created_at: b.created_at || new Date().toISOString() });
+      (sets || []).forEach(function (rows) {
+        if (!Array.isArray(rows)) return;
+        rows.forEach(function (b) {
+          const id = String(b.id);
+          if (seen[id]) return;
+          seen[id] = true;
+          add.push({ id: id, writer: String(b.writer || ''), message: String(b.message || ''), is_notice: !!b.is_notice, created_at: b.created_at || new Date().toISOString() });
+        });
       });
-      if (add.length) {
+      added = add.length;
+      if (added) {
         Store.data.board = Store.data.board.concat(add).sort(function (a, b) {
           return String(a.created_at).localeCompare(String(b.created_at));
         });
       }
-      return add.length > 0;
+      return added > 0;
     }).catch(function () { return false; });
   },
 
@@ -2950,10 +3034,10 @@ const MIN_PLAZA_COUNT = 2;       // 항상 1광장·2광장 두 곳은 열어 �
 /* 집 자리 50칸 — 광장을 둘러싼 마을. 가까운 자리부터 1번.
    (남쪽 진입로와 동·서 길은 비워 두었습니다) */
 const PLAZA_SLOTS = [
-  { x: 1320, y: 1950 }, { x: 1180, y: 1685 }, { x: 2160, y: 1950 }, { x: 1460, y: 2215 }, { x: 2300, y: 1685 },
-  { x: 1040, y: 1950 }, { x: 2020, y: 2215 }, { x: 900,  y: 1685 }, { x: 1180, y: 2215 }, { x: 1320, y: 890 },
-  { x: 2440, y: 1950 }, { x: 2300, y: 2215 }, { x: 2160, y: 890 },  { x: 760,  y: 1950 }, { x: 2580, y: 1685 },
-  { x: 900,  y: 2215 }, { x: 1040, y: 890 },  { x: 1740, y: 625 },  { x: 1460, y: 625 },  { x: 620,  y: 1685 },
+  { x: 1320, y: 2455 }, { x: 1180, y: 1685 }, { x: 2160, y: 2455 }, { x: 3000, y: 2455 }, { x: 2470, y: 1220 },
+  { x: 1040, y: 2455 }, { x: 2020, y: 2215 }, { x: 900,  y: 1685 }, { x: 480,  y: 2455 }, { x: 1320, y: 890 },
+  { x: 2440, y: 2455 }, { x: 2300, y: 2215 }, { x: 2160, y: 890 },  { x: 760,  y: 1950 }, { x: 2720, y: 1160 },
+  { x: 760,  y: 2455 }, { x: 1040, y: 890 },  { x: 1740, y: 625 },  { x: 1460, y: 625 },  { x: 620,  y: 1685 },
   { x: 2020, y: 625 },  { x: 2440, y: 890 },  { x: 1180, y: 625 },  { x: 2580, y: 2215 }, { x: 2720, y: 1950 },
   { x: 760,  y: 890 },  { x: 620,  y: 2215 }, { x: 2300, y: 625 },  { x: 480,  y: 1950 }, { x: 2860, y: 1685 },
   { x: 900,  y: 625 },  { x: 1600, y: 360 },  { x: 1880, y: 360 },  { x: 340,  y: 1685 }, { x: 2720, y: 890 },
@@ -2961,6 +3045,36 @@ const PLAZA_SLOTS = [
   { x: 3000, y: 1950 }, { x: 1040, y: 360 },  { x: 340,  y: 2215 }, { x: 620,  y: 625 },  { x: 200,  y: 1950 },
   { x: 2440, y: 360 },  { x: 3140, y: 1685 }, { x: 760,  y: 360 },  { x: 3000, y: 890 },  { x: 2860, y: 625 }
 ];
+
+const XMAS = { x: 1810 + PX, y: 1240 + PY };
+
+/* ---------- 존(구역) — 🎄 트리존 · ⛄ 눈사람존 ----------
+   트리 둘레는 넉넉한 안전 영역으로 비워 두고(집 배치 금지),
+   눈사람존은 광장 남서쪽 넓은 눈밭에 따로 만듭니다. */
+const TREE_ZONE = { x: XMAS.x, y: XMAS.y + 10, rx: 300, ry: 215 };   /* 안전 반경 */
+const SNOW_FIELD = { x0: 900, y0: 1740, x1: 1630, y1: 2150 };        /* 눈사람존 눈밭 */
+const BALL_PAD = { x: 1500, y: 1815, r: 74 };                        /* ⚪ 눈덩이 굴리기 자리 */
+const ODEN_SPOT = { x: 1880, y: 1900 };                              /* 🍢 오뎅바 자리 */
+const HOUSE_BOX = { w: 128, h: 250 };                                /* 집 그림이 차지하는 반폭 · 높이 */
+function inSnowField(x, y, pad) {
+  const p = pad || 0;
+  return x > SNOW_FIELD.x0 - p && x < SNOW_FIELD.x1 + p && y > SNOW_FIELD.y0 - p && y < SNOW_FIELD.y1 + p;
+}
+function inTreeZone(x, y, pad) {
+  const p = pad || 0;
+  const dx = (x - TREE_ZONE.x) / (TREE_ZONE.rx + p), dy = (y - TREE_ZONE.y) / (TREE_ZONE.ry + p);
+  return dx * dx + dy * dy <= 1;
+}
+/* 집 한 채가 차지하는 네모가 존 · 시설에 걸치는지 (걸치면 가까운 안전한 자리로 보정) */
+function houseBoxHits(x, y) {
+  const x0 = x - HOUSE_BOX.w, x1 = x + HOUSE_BOX.w, y0 = y - HOUSE_BOX.h, y1 = y + 6;
+  if (x1 > SNOW_FIELD.x0 && x0 < SNOW_FIELD.x1 && y1 > SNOW_FIELD.y0 && y0 < SNOW_FIELD.y1) return 'snow';
+  if (x1 > ODEN_SPOT.x - 140 && x0 < ODEN_SPOT.x + 140 && y1 > ODEN_SPOT.y - 220 && y0 < ODEN_SPOT.y + 20) return 'oden';
+  const cx = clamp(TREE_ZONE.x, x0, x1), cy = clamp(TREE_ZONE.y, y0, y1);
+  const dx = (cx - TREE_ZONE.x) / TREE_ZONE.rx, dy = (cy - TREE_ZONE.y) / TREE_ZONE.ry;
+  if (dx * dx + dy * dy <= 1) return 'tree';
+  return '';
+}
 
 const FACIL = [
   { id: 'arch', kind: 'arch', x: 1300 + PX, y: 800 + PY, ix: 1300 + PX, iy: 890 + PY, label: 'ONI 아치', pill: false },
@@ -2970,10 +3084,10 @@ const FACIL = [
   { id: 'fire', kind: 'fire', x: 1300 + PX, y: 1120 + PY, ix: 1300 + PX, iy: 1200 + PY, label: '모닥불', pill: false },
   { id: 'table', kind: 'table', x: 1540 + PX, y: 1210 + PY, ix: 1540 + PX, iy: 1282 + PY, label: '치킨 테이블', pill: false },
   { id: 'hot', kind: 'hot', x: 1675 + PX, y: 995 + PY, ix: 1675 + PX, iy: 1068 + PY, label: '핫초코 머신', pill: true, verb: '열기', ico: '☕' },
-  { id: 'snow', kind: 'snow', x: 1065 + PX, y: 1192 + PY, ix: 1065 + PX, iy: 1262 + PY, label: '눈사람 만들기', pill: true, verb: '열기', ico: '⛄' }
+  { id: 'snow', kind: 'snow', x: 1120, y: 1850, ix: 1120, iy: 1900, label: '눈사람존', pill: true, verb: '열기', ico: '⛄' },
+  { id: 'ball', kind: 'ball', x: BALL_PAD.x, y: BALL_PAD.y, ix: BALL_PAD.x, iy: BALL_PAD.y + 30, label: '눈덩이 굴리기', pill: true, verb: '놀기', ico: '⚪' },
+  { id: 'oden', kind: 'oden', x: ODEN_SPOT.x, y: ODEN_SPOT.y, ix: ODEN_SPOT.x, iy: ODEN_SPOT.y + 30, label: 'ONI 오뎅바', pill: true, verb: '입장', ico: '🍢' }
 ];
-const XMAS = { x: 1810 + PX, y: 1240 + PY };
-
 const SAY_QUICK = ['ㅎㅇ!', '스쿼드 구함!', '치킨 ㄱ?', '보급 먹자', '메리 크리스마스! 🎄'];
 const EMOTES = ['😀', '🔥', '👍', '🍗', '🎄', '🎁', '❄️', '🤝'];
 const STAGE_BUBBLE_MS = 15 * 60 * 1000;
@@ -3032,7 +3146,7 @@ function latestPostBy(nick) {
   if (!key) return null;
   const list = Store.data.board;
   for (let i = list.length - 1; i >= 0; i--) {
-    if (isHotPost(list[i])) continue;          /* 핫초코 기록은 말풍선·게시판에 쓰지 않음 */
+    if (isSidePost(list[i])) continue;          /* 핫초코 · 오뎅바 기록은 말풍선·게시판에 쓰지 않음 */
     if (String(list[i].writer || '').trim().toLowerCase() === key) return list[i];
   }
   return null;
@@ -3098,50 +3212,88 @@ function worldBgSVG() {
   const s = [];
   s.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">');
   s.push('<defs>' +
-    '<radialGradient id="grassG" cx="0.5" cy="0.42" r="0.75">' +
-    '<stop offset="0" stop-color="#35604f"/><stop offset="0.5" stop-color="#254f43"/><stop offset="1" stop-color="#173a33"/>' +
+    '<radialGradient id="snowG" cx="0.5" cy="0.38" r="0.82">' +
+    '<stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#f8fcff"/><stop offset="1" stop-color="#e7f1fc"/>' +
     '</radialGradient>' +
-    '<linearGradient id="stoneG" x1="0" y1="0" x2="0.18" y2="1">' +
-    '<stop offset="0" stop-color="#8b8578"/><stop offset="0.55" stop-color="#767268"/><stop offset="1" stop-color="#605e56"/>' +
+    '<linearGradient id="stoneG" x1="0" y1="0" x2="0.16" y2="1">' +
+    '<stop offset="0" stop-color="#f2f8ff"/><stop offset="0.55" stop-color="#e4effc"/><stop offset="1" stop-color="#d3e3f5"/>' +
     '</linearGradient>' +
     '<linearGradient id="pathG" x1="0" y1="0" x2="0" y2="1">' +
-    '<stop offset="0" stop-color="#86816f"/><stop offset="1" stop-color="#625f56"/>' +
+    '<stop offset="0" stop-color="#e6effa"/><stop offset="1" stop-color="#d2e2f3"/>' +
     '</linearGradient>' +
-    '<pattern id="tileP" width="88" height="88" patternUnits="userSpaceOnUse">' +
-    '<path d="M0 0H88M0 0V88" stroke="#ffffff" stroke-opacity="0.11" stroke-width="2"/>' +
-    '<path d="M44 0V88M0 44H88" stroke="#000000" stroke-opacity="0.07" stroke-width="1"/>' +
+    '<pattern id="tileP" width="132" height="132" patternUnits="userSpaceOnUse">' +
+    '<ellipse cx="34" cy="38" rx="30" ry="10" fill="#a9c0da" opacity="0.1"/>' +
+    '<ellipse cx="94" cy="86" rx="34" ry="11" fill="#ffffff" opacity="0.5"/>' +
+    '<ellipse cx="30" cy="102" rx="22" ry="7" fill="#ffffff" opacity="0.4"/>' +
+    '<path d="M6 74 q16 -7 32 0" stroke="#a9c0da" stroke-opacity="0.16" stroke-width="2" fill="none"/>' +
+    '<path d="M78 22 q16 -6 30 1" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2.4" fill="none"/>' +
+    '<circle cx="66" cy="56" r="1.7" fill="#ffffff" opacity="0.85"/>' +
+    '<circle cx="112" cy="44" r="1.3" fill="#ffffff" opacity="0.7"/>' +
+    '<circle cx="20" cy="22" r="1.4" fill="#a9c0da" opacity="0.35"/>' +
     '</pattern>' +
-    '<pattern id="grassP" width="62" height="62" patternUnits="userSpaceOnUse">' +
-    '<circle cx="10" cy="14" r="1.8" fill="#3f7a5f" opacity=".35"/>' +
-    '<circle cx="38" cy="34" r="1.5" fill="#0f2a24" opacity=".45"/>' +
-    '<circle cx="50" cy="10" r="1.2" fill="#4d8a6a" opacity=".3"/>' +
-    '<circle cx="24" cy="52" r="1.3" fill="#3a6f58" opacity=".3"/>' +
+    '<pattern id="snowP" width="84" height="84" patternUnits="userSpaceOnUse">' +
+    '<circle cx="12" cy="16" r="1.9" fill="#ffffff" opacity=".9"/>' +
+    '<circle cx="46" cy="38" r="1.5" fill="#ffffff" opacity=".75"/>' +
+    '<circle cx="66" cy="12" r="1.2" fill="#ffffff" opacity=".6"/>' +
+    '<circle cx="30" cy="64" r="1.4" fill="#ffffff" opacity=".7"/>' +
+    '<circle cx="58" cy="72" r="1" fill="#b9cde4" opacity=".5"/>' +
+    '<circle cx="6" cy="46" r="1.1" fill="#c3d6ea" opacity=".45"/>' +
     '</pattern>' +
-    '<radialGradient id="warmPool"><stop offset="0" stop-color="#ffb15c" stop-opacity=".45"/><stop offset="1" stop-color="#ffb15c" stop-opacity="0"/></radialGradient>' +
-    '<radialGradient id="coolPool"><stop offset="0" stop-color="#3ae7ff" stop-opacity=".3"/><stop offset="1" stop-color="#3ae7ff" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="warmPool"><stop offset="0" stop-color="#ffc27a" stop-opacity=".42"/><stop offset="1" stop-color="#ffc27a" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="coolPool"><stop offset="0" stop-color="#8fdcff" stop-opacity=".3"/><stop offset="1" stop-color="#8fdcff" stop-opacity="0"/></radialGradient>' +
     '<clipPath id="plazaClip"><path d="' + PLAZA_PATH + '"/>' +
     '<rect x="0" y="950" width="752" height="164"/><rect x="1848" y="950" width="752" height="164"/>' +
     '<rect x="1198" y="1380" width="204" height="520"/></clipPath>' +
     '</defs>');
 
-  /* 넓어진 땅 전체의 잔디 */
-  s.push('<rect width="' + W + '" height="' + H + '" fill="url(#grassG)"/>');
-  s.push('<rect width="' + W + '" height="' + H + '" fill="url(#grassP)"/>');
+  /* ---------- 넓어진 땅 전체 — 하얀 겨울 눈밭 ---------- */
+  s.push('<rect width="' + W + '" height="' + H + '" fill="url(#snowG)"/>');
+  s.push('<rect width="' + W + '" height="' + H + '" fill="url(#snowP)"/>');
 
-  /* 마을 길 — 광장 그림의 길을 땅 끝까지 이어 줍니다 */
+  /* 눈 언덕 · 그늘 — 은은한 눈 결 */
+  const rnd = seedRnd(20261224);
+  s.push('<g>');
+  for (let i = 0; i < 26; i++) {
+    const x = 120 + rnd() * (W - 240), y = 160 + rnd() * (H - 300);
+    const rx = 120 + rnd() * 210, ry = 38 + rnd() * 58;
+    s.push('<ellipse cx="' + x.toFixed(0) + '" cy="' + (y + ry * 0.5).toFixed(0) + '" rx="' + rx.toFixed(0) + '" ry="' + ry.toFixed(0) + '" fill="#a9c1dc" opacity=".10"/>');
+    s.push('<ellipse cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" rx="' + (rx * 0.92).toFixed(0) + '" ry="' + (ry * 0.86).toFixed(0) + '" fill="#ffffff" opacity="' + (0.3 + rnd() * 0.25).toFixed(2) + '"/>');
+    s.push('<ellipse cx="' + (x - rx * 0.2).toFixed(0) + '" cy="' + (y - ry * 0.22).toFixed(0) + '" rx="' + (rx * 0.5).toFixed(0) + '" ry="' + (ry * 0.44).toFixed(0) + '" fill="#ffffff" opacity=".55"/>');
+  }
+  s.push('</g>');
+
+  /* ---------- 길 — 밟아서 다져진 눈 ---------- */
   const roadY = 950 + PY, roadH = 164;
   s.push('<g fill="url(#pathG)">' +
     '<rect x="0" y="' + roadY + '" width="' + (PX + 752) + '" height="' + roadH + '"/>' +
     '<rect x="' + (PX + 1848) + '" y="' + roadY + '" width="' + (W - PX - 1848) + '" height="' + roadH + '"/>' +
     '<rect x="' + (PX + 1198) + '" y="' + (PY + 1380) + '" width="204" height="' + (H - PY - 1380) + '"/>' +
     '</g>');
+  /* 길 가장자리 — 눈이 살짝 덮인 경계 */
+  s.push('<g fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="6">' +
+    '<path d="M0 ' + (roadY + 3) + ' H' + (PX + 752) + '"/><path d="M0 ' + (roadY + roadH - 3) + ' H' + (PX + 752) + '"/>' +
+    '<path d="M' + (PX + 1848) + ' ' + (roadY + 3) + ' H' + W + '"/><path d="M' + (PX + 1848) + ' ' + (roadY + roadH - 3) + ' H' + W + '"/>' +
+    '<path d="M' + (PX + 1201) + ' ' + (PY + 1380) + ' V' + H + '"/><path d="M' + (PX + 1399) + ' ' + (PY + 1380) + ' V' + H + '"/>' +
+    '</g>');
 
-  /* 눈 자국 · 흙 패치 (땅 전체) */
-  const rnd = seedRnd(20261224);
-  s.push('<g fill="#e9f2ff" opacity=".07">');
-  for (let i = 0; i < 40; i++) {
-    const x = 120 + rnd() * (W - 240), y = 120 + rnd() * (H - 240);
-    s.push('<ellipse cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" rx="' + (30 + rnd() * 70).toFixed(0) + '" ry="' + (12 + rnd() * 26).toFixed(0) + '"/>');
+  /* 발자국 — 길 · 광장을 오간 자국 */
+  function footTrail(x, y, n, dx, dy, spread) {
+    const g = [];
+    const ang = Math.atan2(dy, dx) * 57.2958;
+    for (let i = 0; i < n; i++) {
+      const fx = x + dx * i + (i % 2 ? spread : -spread) * 0.45;
+      const fy = y + dy * i + (i % 2 ? spread : -spread) * 0.2;
+      g.push('<ellipse cx="' + fx.toFixed(0) + '" cy="' + fy.toFixed(0) + '" rx="7.5" ry="4" fill="#9db4cf" opacity=".3" transform="rotate(' + ang.toFixed(0) + ' ' + fx.toFixed(0) + ' ' + fy.toFixed(0) + ')"/>');
+    }
+    return g.join('');
+  }
+  s.push('<g>');
+  for (let x = 60; x < 1080; x += 128) s.push(footTrail(x, roadY + 74, 6, 22, 4, 16));
+  for (let x = 2340; x < W - 60; x += 128) s.push(footTrail(x, roadY + 88, 6, 22, -3, 16));
+  for (let y = 1740; y < H - 80; y += 122) s.push(footTrail(PX + 1300 + 26, y, 6, 3, 20, 14));
+  for (let i = 0; i < 26; i++) {
+    const x = 120 + rnd() * (W - 240), y = 300 + rnd() * (H - 400);
+    s.push(footTrail(x, y, 3 + Math.floor(rnd() * 4), 18 + rnd() * 12, (rnd() - 0.5) * 20, 14));
   }
   s.push('</g>');
 
@@ -3155,48 +3307,36 @@ function worldBgSVG() {
     '<rect x="1198" y="1380" width="204" height="520"/>' +
     '</g>');
 
-  /* 광장 바닥 */
+  /* 광장 바닥 — 다져진 눈 */
   s.push('<path d="' + PLAZA_PATH + '" fill="url(#stoneG)"/>');
   s.push('<g clip-path="url(#plazaClip)"><rect width="' + PW + '" height="' + PH + '" fill="url(#tileP)"/></g>');
-  s.push('<path d="' + PLAZA_PATH + '" fill="none" stroke="#4f4d46" stroke-opacity=".28" stroke-width="30"/>');
-  s.push('<path d="' + PLAZA_PATH + '" fill="none" stroke="#d7cdb2" stroke-opacity=".3" stroke-width="8"/>');
-  s.push('<path d="' + PLAZA_PATH + '" fill="none" stroke="#0a1120" stroke-opacity=".22" stroke-width="2.5"/>');
-  /* 바닥 이음선 · 금 */
+  s.push('<path d="' + PLAZA_PATH + '" fill="none" stroke="#ffffff" stroke-opacity=".95" stroke-width="22"/>');
+  s.push('<path d="' + PLAZA_PATH + '" fill="none" stroke="#a6bcd6" stroke-opacity=".55" stroke-width="3"/>');
+  s.push('<path d="' + PLAZA_PATH + '" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.4"/>');
+  /* 바닥 결 · 눈 자국 */
   const crk = seedRnd(4242);
-  s.push('<g stroke="#3f3d37" stroke-opacity=".28" stroke-width="2" fill="none">');
-  for (let i = 0; i < 16; i++) {
+  s.push('<g stroke="#9db4d0" stroke-opacity=".22" stroke-width="2.4" fill="none">');
+  for (let i = 0; i < 14; i++) {
     const x = 820 + crk() * 940, y = 800 + crk() * 540;
-    const dx = 30 + crk() * 90, dy = (crk() - 0.5) * 40;
+    const dx = 50 + crk() * 130, dy = (crk() - 0.5) * 26;
     s.push('<path d="M' + x.toFixed(0) + ' ' + y.toFixed(0) + ' q' + (dx / 2).toFixed(0) + ' ' + (dy / 2).toFixed(0) + ' ' + dx.toFixed(0) + ' ' + dy.toFixed(0) + '"/>');
   }
   s.push('</g>');
 
   /* 광장 중앙 문양 */
-  s.push('<g opacity=".12" fill="none" stroke="#f4ecd8">' +
+  s.push('<g opacity=".22" fill="none" stroke="#8ba8c6">' +
     '<circle cx="1300" cy="1040" r="196" stroke-width="4"/>' +
     '<circle cx="1300" cy="1040" r="170" stroke-width="1.6" stroke-dasharray="10 14"/>' +
     '</g>');
 
-  /* 빛 웅덩이 */
-  s.push('<ellipse cx="1300" cy="1120" rx="320" ry="200" fill="url(#warmPool)" opacity=".42"/>');
-  s.push('<ellipse cx="1300" cy="790" rx="280" ry="150" fill="url(#coolPool)" opacity=".5"/>');
-  s.push('<ellipse cx="1610" cy="960" rx="150" ry="110" fill="url(#warmPool)" opacity=".35"/>');
-  s.push('<ellipse cx="990" cy="960" rx="150" ry="110" fill="url(#warmPool)" opacity=".3"/>');
+  /* 빛 웅덩이 — 눈 위에 번지는 등불 빛 */
+  s.push('<ellipse cx="1300" cy="1120" rx="320" ry="200" fill="url(#warmPool)" opacity=".5"/>');
+  s.push('<ellipse cx="1300" cy="790" rx="280" ry="150" fill="url(#coolPool)" opacity=".55"/>');
+  s.push('<ellipse cx="1610" cy="960" rx="150" ry="110" fill="url(#warmPool)" opacity=".4"/>');
+  s.push('<ellipse cx="990" cy="960" rx="150" ry="110" fill="url(#warmPool)" opacity=".34"/>');
 
-  /* ---------- 광장 눈밭 (눈사람 마당) ---------- */
-  s.push('<g>' +
-    '<ellipse cx="1155" cy="1295" rx="228" ry="101" fill="#e6f0fd" opacity=".22"/>' +
-    '<ellipse cx="1152" cy="1292" rx="196" ry="82" fill="#f8fcff" opacity=".2"/>' +
-    '<ellipse cx="1042" cy="1258" rx="58" ry="24" fill="#ffffff" opacity=".22"/>' +
-    '<ellipse cx="1272" cy="1318" rx="64" ry="26" fill="#ffffff" opacity=".18"/>' +
-    '<ellipse cx="1150" cy="1352" rx="48" ry="17" fill="#ffffff" opacity=".18"/>' +
-    '<path d="M939 1300 Q1155 1200 1371 1300" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" stroke-dasharray="10 16"/>' +
-    '<g fill="#ffffff">' +
-    '<circle cx="1012" cy="1338" r="2.6" opacity=".55"/><circle cx="1240" cy="1286" r="2.2" opacity=".5"/>' +
-    '<circle cx="1168" cy="1250" r="2" opacity=".45"/><circle cx="1092" cy="1240" r="1.8" opacity=".4"/>' +
-    '<circle cx="1252" cy="1352" r="2" opacity=".4"/><circle cx="978" cy="1268" r="1.8" opacity=".4"/>' +
-    '</g>' +
-    '</g>');
+  /* ☕ 핫초코 머신 앞 발자국 */
+  s.push('<g>' + footTrail(1620, 1320, 5, 18, -12, 14) + '</g>');
 
   /* 안쪽 정원 나무 · 덤불 */
   s.push(treeSVG(430, 1080, 1.15, true));
@@ -3207,8 +3347,8 @@ function worldBgSVG() {
   s.push(treeSVG(2060, 700, .85, true));
   s.push('<g>');
   [[860, 700, 1], [1740, 690, .9], [880, 1320, .85], [1730, 1330, 1]].forEach(function (b) {
-    s.push('<ellipse cx="' + b[0] + '" cy="' + b[1] + '" rx="' + (26 * b[2]) + '" ry="' + (15 * b[2]) + '" fill="#1d4a3a"/>');
-    s.push('<ellipse cx="' + (b[0] - 6) + '" cy="' + (b[1] - 7) + '" rx="' + (14 * b[2]) + '" ry="' + (7 * b[2]) + '" fill="#e9f2ff" opacity=".22"/>');
+    s.push('<ellipse cx="' + b[0] + '" cy="' + b[1] + '" rx="' + (26 * b[2]) + '" ry="' + (15 * b[2]) + '" fill="#2a5c48"/>');
+    s.push('<ellipse cx="' + (b[0] - 6) + '" cy="' + (b[1] - 7) + '" rx="' + (14 * b[2]) + '" ry="' + (7 * b[2]) + '" fill="#f4faff" opacity=".75"/>');
   });
   s.push('</g>');
 
@@ -3231,6 +3371,25 @@ function worldBgSVG() {
 
   s.push('</g>');
 
+  /* ---------- 존(구역) 표시 — 🎄 트리존 · ⛄ 눈사람존 ---------- */
+  /* 🎄 트리존 : 트리 둘레 넉넉한 안전 영역 (집 배치 금지) */
+  s.push('<g>' +
+    '<ellipse cx="' + TREE_ZONE.x + '" cy="' + (TREE_ZONE.y + 10) + '" rx="' + TREE_ZONE.rx + '" ry="' + TREE_ZONE.ry + '" fill="#ffffff" opacity=".5"/>' +
+    '<ellipse cx="' + TREE_ZONE.x + '" cy="' + (TREE_ZONE.y + 10) + '" rx="' + TREE_ZONE.rx + '" ry="' + TREE_ZONE.ry + '" fill="none" stroke="#d9b874" stroke-opacity=".6" stroke-width="4" stroke-dasharray="18 15"/>' +
+    '<ellipse cx="' + TREE_ZONE.x + '" cy="' + (TREE_ZONE.y + 10) + '" rx="' + (TREE_ZONE.rx - 26) + '" ry="' + (TREE_ZONE.ry - 18) + '" fill="none" stroke="#e8d3a4" stroke-opacity=".5" stroke-width="2" stroke-dasharray="8 12"/>' +
+    '<text x="' + (TREE_ZONE.x - 28) + '" y="' + (TREE_ZONE.y + 96) + '" text-anchor="end" font-size="30" font-weight="900" letter-spacing="2" fill="#c2a059" opacity=".55" font-family="sans-serif">🎄 TREE ZONE</text>' +
+    '</g>');
+
+  /* ⛄ 눈사람존 : 넓은 눈밭 + 점선 경계 */
+  s.push('<g>' +
+    '<rect x="' + SNOW_FIELD.x0 + '" y="' + SNOW_FIELD.y0 + '" width="' + (SNOW_FIELD.x1 - SNOW_FIELD.x0) + '" height="' + (SNOW_FIELD.y1 - SNOW_FIELD.y0) + '" rx="110" fill="#ffffff" opacity=".62"/>' +
+    '<rect x="' + SNOW_FIELD.x0 + '" y="' + SNOW_FIELD.y0 + '" width="' + (SNOW_FIELD.x1 - SNOW_FIELD.x0) + '" height="' + (SNOW_FIELD.y1 - SNOW_FIELD.y0) + '" rx="110" fill="none" stroke="#9fbdd9" stroke-opacity=".55" stroke-width="4" stroke-dasharray="16 14"/>' +
+    '<ellipse cx="1080" cy="2010" rx="150" ry="52" fill="#ffffff" opacity=".55"/>' +
+    '<ellipse cx="1430" cy="2190" rx="130" ry="44" fill="#ffffff" opacity=".45"/>' +
+    '<path d="M ' + (SNOW_FIELD.x0 + 60) + ' 1890 q 120 -34 240 -6 q 120 28 250 -2" fill="none" stroke="#b6cbe2" stroke-opacity=".5" stroke-width="3" stroke-dasharray="12 14"/>' +
+    '<text x="1075" y="' + (SNOW_FIELD.y1 - 34) + '" text-anchor="middle" font-size="30" font-weight="900" letter-spacing="2" fill="#8fb0d0" opacity=".6" font-family="sans-serif">⛄ SNOWMAN ZONE</text>' +
+    '</g>');
+
   /* ---------- 바깥 마을 풍경 (넓어진 땅) ---------- */
   const vr = seedRnd(77121);
   function nearHouse(x, y, d) {
@@ -3244,6 +3403,12 @@ function worldBgSVG() {
     const pad2 = pad || 0;
     if (y > roadY - pad2 && y < roadY + roadH + pad2) return true;
     if (x > PX + 1198 - pad2 && x < PX + 1402 + pad2 && y > PY + 1300) return true;
+    return false;
+  }
+  function reserved(x, y, pad) {
+    if (inSnowField(x, y, pad)) return true;
+    if (inTreeZone(x, y, pad)) return true;
+    if (x > 1700 - pad && x < 2080 + pad && y > 1600 - pad && y < 2020 + pad) return true;   /* 🍢 오뎅바 */
     return false;
   }
   /* 땅 끝 숲 */
@@ -3260,20 +3425,31 @@ function worldBgSVG() {
     s.push(treeSVG(W - 90 - vr() * 90, y + 60, 1 + vr() * 0.5, true));
   }
   s.push('</g>');
-  /* 마을 사이 나무 · 덤불 */
+  /* 마을 사이 나무 · 덤불 (집 · 존 · 길은 비워 둠) */
   s.push('<g>');
-  for (let i = 0; i < 300; i++) {
+  for (let i = 0; i < 320; i++) {
     const x = 160 + vr() * (W - 320), y = 300 + vr() * (H - 420);
     if (onRoad(x, y, 130)) continue;
-    if (nearHouse(x, y, 120)) continue;
+    if (nearHouse(x, y, 130)) continue;
+    if (reserved(x, y, 70)) continue;
     if (Math.abs(x - (PX + 1300)) < 820 && y > PY + 620 && y < PY + 1460) continue;  /* 광장 안쪽은 위에서 그림 */
     const k = 0.55 + vr() * 0.55;
     if (vr() > 0.62) {
       s.push(treeSVG(x, y, k, true));
     } else {
-      s.push('<ellipse cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" rx="' + (18 + 20 * k).toFixed(0) + '" ry="' + (10 + 11 * k).toFixed(0) + '" fill="#1d4a3a"/>');
-      s.push('<ellipse cx="' + (x - 5).toFixed(0) + '" cy="' + (y - 6).toFixed(0) + '" rx="' + (9 + 10 * k).toFixed(0) + '" ry="' + (5 + 5 * k).toFixed(0) + '" fill="#e9f2ff" opacity=".2"/>');
+      s.push('<ellipse cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" rx="' + (18 + 20 * k).toFixed(0) + '" ry="' + (10 + 11 * k).toFixed(0) + '" fill="#2a5c48"/>');
+      s.push('<ellipse cx="' + (x - 5).toFixed(0) + '" cy="' + (y - 6).toFixed(0) + '" rx="' + (9 + 10 * k).toFixed(0) + '" ry="' + (5 + 5 * k).toFixed(0) + '" fill="#f4faff" opacity=".8"/>');
     }
+  }
+  s.push('</g>');
+  /* 눈 언덕 (마을 사이 둔덕) */
+  s.push('<g>');
+  for (let i = 0; i < 26; i++) {
+    const x = 180 + vr() * (W - 360), y = 340 + vr() * (H - 460);
+    if (onRoad(x, y, 60) || nearHouse(x, y, 90) || reserved(x, y, 40)) continue;
+    const k = 0.7 + vr() * 0.7;
+    s.push('<ellipse cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" rx="' + (44 * k).toFixed(0) + '" ry="' + (16 * k).toFixed(0) + '" fill="#ffffff" opacity=".9"/>');
+    s.push('<path d="M' + (x - 44 * k).toFixed(0) + ' ' + y.toFixed(0) + ' q' + (44 * k).toFixed(0) + ' ' + (-22 * k).toFixed(0) + ' ' + (88 * k).toFixed(0) + ' 0" fill="none" stroke="#c3d7ea" stroke-opacity=".55" stroke-width="2"/>');
   }
   s.push('</g>');
   /* 마을 길 램프 */
@@ -3287,7 +3463,6 @@ function worldBgSVG() {
   s.push('</svg>');
   return s.join('');
 }
-
 /* ==========================================================================
    6. 보급상자 집 · 시설 그림
    ========================================================================== */
@@ -3539,6 +3714,96 @@ function facilArtSVG(kind) {
       '<g fill="#ffffff"><circle cx="112" cy="96" r="2" opacity=".5"/><circle cx="28" cy="104" r="1.8" opacity=".45"/><circle cx="196" cy="112" r="2" opacity=".4"/><circle cx="76" cy="122" r="1.6" opacity=".4"/><circle cx="150" cy="84" r="1.6" opacity=".35"/></g>' +
       '</svg>';
   }
+  if (kind === 'oden') {
+    /* 🍢 ONI 오뎅바 — 김이 모락모락 나는 포장마차 */
+    return '<svg class="facil-svg" width="252" height="228" viewBox="0 0 252 228" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<defs><radialGradient id="odenGlow"><stop offset="0" stop-color="#ffb15c" stop-opacity=".42"/><stop offset="1" stop-color="#ffb15c" stop-opacity="0"/></radialGradient></defs>' +
+      '<ellipse cx="126" cy="216" rx="104" ry="12" fill="#04070d" opacity=".38"/>' +
+      '<ellipse cx="126" cy="150" rx="118" ry="86" fill="url(#odenGlow)"/>' +
+      /* 뒤 기둥 · 천막 */
+      '<rect x="30" y="76" width="8" height="132" rx="3" fill="#5a3d26" stroke="#080d16" stroke-width="1.4"/>' +
+      '<rect x="214" y="76" width="8" height="132" rx="3" fill="#5a3d26" stroke="#080d16" stroke-width="1.4"/>' +
+      /* 지붕 (빨강 · 흰 줄무늬 차양) */
+      '<path d="M18 78 h216 l14 30 h-244 z" fill="#e23b3b" stroke="#080d16" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<g fill="#fff6f2" opacity=".92">' +
+      '<path d="M34 78 h20 l-6 30 h-20 z"/><path d="M74 78 h20 l-6 30 h-20 z"/>' +
+      '<path d="M114 78 h20 l-6 30 h-20 z"/><path d="M154 78 h20 l-6 30 h-20 z"/><path d="M194 78 h20 l-6 30 h-20 z"/>' +
+      '</g>' +
+      '<path d="M4 108 q11 9 22 0 q11 9 22 0 q11 9 22 0 q11 9 22 0 q11 9 22 0 q11 9 22 0 q11 9 22 0 q11 9 22 0 q11 9 22 0 q11 9 22 0" fill="none" stroke="#080d16" stroke-width="2.4" stroke-linecap="round"/>' +
+      /* 간판 */
+      '<rect x="56" y="20" width="140" height="34" rx="7" fill="#3a2b1e" stroke="#080d16" stroke-width="2"/>' +
+      '<text x="126" y="37" text-anchor="middle" font-size="14" font-weight="900" letter-spacing=".4" fill="#ffe08a" font-family="sans-serif">🍢 ONI 오뎅바</text>' +
+      '<text x="126" y="49" text-anchor="middle" font-size="6.6" font-weight="800" letter-spacing="1.8" fill="#cfe3ff" font-family="sans-serif">ODEN BAR</text>' +
+      '<path d="M56 20 Q126 10 196 20" fill="none" stroke="#eef6ff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M60 54 V74 M192 54 V74" stroke="#5a3d26" stroke-width="3"/>' +
+      /* 카운터 · 앞판 */
+      '<rect x="26" y="128" width="200" height="16" rx="3" fill="#a8763f" stroke="#080d16" stroke-width="2"/>' +
+      '<rect x="32" y="144" width="188" height="64" rx="4" fill="#8a5f31" stroke="#080d16" stroke-width="2"/>' +
+      '<g stroke="#6d4a24" stroke-width="1.6" opacity=".8"><path d="M32 162 h188"/><path d="M32 184 h188"/></g>' +
+      '<rect x="44" y="151" width="78" height="20" rx="3" fill="#f2e5cf" stroke="#080d16" stroke-width="1.2"/>' +
+      '<text x="83" y="165" text-anchor="middle" font-size="7.2" font-weight="900" fill="#7f2a1c" font-family="sans-serif">어묵 500 · 국물 무료</text>' +
+      /* 어묵 솥 */
+      '<g transform="translate(126,141)">' +
+      '<ellipse cx="0" cy="8" rx="52" ry="12" fill="#c9d4e2" stroke="#080d16" stroke-width="2"/>' +
+      '<path d="M-52 2 v-14 h104 v14 a52 12 0 0 1 -104 0 z" fill="#b8c5d6" stroke="#080d16" stroke-width="2"/>' +
+      '<ellipse cx="0" cy="-12" rx="52" ry="12" fill="#8a5c2c" stroke="#080d16" stroke-width="2"/>' +
+      '<ellipse cx="0" cy="-12" rx="44" ry="8.6" fill="#a9702f" opacity=".85"/>' +
+      /* 꼬치어묵 */
+      '<g stroke="#c9a06a" stroke-width="2.2" stroke-linecap="round">' +
+      '<path d="M-32 -14 L-40 -54"/><path d="M-10 -16 L-12 -60"/><path d="M12 -16 L16 -58"/><path d="M32 -14 L40 -52"/>' +
+      '</g>' +
+      '<g fill="#f4d79c" stroke="#c08a3e" stroke-width="1">' +
+      '<path d="M-44 -50 q8 -14 16 -2 q-2 12 -14 12 z"/>' +
+      '<path d="M-20 -58 q10 -12 16 2 q-4 12 -14 10 z"/>' +
+      '<path d="M6 -56 q10 -12 16 2 q-4 12 -14 10 z"/>' +
+      '<path d="M34 -50 q8 -14 16 -2 q-2 12 -14 12 z"/>' +
+      '</g>' +
+      '<g stroke="#ffffff" stroke-opacity=".5" stroke-width="2.6" fill="none" stroke-linecap="round" class="oden-steam">' +
+      '<path d="M-40 -66 q-5 -10 1 -18 q6 -8 1 -16"/>' +
+      '<path d="M-6 -72 q-5 -10 1 -18 q6 -8 1 -16"/>' +
+      '<path d="M30 -66 q-5 -10 1 -18 q6 -8 1 -16"/>' +
+      '</g>' +
+      '</g>' +
+      /* 종이컵 · 물떡 */
+      '<g transform="translate(196,112)"><path d="M-12 -8 h24 l-3 16 h-18 z" fill="#f7fbff" stroke="#080d16" stroke-width="1.4"/><path d="M-8 -8 h16" stroke="#e23b3b" stroke-width="2.4"/></g>' +
+      '<g transform="translate(58,112)"><circle cx="0" cy="0" r="9" fill="#fdf6e8" stroke="#080d16" stroke-width="1.3"/><path d="M-4 -2 q4 -4 8 0" stroke="#d8b98a" stroke-width="1.4" fill="none"/></g>' +
+      /* 매달린 등 */
+      '<path d="M40 108 V126" stroke="#080d16" stroke-width="2"/><rect x="30" y="126" width="20" height="24" rx="6" fill="#ffb15c" stroke="#080d16" stroke-width="1.6" opacity=".95"/>' +
+      '<text x="40" y="142" text-anchor="middle" font-size="9" font-family="sans-serif">🍢</text>' +
+      '<path d="M212 108 V126" stroke="#080d16" stroke-width="2"/><rect x="202" y="126" width="20" height="24" rx="6" fill="#ffb15c" stroke="#080d16" stroke-width="1.6" opacity=".95"/>' +
+      '<text x="212" y="142" text-anchor="middle" font-size="9" font-family="sans-serif">🍜</text>' +
+      /* 발판 */
+      '<rect x="22" y="206" width="208" height="10" rx="4" fill="#6d4a24" stroke="#080d16" stroke-width="1.8"/>' +
+      '<ellipse cx="126" cy="210" rx="118" ry="7" fill="#eef6ff" opacity=".28"/>' +
+      '<circle cx="36" cy="36" r="2" fill="#ffffff" opacity=".35"/><circle cx="222" cy="60" r="2" fill="#ffffff" opacity=".3"/>' +
+      '</svg>';
+  }
+  if (kind === 'ball') {
+    /* ⚪ 눈덩이 굴리기 — 눈밭의 커다란 눈덩이 */
+    return '<svg class="facil-svg" width="188" height="164" viewBox="0 0 188 164" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<ellipse cx="94" cy="152" rx="82" ry="11" fill="#04070d" opacity=".34"/>' +
+      '<ellipse cx="94" cy="146" rx="86" ry="18" fill="#ffffff" opacity=".5"/>' +
+      /* 굴러온 자국 */
+      '<path d="M14 146 q22 -6 40 -2" stroke="#b9cde4" stroke-width="3" fill="none" stroke-dasharray="7 8" opacity=".8"/>' +
+      '<g fill="#ffffff"><circle cx="30" cy="142" r="3.4" opacity=".8"/><circle cx="44" cy="139" r="2.4" opacity=".7"/><circle cx="56" cy="141" r="1.8" opacity=".6"/></g>' +
+      /* 눈덩이 */
+      '<circle cx="96" cy="118" r="30" fill="#fbfdff" stroke="#9fb9d6" stroke-width="2.4"/>' +
+      '<path d="M70 124 a30 30 0 0 0 52 0" fill="#dbe8f6" opacity=".55"/>' +
+      '<path d="M74 112 q10 8 22 4" stroke="#d6e5f5" stroke-width="2" fill="none"/>' +
+      '<path d="M82 130 q12 6 26 0" stroke="#d6e5f5" stroke-width="2" fill="none"/>' +
+      '<ellipse cx="84" cy="104" rx="8" ry="5" fill="#ffffff" opacity=".9"/>' +
+      /* 크기 재는 자 */
+      '<rect x="140" y="60" width="7" height="92" rx="2" fill="#8a6242" stroke="#080d16" stroke-width="1.3"/>' +
+      '<g stroke="#6d4a24" stroke-width="1.4"><path d="M140 74 h7"/><path d="M140 88 h7"/><path d="M140 102 h7"/><path d="M140 116 h7"/><path d="M140 130 h7"/></g>' +
+      /* 표지판 */
+      '<rect x="20" y="30" width="112" height="42" rx="6" fill="#8a6242" stroke="#080d16" stroke-width="2"/>' +
+      '<rect x="25" y="35" width="102" height="32" rx="4" fill="#3a2b1e"/>' +
+      '<text x="76" y="50" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffe08a" font-family="sans-serif">⚪ 눈덩이 굴리기</text>' +
+      '<text x="76" y="62" text-anchor="middle" font-size="7.6" font-weight="800" letter-spacing=".8" fill="#cfe3ff" font-family="sans-serif">SNOWBALL ROLL</text>' +
+      '<path d="M20 30 Q76 22 132 30" fill="none" stroke="#eef6ff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>' +
+      '<g fill="#ffffff"><circle cx="150" cy="46" r="2" opacity=".6"/><circle cx="30" cy="92" r="1.8" opacity=".5"/><circle cx="166" cy="112" r="1.6" opacity=".45"/></g>' +
+      '</svg>';
+  }
   /* 치킨 테이블 */
   return '<svg class="facil-svg" width="176" height="140" viewBox="0 0 176 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
     '<ellipse cx="88" cy="128" rx="72" ry="10" fill="#04070d" opacity=".4"/>' +
@@ -3620,7 +3885,29 @@ function plazaMembers(p) {
 function slotOfMember(m) {
   const n = memberNo(m.id);
   if (!n) return null;
-  return PLAZA_SLOTS[(n - 1) % PLAZA_SLOTS.length] || null;
+  const s = PLAZA_SLOTS[(n - 1) % PLAZA_SLOTS.length] || null;
+  return safeHouseSlot(s, n);
+}
+/* 이미 저장된 집 자리가 트리존 · 눈사람존 안이면(예전 배치) 그릴 때만 가까운 안전한 자리로 보정합니다.
+   DB의 posX/posY · 장식 · 게임 기록은 그대로 두고, 화면에서만 옮겨 그립니다. */
+function safeHouseSlot(slot, n) {
+  if (!slot || !houseBoxHits(slot.x, slot.y)) return slot;
+  const len = PLAZA_SLOTS.length, start = ((n || 1) - 1) % len;
+  for (let k = 1; k <= len; k++) {
+    const s = PLAZA_SLOTS[(start + k) % len];
+    if (s && !houseBoxHits(s.x, s.y)) return s;
+  }
+  return slot;
+}
+/* 트리존 안에 서 있지 않게 살짝 밀어냅니다 (저장된 좌표가 존 안일 때) */
+function safeStandPos(x, y) {
+  let px = x, py = y;
+  if (inTreeZone(px, py, 8)) {
+    const ang = Math.atan2((py - TREE_ZONE.y) || 1, (px - TREE_ZONE.x) || -1);
+    px = TREE_ZONE.x + Math.cos(ang) * (TREE_ZONE.rx + 52);
+    py = TREE_ZONE.y + Math.sin(ang) * (TREE_ZONE.ry + 46);
+  }
+  return { x: clamp(px, 80, WORLD.w - 80), y: clamp(py, 150, WORLD.h - 60) };
 }
 function plazaLabel(m) { return plazaOfMember(m) + '광장 · ' + memberNo(m.id) + '번'; }
 
@@ -3763,10 +4050,11 @@ function npcHome(m, idx) {
   /* 광장 안: 황금각으로 겹치지 않게 둘러 서기 */
   const a = i * 2.399963 + (hashNum(m.id) % 100) / 100 * 0.55;
   const r = 0.42 + (hashNum(m.id + 'r') % 55) / 100;
-  return {
+  const spot = {
     x: clamp(1300 + PX + Math.cos(a) * r * 330, 1160, 2240),
     y: clamp(1060 + PY + Math.sin(a) * r * 220, 960, 1660)
   };
+  return safeStandPos(spot.x, spot.y);
 }
 
 function buildEntities(force) {
@@ -3994,8 +4282,9 @@ function placeMe(initial) {
     mePos.x = START_POS.x;
     mePos.y = START_POS.y;
   }
-  mePos.x = clamp(mePos.x, 80, WORLD.w - 80);
-  mePos.y = clamp(mePos.y, 150, WORLD.h - 60);
+  const safe = safeStandPos(mePos.x, mePos.y);
+  mePos.x = safe.x;
+  mePos.y = safe.y;
   if (initial) { cam.x = mePos.x; cam.y = mePos.y; }
   else { mePos.target = { x: mePos.x, y: mePos.y }; }
   clampCam();
@@ -4120,6 +4409,8 @@ function enterNear() {
   else if (nearTarget.id === 'arcade') openSheet('arcade');
   else if (nearTarget.id === 'hot') openWinter('hot');
   else if (nearTarget.id === 'snow') openWinter('snow');
+  else if (nearTarget.id === 'ball') openWinter('ball');
+  else if (nearTarget.id === 'oden') openWinter('oden');
   else if (nearTarget.id === 'tree') openWinter('tree');
 }
 
@@ -4163,6 +4454,8 @@ function tapFacil(id) {
   if (id === 'arcade') { openSheet('arcade'); return; }
   if (id === 'hot') { openWinter('hot'); return; }
   if (id === 'snow') { openWinter('snow'); return; }
+  if (id === 'ball') { openWinter('ball'); return; }
+  if (id === 'oden') { openWinter('oden'); return; }
   if (id === 'tree') { openWinter('tree'); return; }
   const d = Math.hypot(f.ix - mePos.x, f.iy - mePos.y);
   if (f.pill && d < NEAR_DIST * 0.75) {
@@ -4410,8 +4703,8 @@ function renderBoardSheet(keepScroll) {
   const prevList = keepScroll ? $('#sheet-body .board-list') : null;
   const prevTop = prevList ? prevList.scrollTop : 0;
   const me = meMember();
-  /* ☕ 핫초코 기록은 전용 목록에서만 보여 줌 — 게시판은 깔끔하게 */
-  const posts = Store.data.board.filter(function (p) { return !isHotPost(p); }).slice(-80).reverse();
+  /* ☕ 핫초코 · 🍢 오뎅바 기록은 전용 목록에서만 보여 줌 — 게시판은 깔끔하게 */
+  const posts = Store.data.board.filter(function (p) { return !isSidePost(p); }).slice(-80).reverse();
   const notices = posts.filter(function (p) { return p.is_notice; }).slice(0, 3);
   let h = '';
   if (notices.length) {
@@ -4459,20 +4752,26 @@ function filteredMembers() {
 function miniMapSVG() {
   const W = WORLD.w, H = WORLD.h;
   let s = '<svg class="minimap" data-act="minimap" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="광장 지도 — 누르면 그곳으로 이동해요">';
-  s += '<rect width="' + W + '" height="' + H + '" fill="#14261f"/>';
+  s += '<rect width="' + W + '" height="' + H + '" fill="#e2ecf8"/>';
+  s += '<g fill="#ffffff" opacity=".7"><rect x="0" y="0" width="' + W + '" height="' + H + '" rx="0"/></g>';
   /* 길 */
-  s += '<g fill="#6f6d64">' +
+  s += '<g fill="#c3d5e9">' +
     '<rect x="0" y="' + (950 + PY) + '" width="' + (PX + 752) + '" height="164"/>' +
     '<rect x="' + (PX + 1848) + '" y="' + (950 + PY) + '" width="' + (W - PX - 1848) + '" height="164"/>' +
     '<rect x="' + (PX + 1198) + '" y="' + (PY + 1380) + '" width="204" height="' + (H - PY - 1380) + '"/>' +
     '</g>';
-  s += '<g transform="translate(' + PX + ',' + PY + ')"><path d="' + PLAZA_PATH + '" fill="#8b877a"/></g>';
-  s += '<g fill="#2f6b52" opacity=".9">' +
+  s += '<g transform="translate(' + PX + ',' + PY + ')"><path d="' + PLAZA_PATH + '" fill="#f2f8ff" stroke="#b7cbe1" stroke-width="6"/></g>';
+  s += '<g fill="#5f9478" opacity=".85">' +
     '<circle cx="' + (430 + PX) + '" cy="' + (1080 + PY) + '" r="40"/>' +
     '<circle cx="' + (2180 + PX) + '" cy="' + (1080 + PY) + '" r="40"/>' +
     '<circle cx="' + (1300 + PX) + '" cy="' + (120 + PY) + '" r="46"/></g>';
+  /* ⛄ 눈사람존 · 🎄 트리존 */
+  s += '<rect x="' + SNOW_FIELD.x0 + '" y="' + SNOW_FIELD.y0 + '" width="' + (SNOW_FIELD.x1 - SNOW_FIELD.x0) + '" height="' + (SNOW_FIELD.y1 - SNOW_FIELD.y0) + '" rx="90" fill="#ffffff" opacity=".95"/>';
+  s += '<rect x="' + SNOW_FIELD.x0 + '" y="' + SNOW_FIELD.y0 + '" width="' + (SNOW_FIELD.x1 - SNOW_FIELD.x0) + '" height="' + (SNOW_FIELD.y1 - SNOW_FIELD.y0) + '" rx="90" fill="none" stroke="#8fb3d6" stroke-width="6" stroke-dasharray="18 14"/>';
+  s += '<ellipse cx="' + TREE_ZONE.x + '" cy="' + TREE_ZONE.y + '" rx="' + TREE_ZONE.rx + '" ry="' + TREE_ZONE.ry + '" fill="#fff7e2" opacity=".9"/>';
+  s += '<ellipse cx="' + TREE_ZONE.x + '" cy="' + TREE_ZONE.y + '" rx="' + TREE_ZONE.rx + '" ry="' + TREE_ZONE.ry + '" fill="none" stroke="#d9b874" stroke-width="6" stroke-dasharray="18 14"/>';
   /* 광장 이름 */
-  s += '<text x="' + (PX + 1300) + '" y="' + (PY + 1000) + '" text-anchor="middle" font-size="58" font-weight="900" fill="#efe9d8" opacity=".28" font-family="sans-serif">' + (state.plaza || 1) + '광장</text>';
+  s += '<text x="' + (PX + 1300) + '" y="' + (PY + 1000) + '" text-anchor="middle" font-size="58" font-weight="900" fill="#7d95b3" opacity=".38" font-family="sans-serif">' + (state.plaza || 1) + '광장</text>';
   /* 집 */
   Object.keys(ENT.houses || {}).forEach(function (id) {
     const sl = ENT.houses[id];
@@ -4489,11 +4788,15 @@ function miniMapSVG() {
   s += '<circle cx="' + (960 + PX) + '" cy="' + (1155 + PY) + '" r="24" fill="#ff5fa2" stroke="#0a1018" stroke-width="5"/>';
   s += '<text x="' + (960 + PX) + '" y="' + (1155 + PY + 10) + '" text-anchor="middle" font-size="26" font-family="sans-serif">🎮</text>';
   s += '<circle cx="' + (1810 + PX) + '" cy="' + (1240 + PY) + '" r="18" fill="#2f8a58" stroke="#0a1018" stroke-width="4"/>';
-  /* ☕ 핫초코 머신 · ⛄ 눈사람 눈밭 */
+  /* ☕ 핫초코 머신 · ⛄ 눈사람 눈밭 · ⚪ 눈덩이 · 🍢 오뎅바 */
   s += '<circle cx="' + (1675 + PX) + '" cy="' + (995 + PY) + '" r="17" fill="#c98a4b" stroke="#0a1018" stroke-width="4"/>';
   s += '<text x="' + (1675 + PX) + '" y="' + (995 + PY + 9) + '" text-anchor="middle" font-size="22" font-family="sans-serif">☕</text>';
-  s += '<circle cx="' + (1065 + PX) + '" cy="' + (1192 + PY) + '" r="17" fill="#eef6ff" stroke="#0a1018" stroke-width="4"/>';
-  s += '<text x="' + (1065 + PX) + '" y="' + (1192 + PY + 9) + '" text-anchor="middle" font-size="22" font-family="sans-serif">⛄</text>';
+  s += '<circle cx="1120" cy="1850" r="17" fill="#eef6ff" stroke="#0a1018" stroke-width="4"/>';
+  s += '<text x="1120" y="1859" text-anchor="middle" font-size="22" font-family="sans-serif">⛄</text>';
+  s += '<circle cx="' + BALL_PAD.x + '" cy="' + BALL_PAD.y + '" r="17" fill="#f6fbff" stroke="#0a1018" stroke-width="4"/>';
+  s += '<text x="' + BALL_PAD.x + '" y="' + (BALL_PAD.y + 9) + '" text-anchor="middle" font-size="20" font-family="sans-serif">⚪</text>';
+  s += '<circle cx="' + ODEN_SPOT.x + '" cy="' + ODEN_SPOT.y + '" r="20" fill="#e23b3b" stroke="#0a1018" stroke-width="5"/>';
+  s += '<text x="' + ODEN_SPOT.x + '" y="' + (ODEN_SPOT.y + 9) + '" text-anchor="middle" font-size="22" font-family="sans-serif">🍢</text>';
   /* 내 위치 */
   s += '<circle cx="' + mePos.x.toFixed(0) + '" cy="' + mePos.y.toFixed(0) + '" r="30" fill="none" stroke="#ffc93c" stroke-width="8" opacity=".55"/>';
   s += '<circle cx="' + mePos.x.toFixed(0) + '" cy="' + mePos.y.toFixed(0) + '" r="18" fill="#ffc93c" stroke="#0a1018" stroke-width="6"/>';
@@ -6695,17 +6998,29 @@ function snowmanOf(raw) {
   };
 }
 
-/* 광장 눈밭 자리 20칸 (세계 좌표) */
-const SNOW_ZONE = { x: 1555, y: 1595 };
+/* 광장 눈밭 자리 16칸 (⛄ 눈사람존 — 넓은 눈밭) */
+const SNOW_ZONE = { x: 1240, y: 1960 };
 const SNOW_SPOTS = (function () {
   const out = [];
   for (let r = 0; r < 4; r++) {
     for (let c = 0; c < 4; c++) {
-      out.push({ x: 1490 + c * 72 + (r % 2 ? 24 : 0), y: 1518 + r * 47 });
+      out.push({ x: 985 + c * 152 + (r % 2 ? 44 : 0), y: 1898 + r * 74 });
     }
   }
   return out;
 })();
+function snowSpotInField(x, y) {
+  try { return inSnowField(x / 100 * WORLD.w, y / 100 * WORLD.h, -10); } catch (e) { return false; }
+}
+/* 저장된 눈사람 자리 — 옛 자리(광장 안)면 눈사람존 빈자리로 옮겨 그립니다 (DB는 그대로) */
+function snowSpotOf(m) {
+  const sm = m && m.snowman;
+  if (!sm) return null;
+  if (sm.x != null && sm.y != null && snowSpotInField(sm.x, sm.y)) return { x: sm.x, y: sm.y };
+  const n = memberNo(m.id);
+  const p = SNOW_SPOTS[(n > 0 ? n - 1 : hashNum(m.id)) % SNOW_SPOTS.length];
+  return { x: p.x / WORLD.w * 100, y: p.y / WORLD.h * 100 };
+}
 function snowFreeSpot(meId) {
   const used = snowRoster().filter(function (m) { return m.id !== meId; });
   for (let i = 0; i < SNOW_SPOTS.length; i++) {
@@ -6801,8 +7116,9 @@ function snowmanSVG(sm) {
 /* 광장에 서 있는 눈사람 엔티티 */
 function snowmanEl(m) {
   const sm = m.snowman;
-  const x = (sm.x == null ? SNOW_ZONE.x / WORLD.w * 100 : sm.x) / 100 * WORLD.w;
-  const y = (sm.y == null ? SNOW_ZONE.y / WORLD.h * 100 : sm.y) / 100 * WORLD.h;
+  const spot = snowSpotOf(m) || { x: 50, y: 78 };
+  const x = spot.x / 100 * WORLD.w;
+  const y = spot.y / 100 * WORLD.h;
   const d = document.createElement('button');
   d.type = 'button';
   d.className = 'ent snowman';
@@ -6828,8 +7144,9 @@ function tapSnowman(id) {
   const m = Store.memberById(id);
   if (!m || !m.snowman) return;
   const sm = m.snowman;
-  const x = (sm.x == null ? SNOW_ZONE.x / WORLD.w * 100 : sm.x) / 100 * WORLD.w;
-  const y = (sm.y == null ? SNOW_ZONE.y / WORLD.h * 100 : sm.y) / 100 * WORLD.h;
+  const spot = snowSpotOf(m) || { x: 50, y: 78 };
+  const x = spot.x / 100 * WORLD.w;
+  const y = spot.y / 100 * WORLD.h;
   walkTo(x, y + 58, true);
   toast('⛄ ' + (sm.name ? '"' + sm.name + '" · ' : '') + m.nickname + '님이 만든 눈사람' + (sm.at ? ' · ' + fmtRel(sm.at) : ''), 'good');
 }
@@ -7038,7 +7355,224 @@ function tapOrn(id) {
   toast(o.emoji + ' ' + m.nickname + '님의 ' + o.name + msg, 'good', 4200);
 }
 
+/* ==========================================================================
+   10.9 🍢 ONI 오뎅바 — 포장마차 (기존 oni_board 에 "[오뎅바] 메뉴 ｜ 한마디" 행으로 저장)
+   · 게시판 · 말풍선에서는 걸러 내고 오뎅바 전용 목록으로만 보여 줍니다
+   ========================================================================== */
+const ODEN_TAG = '[오뎅바]';
+const ODEN_MENU = [
+  { id: 'skewer', name: '꼬치어묵', ico: '🍢', price: '500' },
+  { id: 'muldduk', name: '물떡', ico: '🥟', price: '500' },
+  { id: 'soup', name: '종이컵 국물', ico: '🥣', price: '무료' }
+];
+const ODEN_MENU_MAP = {};
+ODEN_MENU.forEach(function (m) { ODEN_MENU_MAP[m.id] = m; });
+const ODEN_QUICK = ['국물 한 잔 하고 가세요 🥣', '오늘도 화이팅! 🍢', '물떡은 필수 🥟', '스쿼드 전에 원기 충전 🔫'];
+
+function odenMenu(id) { return ODEN_MENU_MAP[id] || ODEN_MENU[0]; }
+function isOdenPost(b) { return !!b && String(b.message || '').indexOf(ODEN_TAG) === 0; }
+/* 활동 기록(핫초코 · 오뎅바)은 게시판 · 말풍선에 올리지 않습니다 */
+function isSidePost(b) { return isHotPost(b) || isOdenPost(b); }
+/* "[오뎅바] 메뉴 | 한마디" → { id, menu, msg, from, at } */
+function odenParse(b) {
+  if (!isOdenPost(b)) return null;
+  const rest = String(b.message).slice(ODEN_TAG.length).trim();
+  const parts = rest.split('｜');
+  if (!parts.length) return null;
+  return {
+    id: String(b.id || ''),
+    menu: odenMenu(String(parts[0] || '').trim()).id,
+    msg: parts.slice(1).join('｜').trim().slice(0, 60),
+    from: String(b.writer || ''),
+    at: String(b.created_at || '')
+  };
+}
+function odenPosts() {
+  const out = [];
+  (Store.data.board || []).forEach(function (b) { const p = odenParse(b); if (p) out.push(p); });
+  out.sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+  return out;
+}
+function odenFromMember(m) {
+  if (!m) return [];
+  const k = nickKey(m.nickname);
+  return odenPosts().filter(function (p) { return nickKey(p.from) === k; });
+}
+function odenTodayCount() {
+  const t = todayYmd();
+  return odenPosts().filter(function (p) {
+    const d = new Date(p.at);
+    return !isNaN(d.getTime()) && ymd(d) === t;
+  }).length;
+}
+function odenText(menuId, msg) {
+  const m = String(msg || '').replace(/[｜]/g, ' ').trim();
+  return ODEN_TAG + ' ' + odenMenu(menuId).id + ODEN_SEP + m;
+}
+const ODEN_SEP = ' ｜ ';
+function giveOden() {
+  const me = meMember();
+  if (!me) { toast('먼저 닉네임을 정해 주세요 🙂', 'warn'); openWho(); return; }
+  const m = odenMenu(state.odenPick || 'skewer');
+  const input = $('#oden-msg');
+  const msg = (input ? input.value : '').trim().slice(0, 40);
+  const btn = $('#oden-give');
+  if (btn) { btn.disabled = true; btn.textContent = '받는 중…'; }
+  const text = odenText(m.id, msg);
+  const tmpId = 'tmp' + Date.now();
+  Store.data.board.push({ id: tmpId, tmp: true, writer: me.nickname, message: text, is_notice: false, created_at: new Date().toISOString() });
+  if (input) input.value = '';
+  showEmote(m.ico);
+  renderWinterSheet();
+  SHEET_SIG.winter = winterSig();
+  Store.addBoard(me.nickname, text, false).then(function () {
+    Store.data.board = Store.data.board.filter(function (p) { return p.id !== tmpId; });
+    toast(m.ico + ' ' + m.name + ' 한 그릇 받았어요! 따끈하네요 🍢', 'good');
+    if (state.sheet === 'winter') { renderWinterSheet(); SHEET_SIG.winter = winterSig(); }
+  }).catch(function (err) {
+    Store.data.board = Store.data.board.filter(function (p) { return p.id !== tmpId; });
+    if (state.sheet === 'winter') { renderWinterSheet(); SHEET_SIG.winter = winterSig(); }
+    toast('오뎅바 기록을 남기지 못했어요: ' + (err && err.message ? err.message : err), 'warn');
+  });
+}
+function odenMenuRank() {
+  const map = {};
+  odenPosts().forEach(function (p) {
+    if (!map[p.menu]) map[p.menu] = 0;
+    map[p.menu]++;
+  });
+  return ODEN_MENU.map(function (m) { return { id: m.id, name: m.name, ico: m.ico, n: map[m.id] || 0 }; })
+    .sort(function (a, b) { return b.n - a.n; });
+}
+
+/* ---------- ⚪ 눈덩이 굴리기 ---------- */
+const BALL = { rolled: 0, cm: 0, x: 0.5, y: 0.62, dragging: false, lx: 0, ly: 0, live: false, puffs: 0 };
+function ballMyBest() {
+  const me = meMember();
+  const v = me && me.extra ? Number(me.extra.snowBestCm) : 0;
+  return isFinite(v) && v > 0 ? Math.round(v) : 0;
+}
+function ballMyRolls() {
+  const me = meMember();
+  const v = me && me.extra ? Number(me.extra.snowRolls) : 0;
+  return isFinite(v) && v > 0 ? Math.round(v) : 0;
+}
+function ballRank() {
+  return dedupeMembers(Store.data.members)
+    .map(function (m) {
+      const v = m.extra ? Number(m.extra.snowBestCm) : 0;
+      return { nick: m.nickname, cm: isFinite(v) && v > 0 ? Math.round(v) : 0, me: m.id === state.meId };
+    })
+    .filter(function (r) { return r.cm > 0; })
+    .sort(function (a, b) { return b.cm - a.cm; })
+    .slice(0, 5);
+}
+function ballCmLabel(cm) { return (cm >= 100 ? (cm / 100).toFixed(2) + ' m' : cm + ' cm'); }
+function renderBall() {
+  const f = $('#ball-field'), el = $('#ball-obj');
+  if (!f || !el) return;
+  const w = f.clientWidth || 300, h = f.clientHeight || 260;
+  el.style.left = (BALL.x * w).toFixed(1) + 'px';
+  el.style.top = (BALL.y * h).toFixed(1) + 'px';
+  const size = 26 + Math.min(BALL.cm, 260) / 260 * 62;
+  el.style.width = size.toFixed(1) + 'px';
+  el.style.height = size.toFixed(1) + 'px';
+  const cmEl = $('#ball-cm');
+  if (cmEl) cmEl.textContent = ballCmLabel(BALL.cm);
+}
+function ballPuff(x, y) {
+  const f = $('#ball-field');
+  if (!f) return;
+  if (BALL.puffs++ % 2) return;                 /* 너무 자주 만들지 않기 */
+  const p = document.createElement('span');
+  p.className = 'ball-puff';
+  p.style.left = x.toFixed(0) + 'px';
+  p.style.top = y.toFixed(0) + 'px';
+  f.appendChild(p);
+  setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 900);
+}
+function endBallRoll() {
+  if (!BALL.dragging) return;
+  BALL.dragging = false;
+  BALL.live = false;
+  if (BALL.cm < 20) return;
+  const me = meMember();
+  if (!me) return;
+  const before = ballMyBest();
+  const ex = { snowRolls: ballMyRolls() + 1 };
+  const isBest = BALL.cm > before;
+  if (isBest) { ex.snowBestCm = BALL.cm; ex.snowBestAt = new Date().toISOString(); }
+  Store.saveCharacterExtras(me.id, ex).then(function () {
+    if (isBest) {
+      toast('⚪ 새 기록! 눈덩이 ' + ballCmLabel(BALL.cm) + ' 🎉', 'good');
+      showEmote('⚪');
+    } else {
+      toast('⚪ 눈덩이 ' + ballCmLabel(BALL.cm) + ' · 최고 ' + ballCmLabel(before));
+    }
+    if (state.sheet === 'winter' && state.winterTab === 'ball') {
+      renderWinterSheet();
+      SHEET_SIG.winter = winterSig();
+    }
+  }).catch(function (err) {
+    toast('기록을 저장하지 못했어요: ' + (err && err.message ? err.message : err), 'warn');
+  });
+}
+function resetBall() {
+  BALL.rolled = 0; BALL.cm = 0; BALL.x = 0.5; BALL.y = 0.6;
+  BALL.puffs = 0;
+  renderBall();
+}
+function bindBallField() {
+  const f = $('#ball-field');
+  if (!f || f.dataset.bound) return;
+  f.dataset.bound = '1';
+  function pos(e) {
+    const r = f.getBoundingClientRect();
+    return {
+      x: Math.max(0, Math.min(r.width, e.clientX - r.left)),
+      y: Math.max(0, Math.min(r.height, e.clientY - r.top)),
+      w: r.width || 1, h: r.height || 1
+    };
+  }
+  f.addEventListener('pointerdown', function (e) {
+    if (!meMember()) { toast('먼저 닉네임을 정해 주세요 🙂', 'warn'); openWho(); return; }
+    const p = pos(e);
+    if (BALL.cm > 0 && !BALL.dragging) {
+      /* 이미 굴린 눈덩이가 있으면 이어서 굴립니다 */
+    }
+    try { f.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+    BALL.dragging = true;
+    BALL.live = true;
+    BALL.lx = e.clientX;
+    BALL.ly = e.clientY;
+    BALL.x = Math.max(0.06, Math.min(0.94, p.x / p.w));
+    BALL.y = Math.max(0.1, Math.min(0.9, p.y / p.h));
+    renderBall();
+  });
+  f.addEventListener('pointermove', function (e) {
+    if (!BALL.dragging) return;
+    const d = Math.hypot(e.clientX - BALL.lx, e.clientY - BALL.ly);
+    if (d < 0.8) return;
+    BALL.lx = e.clientX;
+    BALL.ly = e.clientY;
+    const p = pos(e);
+    BALL.x = Math.max(0.06, Math.min(0.94, p.x / p.w));
+    BALL.y = Math.max(0.1, Math.min(0.9, p.y / p.h));
+    BALL.rolled += d;
+    const cm = Math.round(BALL.rolled * 1.6);
+    if (cm !== BALL.cm) BALL.cm = cm;
+    renderBall();
+    ballPuff(p.x, p.y);
+  });
+  f.addEventListener('pointerup', endBallRoll);
+  f.addEventListener('pointercancel', endBallRoll);
+  f.addEventListener('pointerupoutside', endBallRoll);
+  f.addEventListener('lostpointercapture', endBallRoll);
+}
+
 /* ---------- 겨울 시트 (탭) ---------- */
+const WINTER_TABS = ['hot', 'snow', 'ball', 'oden', 'tree'];
+function winterTabOk(tab) { return WINTER_TABS.indexOf(tab) >= 0; }
 function winterSig() {
   const me = meMember();
   const b = Store.data.board;
@@ -7046,17 +7580,18 @@ function winterSig() {
   const tr = me && me.tree;
   const trees = treeRoster().map(function (m) { return m.id + ':' + m.tree.kind + ':' + m.tree.msg; }).join(',');
   return [state.winterTab || 'hot', state.meId || '', state.hotTo || '', state.hotTop || '',
-    Store.data.members.length, b.length, b.length ? String(b[b.length - 1].id) : '',
+    state.odenPick || '', Store.data.members.length, b.length, b.length ? String(b[b.length - 1].id) : '',
     sm ? [sm.hat, sm.scarf, sm.face, sm.name, sm.x, sm.y, sm.at].join(',') : 'none',
     (state.snowDraft ? [state.snowDraft.hat, state.snowDraft.scarf, state.snowDraft.face].join(',') : ''),
     tr ? [tr.kind, tr.msg, tr.at].join(',') : 'no-tree',
     (state.treeDraft ? [state.treeDraft.kind, state.treeDraft.msg].join(',') : ''),
-    trees, treeAllCount()].join('|');
+    trees, treeAllCount(), ballMyBest(), ballMyRolls(), odenTodayCount()].join('|');
 }
 function openWinter(tab) {
-  state.winterTab = (tab === 'snow' || tab === 'tree' || tab === 'hot') ? tab : (state.winterTab || 'hot');
+  state.winterTab = winterTabOk(tab) ? tab : (state.winterTab || 'hot');
   if (state.winterTab === 'snow') resetSnowDraft();
   if (state.winterTab === 'tree') resetTreeDraft();
+  if (state.winterTab === 'ball') resetBall();
   openSheet('winter');
   refreshHotPosts();
 }
@@ -7090,8 +7625,8 @@ function saveSnowman() {
   const d = state.snowDraft;
   const btn = $('#snow-save');
   if (btn) { btn.disabled = true; btn.textContent = '세우는 중…'; }
-  const spot = (me.snowman && me.snowman.x != null && me.snowman.y != null)
-    ? { x: me.snowman.x, y: me.snowman.y } : snowFreeSpot(me.id);
+  const cur = me.snowman ? snowSpotOf(me) : null;
+  const spot = cur || snowFreeSpot(me.id);
   const had = !!me.snowman;
   const obj = {
     on: 1,
@@ -7298,27 +7833,146 @@ function treeTabHTML(me) {
   h += '</div>';
   return h;
 }
+function ballTabHTML(me) {
+  const best = ballMyBest();
+  const rolls = ballMyRolls();
+  const rank = ballRank();
+  let h = '';
+  h += '<div class="winter-hero ball-hero">' +
+    '<h3>⚪ 눈덩이 굴리기</h3>' +
+    '<p>눈사람존 넓은 눈밭에서 <b>눈을 뭉쳐 굴려 보세요.</b> 눈밭을 터치한 채로 드래그하면 눈덩이가 따라오며 점점 커집니다. 굴린 길이가 길수록 기록이 올라가고, 최고 기록은 내 캐릭터에 저장돼 클랜원 모두에게 보여요.</p>' +
+    '<div class="chips">' +
+    '<span class="chip gold">내 최고 <b>' + ballCmLabel(best) + '</b></span>' +
+    '<span class="chip">굴린 횟수 <b>' + rolls + '</b>번</span>' +
+    '<span class="chip neon">지금 <b>' + ballCmLabel(BALL.cm) + '</b></span>' +
+    '</div></div>';
+  h += '<div class="card"><div class="card-title">눈밭 <span class="hint">' + (me ? '드래그해서 굴리기' : '닉네임을 정하면 기록이 저장돼요') + '</span></div>';
+  h += '<div class="ball-field" id="ball-field">' +
+    '<div class="ball-hint" id="ball-hint">눈밭을 누른 채로 드래그 👆</div>' +
+    '<div class="ball-trail" id="ball-trail"></div>' +
+    '<div class="ball-obj" id="ball-obj"><span></span></div>' +
+    '<div class="ball-cm" id="ball-cm">0 cm</div>' +
+    '</div>';
+  h += '<div class="ball-bar">' +
+    '<button class="btn btn-sm btn-ghost" type="button" data-act="ball-reset">↺ 새 눈덩이</button>' +
+    '<span class="hint" style="flex:1;min-width:0">' + (best ? '최고 ' + ballCmLabel(best) + ' · 넘어 보세요!' : '첫 기록을 세워 보세요 ⚪') + '</span>' +
+    '</div>';
+  h += '<p class="hint" style="margin-top:8px">굴린 기록은 내 캐릭터(<code>character.snowBestCm</code>)에 저장돼 광장 어디서든 이어집니다. 눈덩이를 굴리다 손을 떼면 기록이 저장돼요.</p>';
+  h += '</div>';
+  h += '<div class="card"><div class="card-title">🏅 눈덩이 최고 기록 TOP 5 <span class="hint">클랜 전체</span></div>';
+  if (!rank.length) {
+    h += '<div class="empty-state">아직 아무도 눈덩이를 굴리지 않았어요. 첫 기록의 주인공이 되어 보세요 ⚪</div>';
+  } else {
+    h += rank.map(function (r, i) {
+      return '<div class="rank-row' + (i === 0 ? ' top1' : '') + (r.me ? ' me' : '') + '">' +
+        '<span class="no">' + (i + 1) + '</span>' +
+        '<div><div class="line1"><span class="nick">' + esc(r.nick) + '</span>' + (r.me ? '<span class="chip gold" style="padding:0 5px;font-size:9px">나</span>' : '') + '</div>' +
+        '<div class="bar"><i style="width:' + Math.round(r.cm / Math.max(1, rank[0].cm) * 100) + '%"></i></div></div>' +
+        '<span class="val">' + ballCmLabel(r.cm) + '</span></div>';
+    }).join('');
+  }
+  h += '</div>';
+  return h;
+}
+
+function odenTabHTML(me) {
+  const mine = odenFromMember(me);
+  const posts = odenPosts();
+  const today = odenTodayCount();
+  const rank = odenMenuRank();
+  const pick = state.odenPick || 'skewer';
+  let h = '';
+  h += '<div class="winter-hero oden-hero">' +
+    '<h3>🍢 ONI 오뎅바</h3>' +
+    '<p>광장 남쪽, 김이 모락모락 피어오르는 <b>포장마차</b>예요. 꼬치어묵 · 물떡 · 따끈한 종이컵 국물 중 하나를 골라 한마디를 남기면, 오늘 누가 다녀갔는지 오뎅바에 차곡차곡 쌓입니다.</p>' +
+    '<div class="chips">' +
+    '<span class="chip gold">오늘 <b>' + today + '</b>그릇</span>' +
+    '<span class="chip">내가 먹은 <b>' + mine.length + '</b>그릇</span>' +
+    '<span class="chip neon">국물은 무료 🥣</span>' +
+    '</div></div>';
+  if (!me) {
+    h += '<div class="card"><div class="empty-state">닉네임을 정하면 오뎅바에서 한 그릇 받을 수 있어요.</div>' +
+      '<button class="btn btn-primary btn-block" type="button" data-act="who" style="margin-top:10px">닉네임 적고 입장</button></div>';
+    return h;
+  }
+  h += '<div class="card"><div class="card-title">🍢 한 그릇 고르기 <span class="hint">국물은 무료예요</span></div>';
+  h += '<div class="oden-grid">' + ODEN_MENU.map(function (m) {
+    return '<button class="oden-pick' + (pick === m.id ? ' active' : '') + '" type="button" data-act="oden-pick" data-menu="' + m.id + '">' +
+      '<span class="ico">' + m.ico + '</span><span class="nm">' + esc(m.name) + '</span><span class="pr">' + esc(m.price) + (m.price === '무료' ? '' : '원') + '</span></button>';
+  }).join('') + '</div>';
+  h += '<div class="sec-title" style="margin-top:11px">오늘 한마디 <span class="hint">없어도 괜찮아요</span></div>';
+  h += '<div class="hot-send"><input class="input" id="oden-msg" maxlength="40" placeholder="예: 국물 한 잔 하고 갑니다 🥣" autocomplete="off" aria-label="오뎅바에 남길 한마디" />' +
+    '<button class="btn btn-primary" type="button" data-act="oden-give" id="oden-give">🍢 먹고 가기</button></div>';
+  h += '<div class="chip-row" style="margin-top:7px">' + ODEN_QUICK.map(function (t) {
+    return '<button class="chip-btn" type="button" data-act="oden-quick" data-text="' + esc(t) + '">' + esc(t) + '</button>';
+  }).join('') + '</div>';
+  h += '<p class="hint" style="margin-top:9px">오뎅바 기록은 <b>광장 게시판에는 올라가지 않아요.</b> 오뎅바 목록에만 쌓이고, 클랜원 폰은 8초 안에 새로 받아요.</p>';
+  h += '</div>';
+  /* 오늘의 오뎅바 */
+  const todayPosts = posts.filter(function (p) {
+    const d = new Date(p.at);
+    return !isNaN(d.getTime()) && ymd(d) === todayYmd();
+  });
+  h += '<div class="card"><div class="card-title">🕯️ 오늘 오뎅바 <span class="hint">' + todayPosts.length + '그릇</span></div>';
+  if (!todayPosts.length) {
+    h += '<div class="empty-state">아직 오늘 오뎅바에 다녀간 사람이 없어요.<br>첫 그릇을 받아 보세요 🍢</div>';
+  } else {
+    h += '<div class="hot-list">' + todayPosts.slice(0, 30).map(function (p) {
+      const m = odenMenu(p.menu);
+      return '<div class="hot-item"><div class="cup oden-ico">' + m.ico + '</div>' +
+        '<div class="grow"><div class="meta"><b>' + esc(p.from || '익명') + '</b>' +
+        '<span class="hot-badge">' + m.ico + ' ' + esc(m.name) + '</span>' +
+        '<span class="time">' + esc(fmtRel(p.at)) + '</span></div>' +
+        (p.msg ? '<div class="msg">' + esc(p.msg) + '</div>' : '') + '</div></div>';
+    }).join('') + '</div>';
+  }
+  h += '</div>';
+  /* 인기 메뉴 */
+  if (today) {
+    h += '<div class="card"><div class="card-title">🥇 오늘 많이 나간 메뉴 <span class="hint">누적</span></div>' +
+      rank.map(function (r) {
+        return '<div class="rank-row' + '"><span class="no">' + r.ico + '</span>' +
+          '<div><div class="line1"><span class="nick">' + esc(r.name) + '</span></div>' +
+          '<div class="bar"><i style="width:' + Math.round(r.n / Math.max(1, rank[0].n) * 100) + '%"></i></div></div>' +
+          '<span class="val">' + r.n + '그릇</span></div>';
+      }).join('') + '</div>';
+  }
+  return h;
+}
+
 function renderWinterSheet() {
   const body = $('#sheet-body');
   if (!body) return;
   if (state.sheet !== 'winter') return;
+  if (state.winterTab === 'ball' && BALL.live) return;   /* 굴리는 중에는 다시 그리지 않음 */
   const keep = body.scrollTop;
   const me = meMember();
-  const tab = (state.winterTab === 'snow') ? 'snow' : (state.winterTab === 'tree' ? 'tree' : 'hot');
+  const tab = winterTabOk(state.winterTab) ? state.winterTab : 'hot';
   if (tab === 'snow' && !state.snowDraft) resetSnowDraft();
   if (tab === 'tree' && !state.treeDraft) resetTreeDraft();
+  const META = {
+    hot: ['☕', '핫초코 머신'], snow: ['⛄', '눈사람 만들기'], ball: ['⚪', '눈덩이 굴리기'],
+    oden: ['🍢', 'ONI 오뎅바'], tree: ['🎄', '크리스마스 트리 장식']
+  };
   const ico = $('#sheet-ico'), ttl = $('#sheet-title');
-  if (ico) ico.textContent = tab === 'snow' ? '⛄' : (tab === 'tree' ? '🎄' : '☕');
-  if (ttl) ttl.textContent = tab === 'snow' ? '눈사람 만들기' : (tab === 'tree' ? '크리스마스 트리 장식' : '핫초코 머신');
-  let h = '<div class="wtabs three">' +
-    '<button type="button" data-act="winter-tab" data-tab="hot" class="' + (tab === 'hot' ? 'active' : '') + '"><span>☕</span>핫초코 머신</button>' +
+  if (ico) ico.textContent = META[tab][0];
+  if (ttl) ttl.textContent = META[tab][1];
+  let h = '<div class="wtabs five">' +
+    '<button type="button" data-act="winter-tab" data-tab="hot" class="' + (tab === 'hot' ? 'active' : '') + '"><span>☕</span>핫초코</button>' +
     '<button type="button" data-act="winter-tab" data-tab="snow" class="' + (tab === 'snow' ? 'active' : '') + '"><span>⛄</span>눈사람 <span class="n">' + snowAllCount() + '</span></button>' +
-    '<button type="button" data-act="winter-tab" data-tab="tree" class="' + (tab === 'tree' ? 'active' : '') + '"><span>🎄</span>트리 장식 <span class="n">' + treeAllCount() + '</span></button>' +
+    '<button type="button" data-act="winter-tab" data-tab="ball" class="' + (tab === 'ball' ? 'active' : '') + '"><span>⚪</span>눈덩이</button>' +
+    '<button type="button" data-act="winter-tab" data-tab="oden" class="' + (tab === 'oden' ? 'active' : '') + '"><span>🍢</span>오뎅바 <span class="n">' + odenTodayCount() + '</span></button>' +
+    '<button type="button" data-act="winter-tab" data-tab="tree" class="' + (tab === 'tree' ? 'active' : '') + '"><span>🎄</span>트리 <span class="n">' + treeAllCount() + '</span></button>' +
     '</div>';
-  h += tab === 'snow' ? snowTabHTML(me) : (tab === 'tree' ? treeTabHTML(me) : hotTabHTML(me));
+  h += tab === 'snow' ? snowTabHTML(me)
+    : tab === 'tree' ? treeTabHTML(me)
+      : tab === 'ball' ? ballTabHTML(me)
+        : tab === 'oden' ? odenTabHTML(me)
+          : hotTabHTML(me);
   body.innerHTML = h;
   body.scrollTop = keep;
   if (tab === 'hot' && state.hotQuery) filterHotPick(state.hotQuery);
+  if (tab === 'ball') { bindBallField(); renderBall(); }
 }
 
 /* ==========================================================================
@@ -7927,8 +8581,8 @@ function renderAll() {
     if (sig !== SHEET_SIG.winter) {
       const ae = document.activeElement;
       const typing = !!(ae && ae.tagName === 'INPUT' && ae.closest && ae.closest('#sheet-body'));
-      const m1 = $('#hot-msg'), s1 = $('#hot-search'), s2 = $('#snow-name'), s3 = $('#tree-msg');
-      const busy = typing || !!(m1 && m1.value) || !!(s1 && s1.value) || !!(s2 && s2.value) || !!(s3 && s3.value);
+      const m1 = $('#hot-msg'), s1 = $('#hot-search'), s2 = $('#snow-name'), s3 = $('#tree-msg'), s4 = $('#oden-msg');
+      const busy = typing || !!(m1 && m1.value) || !!(s1 && s1.value) || !!(s2 && s2.value) || !!(s3 && s3.value) || !!(s4 && s4.value);
       if (!busy) { SHEET_SIG.winter = sig; renderWinterSheet(); }
     }
   }
@@ -7964,14 +8618,26 @@ function bindEvents() {
     else if (act === 'arcade') { openSheet('arcade'); }
     else if (act === 'winter') { openWinter(state.winterTab || 'hot'); }
     else if (act === 'winter-tab') {
-      const tab = t.dataset.tab === 'snow' ? 'snow' : (t.dataset.tab === 'tree' ? 'tree' : 'hot');
+      const tab = winterTabOk(t.dataset.tab) ? t.dataset.tab : 'hot';
       state.winterTab = tab;
       if (tab === 'snow' && !state.snowDraft) resetSnowDraft();
       if (tab === 'tree' && !state.treeDraft) resetTreeDraft();
+      if (tab === 'ball') { if (BALL.cm >= 20) endBallRoll(); resetBall(); }
       renderWinterSheet();
       SHEET_SIG.winter = winterSig();
       if (tab === 'hot') { hotMarkSeen(); refreshHotPosts(); }
+      else if (tab === 'oden') refreshHotPosts();
     }
+    else if (act === 'oden-pick') {
+      state.odenPick = ODEN_MENU_MAP[t.dataset.menu] ? t.dataset.menu : 'skewer';
+      $all('#sheet-body .oden-pick').forEach(function (b) { b.classList.toggle('active', b.dataset.menu === state.odenPick); });
+    }
+    else if (act === 'oden-quick') {
+      const i = $('#oden-msg');
+      if (i) { i.value = t.dataset.text || ''; i.focus(); }
+    }
+    else if (act === 'oden-give') { giveOden(); }
+    else if (act === 'ball-reset') { if (BALL.cm >= 20) endBallRoll(); resetBall(); }
     else if (act === 'hot-pick') { pickHotTo(t.dataset.id); }
     else if (act === 'hot-top') { pickHotTopping(t.dataset.top); }
     else if (act === 'hot-quick') {
