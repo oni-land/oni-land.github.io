@@ -9011,14 +9011,14 @@ function carolEnsurePlayer() {
 function carolYtReady() {
   carolLog('yt:ready');
   if (!CAROL.on) return;
-  try { CAROL.yt.setVolume(78); CAROL.yt.unMute(); } catch (e) { /* 무시 */ }
+  /* 소리는 본곡이 시작될 때(PLAYING) 켠다 — 광고는 무음으로 지나가고 그동안은 carol.mp3 가 급해요 */
+  try { CAROL.yt.setVolume(78); } catch (e) { /* 무시 */ }
   carolYtPlay();
 }
 function carolYtPlay() {
   if (!CAROL.yt) return;
   try {
     CAROL.yt.setVolume(78);
-    CAROL.yt.unMute();
     CAROL.yt.playVideo();
   } catch (e) { carolLog('yt:play-fail'); }
 }
@@ -9026,38 +9026,40 @@ function carolYtLoad() {
   CAROL.src = 'ytwait';
   carolCls('slim', false);
   carolTitleText();
+  carolAudioCover();          /* 곡이 준비될 때까지 carol.mp3 가 이어서 반주 */
   if (!CAROL.yt) { carolEnsurePlayer(); return; }
   try {
     if (CAROL.yt.loadVideoById) CAROL.yt.loadVideoById(carolTrack().id);
     else if (CAROL.yt.cueVideoById) CAROL.yt.cueVideoById(carolTrack().id);
   } catch (e) { carolLog('yt:load-fail'); }
   carolYtPlay();
-  carolWatchdog(6000);
+  carolWatchdog(26000);
 }
 function carolWatchdog(ms) {
   clearTimeout(CAROL.watch);
   CAROL.watch = setTimeout(function () {
-    if (!CAROL.on) return;
-    if (CAROL.src !== 'ytwait') return;
+    if (!CAROL.on || CAROL.src !== 'ytwait') return;
     carolLog('yt:stalled');
-    carolCls('tap', true);      /* ▶ 한 번 탭하면 유튜브로 다시 시도 */
-    carolUseAudio('stalled');
+    CAROL.src = 'mp3';        /* mp3 는 이미 흘러나오고 있음 — 표시만 바꿔요 */
+    carolTitleText();
+    renderBgmBtn();
   }, ms);
 }
 function carolYtState(ev) {
   const st = ev && ev.data;
-  if (st === 1) {                    /* 재생 중 */
+  if (st === 1) {                    /* 본곡 재생 중 (광고 끝) */
     CAROL.src = 'yt';
     CAROL.errs = 0;
     clearTimeout(CAROL.watch);
+    try { CAROL.yt.setVolume(78); CAROL.yt.unMute(); } catch (e) { /* 무시 */ }
     carolCls('tap', false);
     carolCls('slim', false);
-    carolFadeAudio(0, 450);
+    carolFadeAudio(0, 500);
     setTimeout(function () {
       if (CAROL.src === 'yt' && CAROL.audio && !CAROL.audio.paused) {
         try { CAROL.audio.pause(); } catch (e) { /* 무시 */ }
       }
-    }, 620);
+    }, 680);
     if (BGM.on) synthStop();
     renderBgmBtn();
   } else if (st === 0) {             /* 곡 끝 → 다음 곡 */
@@ -9093,6 +9095,17 @@ function carolAudioArm() {
     const p = CAROL.audio.play();
     if (p && p.catch) p.catch(function () { carolLog('mp3:arm-blocked'); });
   } catch (e) { carolLog('mp3:arm-fail'); }
+}
+function carolAudioCover() {
+  /* 유튜브가 광고·로딩으로 늦어지는 동안 carol.mp3 를 이어서 들려 줘요 */
+  if (!CAROL.audio || CAROL.audioDead) return;
+  const a = CAROL.audio;
+  if (a.paused) {
+    try { a.currentTime = 0; } catch (e) { /* 무시 */ }
+    const p = a.play();
+    if (p && p.catch) p.catch(function () { carolLog('mp3:cover-blocked'); });
+  }
+  carolFadeAudio(0.8, 800);
 }
 function carolFadeAudio(target, ms) {
   const a = CAROL.audio;
@@ -9155,7 +9168,8 @@ function carolStartYT() {
   if (!CAROL.on) return;
   CAROL.src = 'ytwait';
   carolTitleText();
-  carolWatchdog(8000);
+  carolAudioCover();
+  carolWatchdog(26000);
   carolApi(function (ok) {
     if (!CAROL.on) return;
     if (!ok) { carolLog('api:fail'); carolUseAudio('api'); return; }
@@ -9172,16 +9186,12 @@ function carolTapPlay() {
   renderBgmBtn();
 }
 function carolNudge() {
-  /* 제스처마다: 유튜브가 멈춰 있으면 다시 재생 + 소리 확보 */
+  /* 제스처마다: 유튜브가 재생 중이면 소리만 확보 */
   if (!CAROL.on || !CAROL.yt || !CAROL.yt.getPlayerState) return;
   try {
     const st = CAROL.yt.getPlayerState();
     if (st === 1) { CAROL.yt.setVolume(78); CAROL.yt.unMute(); }
-    else if (st === 2 || st === 5 || st === -1) {
-      CAROL.yt.setVolume(78);
-      CAROL.yt.unMute();
-      CAROL.yt.playVideo();
-    }
+    else if (st === 2) { CAROL.yt.setVolume(78); CAROL.yt.playVideo(); }
   } catch (e) { /* 무시 */ }
 }
 
@@ -9204,6 +9214,7 @@ function startBGM() {
   carolCls('on', true);
   carolSetFold(CAROL.fold);
   carolAudioArm();          /* 제스처 안에서 mp3 잠금 해제(무음) */
+  carolAudioCover();        /* 유튜브가 준비될 때까지 바로 들릴 배경음 */
   renderBgmBtn();
   carolStartYT();
   return true;
@@ -9247,6 +9258,9 @@ function armAudio() {
   if (!startBGM()) AUDIO_ARMED = false;   /* 실패하면 다음 터치에서 바로 다시 시도 */
 }
 /* 진단용 (테스트/문제 확인) */
+window.__errs = [];
+window.addEventListener('error', function (e) { try { window.__errs.push(String((e && e.message) || 'error')); } catch (x) { /* 무시 */ } });
+window.addEventListener('unhandledrejection', function (e) { try { window.__errs.push('reject:' + String(e && e.reason)); } catch (x) { /* 무시 */ } });
 window.carolStatus = function () {
   let st = null, vol = null, muted = null;
   try {
