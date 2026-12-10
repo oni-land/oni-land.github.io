@@ -70,6 +70,13 @@ img,svg{display:block;max-width:100%}
 /* 엔티티 공통 */
 .ent{position:absolute;left:0;top:0;width:0;height:0}
 .ent-in{position:absolute;left:0;top:0;transform-origin:0 0;display:block;width:max-content}
+/* 터치 판정 — 실제로 보이는 몸통에만 손이 닿게 (투명 여백 · 빛 번짐 · 그림자 · 라벨 제외) */
+.ent .ent-in{pointer-events:none}
+.ent .ent-in .ent-hit{pointer-events:all;cursor:pointer}
+.actor .char svg,.snow-art svg{pointer-events:none}
+.actor .char svg *,.snow-art svg *{pointer-events:visiblePainted}
+.actor-name,.snow-name{pointer-events:none}
+.facil.near .facil-svg{filter:drop-shadow(0 0 12px rgba(255,190,110,.85))}
 #entities svg{max-width:none}
 .house .ent-in{transition:filter .2s ease}
 .house svg,.facil svg,.actor svg{display:block;overflow:visible}
@@ -1095,9 +1102,9 @@ img,svg{display:block;max-width:100%}
 .orn-row .time{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--muted-2)}
 .orn-row .msg{font-size:11.5px;line-height:1.5;color:#e7edff;margin-top:2px;word-break:break-word}
 .wtabs.three button{font-size:11.5px;padding:9px 4px;gap:4px}
-.wtabs.five{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.wtabs.five button{font-size:11px;padding:8px 3px;gap:3px;border-radius:9px}
-.wtabs.five button span:first-child{font-size:13px}
+.wtabs.five,.wtabs.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.wtabs.five button,.wtabs.six button{font-size:11px;padding:8px 3px;gap:3px;border-radius:9px}
+.wtabs.five button span:first-child,.wtabs.six button span:first-child{font-size:13px}
 
 /* ⚪ 눈덩이 굴리기 */
 .ball-hero{border-color:#3d6a8f;background:
@@ -1163,6 +1170,70 @@ img,svg{display:block;max-width:100%}
 .oden-ico{display:grid;place-items:center;font-size:20px;border-radius:10px;background:rgba(255,177,92,.12);border:1px solid #5c3a22}
 .oden-steam{animation:odenSteam 3.4s ease-in-out infinite}
 @keyframes odenSteam{0%,100%{opacity:.25;transform:translateY(2px)}50%{opacity:.75;transform:translateY(-4px)}}
+
+
+/* 🔥 모닥불 · 군고구마 굽기 */
+.roast-hero{border-color:#7a4520;background:
+  radial-gradient(180px 120px at 86% 8%,rgba(255,170,60,.3),transparent 70%),
+  radial-gradient(220px 150px at 8% 96%,rgba(255,120,40,.24),transparent 72%),
+  linear-gradient(160deg,#3a2114,#2b1a1e 62%,#151018)}
+.roast-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.roast-pick{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 7px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(9,15,28,.55);color:var(--muted)}
+.roast-pick .ico{font-size:22px;line-height:1.15}
+.roast-pick .nm{font-size:11px;font-weight:900;color:#e9eefb}
+.roast-pick .pr{font-size:9px;font-weight:800;color:var(--muted-2)}
+.roast-pick.active{border-color:#ffb15c;background:rgba(255,177,92,.14);box-shadow:inset 0 0 0 1px rgba(255,177,92,.42)}
+.roast-pick.active .pr{color:#ffd9a8}
+.roast-pick:disabled{opacity:.5}
+.roast-stage{position:relative;height:238px;border-radius:16px;overflow:hidden;border:1px solid #7a4a26;
+  background:
+    radial-gradient(230px 150px at 50% 104%,rgba(255,160,70,.42),transparent 72%),
+    radial-gradient(120px 90px at 50% 94%,rgba(255,220,140,.28),transparent 70%),
+    linear-gradient(180deg,#1d1523,#281a1d 62%,#140e12)}
+.roast-glow{position:absolute;left:50%;bottom:-44px;width:330px;height:230px;margin-left:-165px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,170,80,.36),transparent 72%)}
+.roast-flame{position:absolute;left:50%;bottom:4px;width:152px;height:152px;margin-left:-76px;pointer-events:none}
+.roast-flame svg{width:100%;height:100%;display:block;animation:roastFlick 1.5s ease-in-out infinite}
+@keyframes roastFlick{0%,100%{transform:scale(1) rotate(-1.2deg)}50%{transform:scale(1.07) rotate(1.6deg)}}
+.roast-skewer{position:absolute;left:50%;bottom:118px;width:5px;height:96px;margin-left:-2.5px;border-radius:3px;
+  background:linear-gradient(180deg,#d9a96c,#7a5231);transform:rotate(6deg);transform-origin:50% 100%;pointer-events:none}
+.roast-food{position:absolute;left:50%;top:-26px;transform:translateX(-50%);font-size:46px;line-height:1;
+  transition:filter .12s linear;filter:drop-shadow(0 6px 9px rgba(0,0,0,.5))}
+.roast-temp{position:absolute;left:10px;top:9px;max-width:70%;padding:4px 10px;border-radius:999px;
+  background:rgba(10,7,12,.74);border:1px solid rgba(255,177,92,.35);color:#ffd9a8;
+  font-size:10.5px;font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.roast-temp.hot{color:#fff6d6;border-color:rgba(255,209,102,.9);box-shadow:0 0 14px rgba(255,180,80,.5)}
+.roast-barwrap{margin-top:10px}
+.roast-bar{position:relative;height:16px;border-radius:9px;background:#0b1425;border:1px solid #2b3550;overflow:hidden}
+.roast-bar .roast-gold{position:absolute;top:0;bottom:0;left:65%;width:23%;z-index:2;
+  background:rgba(255,201,60,.22);border-left:1px dashed rgba(255,240,180,.95);border-right:1px dashed rgba(255,240,180,.95);
+  box-shadow:inset 0 0 0 1px rgba(255,201,60,.25)}
+.roast-bar .roast-fill{position:absolute;top:0;bottom:0;left:0;width:0;z-index:1;border-radius:8px;
+  background:linear-gradient(90deg,#f3a03c,#ffd93d 62%,#ffeaa9)}
+.roast-pctrow{display:flex;align-items:center;gap:8px;margin-top:7px}
+.roast-pct{font-family:var(--mono);font-size:12.5px;font-weight:900;color:#ffe08a}
+.roast-pctrow .hint{flex:1;min-width:0;margin:0;line-height:1.45}
+.roast-actions{display:flex;gap:7px;margin-top:10px}
+.roast-actions .btn{flex:1;min-width:0}
+.roast-result{margin-top:0;margin-bottom:12px;border-radius:14px;padding:12px;border:1px solid #4a3a20;
+  background:linear-gradient(180deg,rgba(60,40,18,.55),rgba(20,16,22,.6))}
+.roast-result.perfect{border-color:#b9821f;box-shadow:0 0 0 1px rgba(255,201,60,.25), 0 10px 26px rgba(255,170,60,.16)}
+.roast-result .big{display:flex;align-items:center;gap:10px}
+.roast-result .big .em{font-size:34px;line-height:1;flex:0 0 auto}
+.roast-result .big .tx{min-width:0;flex:1}
+.roast-result .big .tx b{display:block;font-size:13.5px;font-weight:900;color:#ffe6a3;line-height:1.35}
+.roast-result .big .tx span{display:block;font-size:10.5px;color:var(--muted-2);line-height:1.45;margin-top:2px}
+.roast-result .big .sc{margin-left:auto;font-family:var(--mono);font-size:18px;font-weight:900;color:#ffe08a;flex:0 0 auto}
+.roast-feed{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto;padding-right:2px}
+.roast-feed .row{display:flex;gap:9px;padding:8px 10px;border-radius:12px;background:rgba(9,15,28,.55);border:1px solid #23304c}
+.roast-feed .row.me{border-color:#5c4a1e;background:rgba(255,201,60,.07)}
+.roast-feed .ico{font-size:20px;line-height:1.2;flex:0 0 auto}
+.roast-feed .line1{display:flex;align-items:center;gap:5px;font-size:11px;flex-wrap:wrap}
+.roast-feed .nick{font-weight:900;color:#ffe6a3}
+.roast-feed .gd{font-size:10px;font-weight:800;color:#cfdaff}
+.roast-feed .time{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--muted-2)}
+.roast-feed .msg{font-size:11.5px;line-height:1.5;color:#e7edff;margin-top:2px;word-break:break-word}
 
 /* ============================================================
    9. 반응형 · 모션
@@ -1459,7 +1530,8 @@ const state = {
   draft: null,
   dirty: false,
   modalMemberId: '',
-  winterTab: 'hot',        // 겨울 놀이 시트 — 'hot' | 'snow' | 'ball' | 'oden' | 'tree'
+  winterTab: 'hot',        // 겨울 놀이 시트 — 'hot' | 'roast' | 'snow' | 'ball' | 'oden' | 'tree'
+  roastPick: 'goguma',     // 🔥 모닥불에 올릴 먹거리
   odenPick: 'skewer',      // 오뎅바에서 고른 메뉴
   hotTo: '',               // 핫초코를 건넬 클랜원 id
   hotTop: 'mallow',        // 고른 토핑
@@ -1522,6 +1594,27 @@ function charExtrasOf(raw) {
   /* 🎄 크리스마스 트리 오너먼트 (character jsonb 안 tree — 테이블 변경 없음) */
   const tr = treeOf(raw);
   if (tr) out.tree = { on: 1, kind: tr.kind, msg: tr.msg, at: tr.at };
+  /* 🔥 모닥불 굽기 기록 (character jsonb — 테이블 변경 없음) */
+  const rb = Math.round(Number(raw.roastBestScore));
+  if (isFinite(rb) && rb > 0) out.roastBestScore = Math.min(100, rb);
+  const rp = Math.round(Number(raw.roastPerfect));
+  if (isFinite(rp) && rp > 0) out.roastPerfect = Math.min(99999, rp);
+  const rpl = Math.round(Number(raw.roastPlays));
+  if (isFinite(rpl) && rpl > 0) out.roastPlays = Math.min(99999, rpl);
+  if (typeof raw.roastBestAt === 'string' && raw.roastBestAt) out.roastBestAt = raw.roastBestAt.slice(0, 32);
+  if (raw.roastBestFood === 'goguma' || raw.roastBestFood === 'mallow' || raw.roastBestFood === 'bam') out.roastBestFood = raw.roastBestFood;
+  const rl = raw.roastLast;
+  if (rl && typeof rl === 'object' && (rl.food === 'goguma' || rl.food === 'mallow' || rl.food === 'bam')) {
+    const rg = String(rl.grade || '');
+    out.roastLast = {
+      food: rl.food,
+      grade: (rg === 'perfect' || rg === 'half' || rg === 'almost' || rg === 'raw' || rg === 'over' || rg === 'burnt') ? rg : 'almost',
+      score: Math.max(0, Math.min(100, Math.round(Number(rl.score) || 0))),
+      g: Math.max(0, Math.min(100, Math.round(Number(rl.g) || 0))),
+      msg: String(rl.msg || '').slice(0, 40),
+      at: String(rl.at || '').slice(0, 32)
+    };
+  }
   const sp = raw.supply;
   if (sp && typeof sp === 'object') {
     const d = String(sp.date || '');
@@ -3081,7 +3174,7 @@ const FACIL = [
   { id: 'board', kind: 'board', x: 1080 + PX, y: 930 + PY, ix: 1080 + PX, iy: 1014 + PY, label: '광장 게시판', pill: true, verb: '열기', ico: '📌' },
   { id: 'booth', kind: 'booth', x: 1520 + PX, y: 930 + PY, ix: 1520 + PX, iy: 1014 + PY, label: '출석체크', pill: true, verb: '열기', ico: '📅' },
   { id: 'arcade', kind: 'arcade', x: 960 + PX, y: 1155 + PY, ix: 960 + PX, iy: 1236 + PY, label: '배그 오락실', pill: true, verb: '입장', ico: '🎮' },
-  { id: 'fire', kind: 'fire', x: 1300 + PX, y: 1120 + PY, ix: 1300 + PX, iy: 1200 + PY, label: '모닥불', pill: false },
+  { id: 'fire', kind: 'fire', x: 1300 + PX, y: 1120 + PY, ix: 1300 + PX, iy: 1200 + PY, label: '모닥불', pill: true, verb: '군고구마 굽기', ico: '🔥' },
   { id: 'table', kind: 'table', x: 1540 + PX, y: 1210 + PY, ix: 1540 + PX, iy: 1282 + PY, label: '치킨 테이블', pill: false },
   { id: 'hot', kind: 'hot', x: 1675 + PX, y: 995 + PY, ix: 1675 + PX, iy: 1068 + PY, label: '핫초코 머신', pill: true, verb: '열기', ico: '☕' },
   { id: 'snow', kind: 'snow', x: 1120, y: 1850, ix: 1120, iy: 1900, label: '눈사람존', pill: true, verb: '열기', ico: '⛄' },
@@ -3509,6 +3602,8 @@ function houseArtSVG(themeKey, lit) {
   s.push('<rect x="147" y="30" width="19" height="6" rx="2" fill="#5c6579" stroke="' + ink + '" stroke-width="1.2"/>');
   s.push('<circle cx="157" cy="24" r="4" fill="#dfe8f7" opacity=".22"/>');
   s.push('<circle cx="162" cy="15" r="5.5" fill="#dfe8f7" opacity=".14"/>');
+  /* 터치 판정: 상자 몸통 · 지붕에만 (하늘 여백 제외) */
+  s.push('<rect class="ent-hit" x="34" y="50" width="160" height="128" rx="8" fill="transparent"/>');
   s.push('</svg>');
   return s.join('');
 }
@@ -3534,6 +3629,10 @@ function facilArtSVG(kind) {
       '<circle cx="218" cy="70" r="3" fill="#ffb257"/>' +
       '</g>' +
       '<path d="M39 88 Q140 44 241 88" fill="none" stroke="#dff6ff" stroke-opacity=".25" stroke-width="2"/>' +
+      /* 터치 판정: 기둥 두 개 + 상단 네온 아치에만 */
+      '<rect class="ent-hit" x="18" y="14" width="244" height="82" rx="14" fill="transparent"/>' +
+      '<rect class="ent-hit" x="20" y="60" width="38" height="188" rx="8" fill="transparent"/>' +
+      '<rect class="ent-hit" x="222" y="60" width="38" height="188" rx="8" fill="transparent"/>' +
       '</svg>';
   }
   if (kind === 'booth') {
@@ -3562,6 +3661,7 @@ function facilArtSVG(kind) {
       '<rect x="-3" y="-27" width="6" height="8" rx="2" fill="#5a4028"/>' +
       '</g>' +
       '<circle cx="150" cy="30" r="7" fill="#ffe6a3"/><circle cx="150" cy="30" r="20" fill="#ffb15c" opacity=".2"/>' +
+      '<rect class="ent-hit" x="14" y="26" width="184" height="176" rx="10" fill="transparent"/>' +
       '</svg>';
   }
   if (kind === 'board') {
@@ -3583,6 +3683,9 @@ function facilArtSVG(kind) {
       '<path d="M10 44 H196 L184 22 H22 Z" fill="#4a3623" stroke="#080d16" stroke-width="2" stroke-linejoin="round"/>' +
       '<path d="M20 23 Q103 14 186 23" fill="none" stroke="#eef6ff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>' +
       '<text x="103" y="38" text-anchor="middle" font-size="10" font-weight="900" letter-spacing="3" fill="#ffe08a" font-family="sans-serif">광장 게시판</text>' +
+      '<rect class="ent-hit" x="10" y="20" width="190" height="130" rx="8" fill="transparent"/>' +
+      '<rect class="ent-hit" x="24" y="70" width="18" height="142" rx="5" fill="transparent"/>' +
+      '<rect class="ent-hit" x="164" y="70" width="18" height="142" rx="5" fill="transparent"/>' +
       '</svg>';
   }
   if (kind === 'arcade') {
@@ -3628,6 +3731,7 @@ function facilArtSVG(kind) {
       '<rect x="42" y="206" width="156" height="12" rx="3" fill="#1a2436" stroke="#080d16" stroke-width="1.4"/>' +
       /* 출입구 표시 */
       '<text x="120" y="20" text-anchor="middle" font-size="13" font-weight="900" fill="#ffe6a3" font-family="sans-serif" opacity=".0">오락실</text>' +
+      '<rect class="ent-hit" x="40" y="80" width="184" height="138" rx="10" fill="transparent"/>' +
       '</svg>';
   }
   if (kind === 'fire') {
@@ -3646,7 +3750,17 @@ function facilArtSVG(kind) {
       '<path class="fire-flame" d="M0 0 Q-26 -38 0 -82 Q26 -38 0 0" fill="#ff7a18"/>' +
       '<path class="fire-flame b" d="M0 0 Q-15 -30 0 -56 Q15 -30 0 0" fill="#ffd93d"/>' +
       '<circle cx="-2" cy="-24" r="3" fill="#fff6c8" opacity=".9" class="twinkle"/>' +
+      /* 불 위에 걸친 꼬치 (군고구마 · 마시멜로) — 굽기 놀이 입구 */
+      '<g stroke-linecap="round">' +
+      '<path d="M-72 -4 L-6 -44" stroke="#c89a63" stroke-width="3.2"/>' +
+      '<ellipse cx="-2" cy="-46" rx="10.5" ry="7.2" transform="rotate(-32 -2 -46)" fill="#a9713f" stroke="#3a2416" stroke-width="1.5"/>' +
+      '<path d="M-64 -14 L-16 -42" stroke="#c89a63" stroke-width="2.6"/>' +
+      '<ellipse cx="-13" cy="-44" rx="6.2" ry="4.6" transform="rotate(-32 -13 -44)" fill="#fdfaf2" stroke="#3a2416" stroke-width="1.2"/>' +
       '</g>' +
+      '</g>' +
+      /* 터치 판정: 불꽃 · 장작에만 (빛 번짐 제외) */
+      '<rect class="ent-hit" x="68" y="52" width="66" height="96" rx="24" fill="transparent"/>' +
+      '<rect class="ent-hit" x="32" y="116" width="138" height="44" rx="20" fill="transparent"/>' +
       '</svg>';
   }
   if (kind === 'hot') {
@@ -3678,6 +3792,7 @@ function facilArtSVG(kind) {
       '<ellipse cx="126" cy="163" rx="28" ry="7" fill="#eef6ff" opacity=".32"/>' +
       '<circle cx="36" cy="40" r="2.2" fill="#ffffff" opacity=".35"/>' +
       '<circle cx="126" cy="34" r="1.8" fill="#ffffff" opacity=".3"/>' +
+      '<rect class="ent-hit" x="18" y="44" width="126" height="124" rx="12" fill="transparent"/>' +
       '</svg>';
   }
   if (kind === 'snow') {
@@ -3712,6 +3827,9 @@ function facilArtSVG(kind) {
       '</g>' +
       '<path d="M96 138 q10 -4 18 2" stroke="#ff9d3d" stroke-width="4" stroke-linecap="round" fill="none"/>' +
       '<g fill="#ffffff"><circle cx="112" cy="96" r="2" opacity=".5"/><circle cx="28" cy="104" r="1.8" opacity=".45"/><circle cx="196" cy="112" r="2" opacity=".4"/><circle cx="76" cy="122" r="1.6" opacity=".4"/><circle cx="150" cy="84" r="1.6" opacity=".35"/></g>' +
+      '<rect class="ent-hit" x="28" y="22" width="122" height="54" rx="7" fill="transparent"/>' +
+      '<rect class="ent-hit" x="48" y="60" width="18" height="94" rx="5" fill="transparent"/>' +
+      '<ellipse class="ent-hit" cx="168" cy="126" rx="32" ry="42" fill="transparent"/>' +
       '</svg>';
   }
   if (kind === 'oden') {
@@ -3776,6 +3894,7 @@ function facilArtSVG(kind) {
       '<rect x="22" y="206" width="208" height="10" rx="4" fill="#6d4a24" stroke="#080d16" stroke-width="1.8"/>' +
       '<ellipse cx="126" cy="210" rx="118" ry="7" fill="#eef6ff" opacity=".28"/>' +
       '<circle cx="36" cy="36" r="2" fill="#ffffff" opacity=".35"/><circle cx="222" cy="60" r="2" fill="#ffffff" opacity=".3"/>' +
+      '<rect class="ent-hit" x="16" y="16" width="220" height="200" rx="12" fill="transparent"/>' +
       '</svg>';
   }
   if (kind === 'ball') {
@@ -3802,6 +3921,8 @@ function facilArtSVG(kind) {
       '<text x="76" y="62" text-anchor="middle" font-size="7.6" font-weight="800" letter-spacing=".8" fill="#cfe3ff" font-family="sans-serif">SNOWBALL ROLL</text>' +
       '<path d="M20 30 Q76 22 132 30" fill="none" stroke="#eef6ff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>' +
       '<g fill="#ffffff"><circle cx="150" cy="46" r="2" opacity=".6"/><circle cx="30" cy="92" r="1.8" opacity=".5"/><circle cx="166" cy="112" r="1.6" opacity=".45"/></g>' +
+      '<rect class="ent-hit" x="18" y="26" width="118" height="50" rx="8" fill="transparent"/>' +
+      '<ellipse class="ent-hit" cx="96" cy="118" rx="36" ry="36" fill="transparent"/>' +
       '</svg>';
   }
   /* 치킨 테이블 */
@@ -3818,6 +3939,7 @@ function facilArtSVG(kind) {
     '<rect x="116" y="64" width="14" height="20" rx="3" fill="#5ee1c0" stroke="#080d16" stroke-width="1.4"/>' +
     '<rect x="136" y="66" width="14" height="18" rx="3" fill="#e23b3b" stroke="#080d16" stroke-width="1.4"/>' +
     '<circle cx="88" cy="30" r="16" fill="#ffe6a3" opacity=".18"/>' +
+    '<rect class="ent-hit" x="30" y="48" width="126" height="80" rx="10" fill="transparent"/>' +
     '</svg>';
 }
 
@@ -3848,6 +3970,10 @@ function xmasTreeSVG(orns) {
   s.push('<g><rect x="176" y="330" width="36" height="28" rx="3" fill="#2f7fd8" stroke="#080d16" stroke-width="1.6"/><rect x="190" y="330" width="7" height="28" fill="#ffe08a"/><path d="M176 342 h36" stroke="#ffe08a" stroke-width="5"/></g>');
   s.push('<g><rect x="96" y="334" width="30" height="24" rx="3" fill="#8b6bd9" stroke="#080d16" stroke-width="1.6"/><rect x="107" y="334" width="7" height="24" fill="#c9ff9f"/></g>');
   /* 🎄 클랜원 오너먼트 — 트리 위에 매달아 보이기 */
+  /* 터치 판정: 나무 실루엣(삼각형) + 아래 선물 자리만 — 주변 눈밭·빛 번짐은 통과
+     (오너먼트보다 먼저 그려서 장식 탭이 항상 위에 오게 합니다) */
+  s.push('<path class="ent-hit" d="M130 4 L228 322 L32 322 Z" fill="transparent"/>');
+  s.push('<rect class="ent-hit" x="30" y="310" width="200" height="58" rx="10" fill="transparent"/>');
   if (orns) s.push('<g class="tree-orns">' + orns + '</g>');
   s.push('</svg>');
   return s.join('');
@@ -4408,6 +4534,7 @@ function enterNear() {
   else if (nearTarget.id === 'booth') openSheet('check');
   else if (nearTarget.id === 'arcade') openSheet('arcade');
   else if (nearTarget.id === 'hot') openWinter('hot');
+  else if (nearTarget.id === 'fire') openWinter('roast');
   else if (nearTarget.id === 'snow') openWinter('snow');
   else if (nearTarget.id === 'ball') openWinter('ball');
   else if (nearTarget.id === 'oden') openWinter('oden');
@@ -4452,6 +4579,7 @@ function tapFacil(id) {
   if (!f) return;
   /* 오락실 · 핫초코 · 눈밭 · 트리는 멀리서 터치해도 바로 열려요 (하단 독과 같은 동작) */
   if (id === 'arcade') { openSheet('arcade'); return; }
+  if (id === 'fire') { openWinter('roast'); return; }
   if (id === 'hot') { openWinter('hot'); return; }
   if (id === 'snow') { openWinter('snow'); return; }
   if (id === 'ball') { openWinter('ball'); return; }
@@ -4579,6 +4707,7 @@ function openSheet(kind) {
   }
 }
 function closeSheet() {
+  if (ROAST.live) cancelRoast();
   const root = $('#sheet-root');
   if (root) { root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); }
   if (state.sheet === 'edit' && state.dirty) saveHouse(true);
@@ -7570,8 +7699,370 @@ function bindBallField() {
   f.addEventListener('lostpointercapture', endBallRoll);
 }
 
+/* ==========================================================================
+   10.9b 🔥 모닥불 — 군고구마 · 마시멜로 · 군밤 굽기
+   · 기록: oni_members.character jsonb (roastBestScore · roastPerfect · roastPlays · roastLast)
+     → 테이블 변경 없음 · SQL 재실행 없음 · 8초 폴링으로 클랜원끼리 공유
+   · 게시판(on i_board)에는 아무것도 쓰지 않습니다 — 모닥불 전용 기록으로만 보여 줍니다
+   ========================================================================== */
+const ROAST_FOODS = [
+  { id: 'goguma', name: '군고구마', ico: '🍠', ms: 8800, tip: '겉은 쫀득 · 속은 달콤' },
+  { id: 'mallow', name: '마시멜로', ico: '🍡', ms: 6300, tip: '금방 부풀어요 · 빠르게!' },
+  { id: 'bam',     name: '군밤',     ico: '🌰', ms: 7700, tip: '칼집 낸 밤 · 고소하게' }
+];
+const ROAST_FOOD_MAP = {};
+ROAST_FOODS.forEach(function (f) { ROAST_FOOD_MAP[f.id] = f; });
+function roastFood(id) { return ROAST_FOOD_MAP[id] || ROAST_FOODS[0]; }
+const ROAST_ZONE = { from: 65, to: 88 };      /* 황금빛 완벽 굽기 구역 (%) */
+const ROAST_FLIP = { from: 34, to: 62 };      /* 골든 뒤집기 구간 (%) */
+const ROAST_GRADE = {
+  perfect: { name: '황금빛 완벽 굽기!', ico: '✨', cls: 'perfect' },
+  half:    { name: '한쪽만 노릇노릇',   ico: '🍠', cls: 'ok' },
+  almost:  { name: '거의 다 됐는데 아쉬워요', ico: '🥶', cls: 'ok' },
+  raw:     { name: '설익었어요',        ico: '🥶', cls: 'raw' },
+  over:    { name: '살짝 태웠어요',     ico: '💨', cls: 'bad' },
+  burnt:   { name: '까맣게 탔어요',     ico: '💨', cls: 'bad' }
+};
+const ROAST = { live: false, food: 'goguma', g: 0, t0: 0, raf: 0, flipped: false, flipAt: 0, result: null };
+
+function roastMyBest() {
+  const me = meMember();
+  const v = me && me.extra ? Number(me.extra.roastBestScore) : 0;
+  return isFinite(v) && v > 0 ? Math.round(v) : 0;
+}
+function roastMyPerfect() {
+  const me = meMember();
+  const v = me && me.extra ? Number(me.extra.roastPerfect) : 0;
+  return isFinite(v) && v > 0 ? Math.round(v) : 0;
+}
+function roastMyPlays() {
+  const me = meMember();
+  const v = me && me.extra ? Number(me.extra.roastPlays) : 0;
+  return isFinite(v) && v > 0 ? Math.round(v) : 0;
+}
+function roastRank() {
+  return dedupeMembers(Store.data.members)
+    .map(function (m) {
+      const ex = m.extra || {};
+      return {
+        nick: m.nickname,
+        best: Math.round(Number(ex.roastBestScore) || 0),
+        perfect: Math.round(Number(ex.roastPerfect) || 0),
+        food: ex.roastBestFood || '',
+        me: m.id === state.meId
+      };
+    })
+    .filter(function (r) { return r.best > 0 || r.perfect > 0; })
+    .sort(function (a, b) { return (b.best - a.best) || (b.perfect - a.perfect); })
+    .slice(0, 5);
+}
+/* 클랜 최근 모닥불 — 각자 character.roastLast 하나씩 모아 최신순 */
+function roastFeed() {
+  return dedupeMembers(Store.data.members)
+    .map(function (m) { return { m: m, r: m.extra && m.extra.roastLast }; })
+    .filter(function (x) { return !!x.r; })
+    .map(function (x) {
+      return {
+        id: x.m.id, nick: x.m.nickname, me: x.m.id === state.meId,
+        food: roastFood(x.r.food).id, grade: ROAST_GRADE[x.r.grade] ? x.r.grade : 'almost',
+        score: Math.round(Number(x.r.score) || 0), g: Math.round(Number(x.r.g) || 0),
+        msg: String(x.r.msg || '').slice(0, 40), at: String(x.r.at || '')
+      };
+    })
+    .sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); })
+    .slice(0, 8);
+}
+function roastFeedSig() {
+  return roastFeed().map(function (r) { return r.id + ':' + r.food + ':' + r.grade + ':' + r.score + ':' + r.msg + ':' + r.at; }).join('|');
+}
+
+/* 손님은 불 위에서 익힘도(0→100%)만 봅니다 */
+function roastGradeOf(g) {
+  if (g >= 100) return 'burnt';
+  if (g > ROAST_ZONE.to) return 'over';
+  if (g >= ROAST_ZONE.from) return 'perfect';
+  if (g >= 52) return 'almost';
+  return 'raw';
+}
+function roastScoreOf(g, grade, flipped) {
+  let sc;
+  const base = (grade === 'half') ? 'perfect' : grade;   /* 뒤집기 안 했으면 완벽 구간 점수에서 감점 */
+  if (base === 'perfect') {
+    const mid = (ROAST_ZONE.from + ROAST_ZONE.to) / 2;
+    const half = (ROAST_ZONE.to - ROAST_ZONE.from) / 2;
+    sc = 80 + Math.round(Math.max(0, 1 - Math.abs(g - mid) / half) * 15);   /* 80~95 */
+  } else if (base === 'over') {
+    sc = Math.max(25, 62 - Math.round((g - ROAST_ZONE.to) * 3));
+  } else if (base === 'almost') {
+    sc = 48 + Math.round((g - 52) * 1.3);
+  } else if (base === 'raw') {
+    sc = Math.round(g * 0.8);
+  } else {
+    return 0;                                            /* 다 탄 숯 */
+  }
+  const flipOk = ROAST.flipped && ROAST.flipAt >= ROAST_FLIP.from && ROAST.flipAt <= ROAST_FLIP.to;
+  if (flipOk) sc += 5;                                   /* 골든 뒤집기 보너스 */
+  else if (!flipped) sc -= 12;                           /* 한쪽만 익음 */
+  return Math.max(0, Math.min(100, sc));
+}
+
+function paintRoast() {
+  const f = roastFood(ROAST.food);
+  const g = ROAST.g;
+  const fill = $('#roast-fill'), pc = $('#roast-pct'), item = $('#roast-item'), temp = $('#roast-temp');
+  if (fill) fill.style.width = Math.min(100, g).toFixed(1) + '%';
+  if (pc) pc.textContent = Math.round(g) + '%';
+  if (item) {
+    let filter = 'none';
+    if (g >= 100) filter = 'brightness(.3) saturate(.15)';
+    else if (g > ROAST_ZONE.to) filter = 'brightness(.6) saturate(.7)';
+    else if (g >= ROAST_ZONE.from) filter = 'saturate(1.5) brightness(1.16) drop-shadow(0 0 12px rgba(255,205,90,.95))';
+    else if (g >= 45) filter = 'saturate(1.25) brightness(1.06)';
+    item.textContent = f.ico;
+    item.style.filter = filter;
+  }
+  if (temp) {
+    let tx = '불 위에 올렸어요';
+    let hot = false;
+    if (!ROAST.live && g === 0) tx = '불 앞에 놓여 있어요';
+    else if (g >= 100) tx = '까맣게 탔어요 💨';
+    else if (g > ROAST_ZONE.to) tx = '지금 꺼내면 살짝 타요!';
+    else if (g >= ROAST_ZONE.from) { tx = '지금이 황금존! 꺼내세요 🍠'; hot = true; }
+    else if (g >= 52) tx = '거의 다 됐어요… 조금만 더';
+    else if (g >= 30) tx = '노릇노릇 올라오는 중';
+    if (ROAST.flipped) tx += ' · 뒤집음 ✓';
+    temp.textContent = tx;
+    temp.classList.toggle('hot', hot);
+  }
+}
+function startRoast() {
+  const me = meMember();
+  if (!me) { toast('먼저 닉네임을 정해 주세요 🙂', 'warn'); openWho(); return; }
+  if (ROAST.live) return;
+  ROAST.live = true; ROAST.g = 0; ROAST.flipped = false; ROAST.flipAt = 0; ROAST.result = null; ROAST.t0 = 0;
+  renderWinterSheet();
+  SHEET_SIG.winter = winterSig();
+  paintRoast();
+  scrollRoastTo('#roast-stage', 48);
+  sfx('go');
+  ROAST.t0 = performance.now();
+  ROAST.raf = requestAnimationFrame(roastLoop);
+}
+function roastLoop(t) {
+  if (!ROAST.live) return;
+  const f = roastFood(ROAST.food);
+  ROAST.g = Math.min(100, (t - ROAST.t0) / f.ms * 100);
+  paintRoast();
+  if (ROAST.g >= 100) { finishRoast(true); return; }
+  ROAST.raf = requestAnimationFrame(roastLoop);
+}
+function flipRoast() {
+  if (!ROAST.live || ROAST.flipped) return;
+  ROAST.flipped = true;
+  ROAST.flipAt = ROAST.g;
+  const ok = ROAST.g >= ROAST_FLIP.from && ROAST.g <= ROAST_FLIP.to;
+  sfx('tick');
+  toast(ok ? '🔥 골든 뒤집기! 양면 고루 익어요 (+5점)' : '🔥 뒤집었어요 — 이제 꺼낼 타이밍!', ok ? 'good' : undefined, 1900);
+  paintRoast();
+  const btn = $('#roast-flip');
+  if (btn) { btn.disabled = true; btn.textContent = '🔥 뒤집음 ✓'; }
+}
+function stopRoastLoop() {
+  if (ROAST.raf) { cancelAnimationFrame(ROAST.raf); ROAST.raf = 0; }
+  ROAST.live = false;
+  ROAST.t0 = 0;
+}
+function cancelRoast() {
+  if (!ROAST.live) return;
+  stopRoastLoop();
+  ROAST.g = 0; ROAST.flipped = false; ROAST.flipAt = 0; ROAST.result = null;
+}
+function finishRoast(auto) {
+  if (!ROAST.live) return;
+  stopRoastLoop();
+  const g = auto ? 100 : Math.max(0, Math.min(100, ROAST.g));
+  ROAST.g = g;
+  const grade0 = roastGradeOf(g);
+  const grade = (grade0 === 'perfect' && !ROAST.flipped) ? 'half' : grade0;
+  const score = roastScoreOf(g, grade, ROAST.flipped);
+  const flipOk = ROAST.flipped && ROAST.flipAt >= ROAST_FLIP.from && ROAST.flipAt <= ROAST_FLIP.to;
+  ROAST.result = {
+    food: roastFood(ROAST.food).id, grade: grade, score: score,
+    g: Math.round(g * 10) / 10, flipped: !!ROAST.flipped, flipOk: flipOk,
+    at: new Date().toISOString()
+  };
+  paintRoast();
+  if (grade === 'perfect') { sfx('bull'); showEmote('🔥'); }
+  else if (grade === 'burnt') sfx('miss');
+  else sfx('tick');
+  const me = meMember();
+  renderWinterSheet();
+  SHEET_SIG.winter = winterSig();
+  scrollRoastTo('.roast-result', 30);
+  if (!me) return;
+  const before = roastMyBest();
+  const ex = {
+    roastPlays: roastMyPlays() + 1,
+    roastLast: { food: ROAST.result.food, grade: grade, score: score, g: ROAST.result.g, msg: '', at: ROAST.result.at }
+  };
+  if (grade === 'perfect') ex.roastPerfect = roastMyPerfect() + 1;
+  if (score > before) {
+    ex.roastBestScore = score;
+    ex.roastBestFood = ROAST.result.food;
+    ex.roastBestAt = ROAST.result.at;
+  }
+  const gname = ROAST_GRADE[grade].name;
+  toast((score > before ? '🏆 새 최고 기록! ' : '') + roastFood(ROAST.result.food).ico + ' ' + gname + ' · ' + score + '점',
+    grade === 'perfect' ? 'good' : (grade === 'burnt' ? 'warn' : undefined), 3400);
+  Store.saveCharacterExtras(me.id, ex).then(function () {
+    if (state.sheet === 'winter' && state.winterTab === 'roast') { renderWinterSheet(); SHEET_SIG.winter = winterSig(); }
+  }).catch(function (err) {
+    toast('기록을 저장하지 못했어요: ' + (err && err.message ? err.message : err), 'warn');
+  });
+}
+function saveRoastMsg() {
+  const me = meMember();
+  const r = ROAST.result;
+  if (!me || !r) return;
+  const input = $('#roast-msg');
+  const msg = (input ? input.value : '').trim().slice(0, 40);
+  const ex = {
+    roastLast: { food: r.food, grade: r.grade, score: r.score, g: r.g, msg: msg, at: r.at }
+  };
+  Store.saveCharacterExtras(me.id, ex).then(function () {
+    toast(msg ? '🔥 모닥불에 한마디를 남겼어요' : '한마디를 지웠어요', 'good');
+    if (state.sheet === 'winter' && state.winterTab === 'roast') { renderWinterSheet(); SHEET_SIG.winter = winterSig(); }
+  }).catch(function (err) {
+    toast('남기지 못했어요: ' + (err && err.message ? err.message : err), 'warn');
+  });
+}
+function scrollRoastTo(sel, off) {
+  const b = $('#sheet-body');
+  if (!b) return;
+  const el2 = b.querySelector(sel);
+  if (!el2) return;
+  const dy = el2.getBoundingClientRect().top - b.getBoundingClientRect().top;
+  b.scrollTop = Math.max(0, b.scrollTop + dy - (off || 12));
+}
+function roastFireSVG() {
+  return '<svg viewBox="0 0 120 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<ellipse cx="60" cy="116" rx="46" ry="8" fill="#04070d" opacity=".38"/>' +
+    '<g fill="#39424f" stroke="#080d16" stroke-width="1.6">' +
+    '<ellipse cx="30" cy="106" rx="13" ry="7"/><ellipse cx="60" cy="112" rx="14" ry="7"/>' +
+    '<ellipse cx="90" cy="106" rx="13" ry="7"/><ellipse cx="46" cy="114" rx="11" ry="6"/>' +
+    '</g>' +
+    '<path d="M60 108 Q22 78 44 26 Q52 54 60 36 Q70 56 78 26 Q98 78 60 108 Z" fill="#ff7a18"/>' +
+    '<path d="M60 104 Q40 80 56 50 Q60 66 62 52 Q80 82 60 104 Z" fill="#ffd93d"/>' +
+    '<circle cx="60" cy="86" r="12" fill="#fff6c8" opacity=".3"/>' +
+    '</svg>';
+}
+function roastStageHTML() {
+  const f = roastFood(state.roastPick || ROAST.food);
+  const live = ROAST.live;
+  return '<div class="roast-stage" id="roast-stage">' +
+    '<div class="roast-glow"></div>' +
+    '<div class="roast-flame">' + roastFireSVG() + '</div>' +
+    '<div class="roast-skewer"><span class="roast-food" id="roast-item">' + f.ico + '</span></div>' +
+    '<div class="roast-temp" id="roast-temp">' + (live ? '굽는 중…' : '불 앞에 놓여 있어요') + '</div>' +
+    '</div>' +
+    '<div class="roast-barwrap">' +
+    '<div class="roast-bar"><i class="roast-gold"></i><i class="roast-fill" id="roast-fill" style="width:' + Math.min(100, ROAST.g).toFixed(1) + '%"></i></div>' +
+    '<div class="roast-pctrow"><span class="roast-pct" id="roast-pct">' + Math.round(ROAST.g) + '%</span><span class="hint">' +
+    (live ? '골든존 65~88% 에서 꺼내면 완벽!' : '먹거리를 고르고 불 위에 올려 보세요 · ' + esc(f.tip)) + '</span></div>' +
+    '</div>';
+}
+function roastResultHTML() {
+  const r = ROAST.result;
+  if (!r) return '';
+  const f = roastFood(r.food);
+  const gr = ROAST_GRADE[r.grade] || ROAST_GRADE.almost;
+  const flipTxt = !r.flipped ? '뒤집지 않아 한쪽만 익었어요 (−12점)'
+    : (r.flipOk ? '골든 뒤집기 성공 (+5점)' : '뒤집었어요');
+  const isBest = r.score >= roastMyBest() && r.score > 0;
+  let h = '<div class="roast-result ' + gr.cls + '">' +
+    '<div class="big"><span class="em">' + f.ico + '</span><div class="tx">' +
+    '<b>' + gr.ico + ' ' + gr.name + '</b>' +
+    '<span>' + esc(f.name) + ' · 익힘도 ' + r.g + '% · ' + esc(flipTxt) + '</span></div>' +
+    '<span class="sc">' + r.score + '점</span></div>';
+  if (isBest && r.score > 0) h += '<div class="chip gold" style="margin-top:8px">🏆 내 최고 기록!</div>';
+  h += '<div class="hot-send" style="margin-top:9px">' +
+    '<input class="input" id="roast-msg" maxlength="40" placeholder="한마디 남기기 (선택) — 예: 밤이 최고 🍠" autocomplete="off" aria-label="모닥불에 남길 한마디" />' +
+    '<button class="btn btn-sm" type="button" data-act="roast-note">🔥 남기기</button></div>' +
+    '<div class="roast-actions" style="margin-top:8px">' +
+    '<button class="btn btn-primary" type="button" data-act="roast-start">🔥 한 번 더 굽기</button></div>' +
+    '</div>';
+  return h;
+}
+function roastTabHTML(me) {
+  const best = roastMyBest(), perfect = roastMyPerfect(), plays = roastMyPlays();
+  const rank = roastRank(), feed = roastFeed();
+  const pick = state.roastPick || ROAST.food;
+  let h = '';
+  h += '<div class="winter-hero roast-hero">' +
+    '<h3>🔥 모닥불 · 군고구마 굽기</h3>' +
+    '<p>광장 한가운데 활활 타는 모닥불이에요. 꼬치에 먹거리를 꽂고 <b>익힘도 65~88%</b> 골든존에서 꺼내면 <b>황금빛 완벽 굽기!</b> 너무 일찍 빼면 설익고, 넘기면 까맣게 타요. 뒤집기까지 잘하면 점수가 더 올라가요.</p>' +
+    '<div class="chips">' +
+    '<span class="chip gold">내 최고 <b>' + (best ? best + '점' : '—') + '</b></span>' +
+    '<span class="chip">완벽 굽기 <b>' + perfect + '</b>회</span>' +
+    '<span class="chip">구운 <b>' + plays + '</b>번</span>' +
+    '<span class="chip neon">골든존 <b>65~88%</b></span>' +
+    '</div></div>';
+  if (!me) {
+    h += '<div class="card"><div class="empty-state">닉네임을 정하면 모닥불에서 굽고, 기록도 클랜원에게 보여요.</div>' +
+      '<button class="btn btn-primary btn-block" type="button" data-act="who" style="margin-top:10px">닉네임 적고 입장</button></div>';
+  }
+  h += '<div class="card"><div class="card-title">🍠 먹거리 고르기 <span class="hint">' + esc(roastFood(pick).tip) + '</span></div>' +
+    '<div class="roast-grid">' + ROAST_FOODS.map(function (x) {
+      return '<button class="roast-pick' + (pick === x.id ? ' active' : '') + '" type="button" data-act="roast-pick" data-food="' + x.id + '"' + (ROAST.live ? ' disabled' : '') + '>' +
+        '<span class="ico">' + x.ico + '</span><span class="nm">' + esc(x.name) + '</span><span class="pr">' + (x.ms / 1000).toFixed(1) + '초</span></button>';
+    }).join('') + '</div></div>';
+  h += '<div class="card"><div class="card-title">🔥 불 위에서 굽기 <span class="hint">' +
+    (ROAST.live ? '골든존에서 꺼내세요!' : '먹거리를 올려 주세요') + '</span></div>' +
+    roastStageHTML() +
+    '<div class="roast-actions">' + (ROAST.live
+      ? '<button class="btn btn-ghost" type="button" data-act="roast-flip" id="roast-flip"' + (ROAST.flipped ? ' disabled' : '') + '>🔥 ' + (ROAST.flipped ? '뒤집음 ✓' : '뒤집기') + '</button>' +
+        '<button class="btn btn-primary" type="button" data-act="roast-out">🍠 꺼내기</button>'
+      : '<button class="btn btn-primary btn-block" type="button" data-act="roast-start">🔥 불 위에 올리기</button>') +
+    '</div></div>';
+  h += roastResultHTML();
+  h += '<div class="card"><div class="card-title">🏅 모닥불 명인 TOP 5 <span class="hint">최고 점수 · 완벽 굽기</span></div>';
+  if (!rank.length) {
+    h += '<div class="empty-state">아직 아무도 모닥불에 손을 안 댔어요.<br>첫 군고구마의 주인공이 되어 보세요 🍠</div>';
+  } else {
+    h += rank.map(function (r, i) {
+      const rf = r.food ? roastFood(r.food) : null;
+      return '<div class="rank-row' + (i === 0 ? ' top1' : '') + (r.me ? ' me' : '') + '">' +
+        '<span class="no">' + (i + 1) + '</span>' +
+        '<div><div class="line1"><span class="nick">' + esc(r.nick) + '</span>' +
+        (r.me ? '<span class="chip gold" style="padding:0 5px;font-size:9px">나</span>' : '') +
+        (r.perfect ? '<span class="chip" style="padding:0 5px;font-size:9px">완벽 ' + r.perfect + '회</span>' : '') +
+        '</div><div class="bar"><i style="width:' + Math.round(r.best / Math.max(1, rank[0].best) * 100) + '%"></i></div></div>' +
+        '<span class="val">' + (rf ? rf.ico + ' ' : '') + r.best + '점</span></div>';
+    }).join('');
+  }
+  h += '<p class="hint" style="margin-top:8px">기록은 내 캐릭터(<code>character.roastBestScore</code> · <code>roastPerfect</code>)에 저장돼 폰을 바꿔도 이어지고, 클랜원 폰은 8초 안에 새로 받아요.</p>';
+  h += '</div>';
+  h += '<div class="card"><div class="card-title">🕯️ 클랜 최근 모닥불 <span class="hint">각자 마지막으로 구운 것</span></div>';
+  if (!feed.length) {
+    h += '<div class="empty-state">아직 모닥불 기록이 없어요. 먼저 구워서 자랑해 보세요 🔥</div>';
+  } else {
+    h += '<div class="roast-feed">' + feed.map(function (r) {
+      const f = roastFood(r.food), gr = ROAST_GRADE[r.grade] || ROAST_GRADE.almost;
+      return '<div class="row' + (r.me ? ' me' : '') + '"><span class="ico">' + f.ico + '</span><div style="min-width:0;flex:1">' +
+        '<div class="line1"><span class="nick">' + esc(r.nick) + '</span>' +
+        '<span class="gd">' + gr.ico + ' ' + gr.name + ' · ' + r.score + '점</span>' +
+        '<span class="time">' + fmtRel(r.at) + '</span></div>' +
+        (r.msg ? '<div class="msg">' + esc(r.msg) + '</div>' : '') +
+        '</div></div>';
+    }).join('') + '</div>';
+  }
+  h += '<p class="hint" style="margin-top:8px">모닥불 기록은 <b>광장 게시판에는 올라가지 않아요.</b> 모닥불 전용 기록으로만 보입니다.</p>';
+  h += '</div>';
+  return h;
+}
+
 /* ---------- 겨울 시트 (탭) ---------- */
-const WINTER_TABS = ['hot', 'snow', 'ball', 'oden', 'tree'];
+const WINTER_TABS = ['hot', 'roast', 'snow', 'ball', 'oden', 'tree'];
 function winterTabOk(tab) { return WINTER_TABS.indexOf(tab) >= 0; }
 function winterSig() {
   const me = meMember();
@@ -7585,13 +8076,18 @@ function winterSig() {
     (state.snowDraft ? [state.snowDraft.hat, state.snowDraft.scarf, state.snowDraft.face].join(',') : ''),
     tr ? [tr.kind, tr.msg, tr.at].join(',') : 'no-tree',
     (state.treeDraft ? [state.treeDraft.kind, state.treeDraft.msg].join(',') : ''),
-    trees, treeAllCount(), ballMyBest(), ballMyRolls(), odenTodayCount()].join('|');
+    trees, treeAllCount(), ballMyBest(), ballMyRolls(), odenTodayCount(),
+    state.roastPick || '', roastMyBest(), roastMyPerfect(), roastMyPlays(), roastFeedSig(),
+    (ROAST.result ? [ROAST.result.food, ROAST.result.grade, ROAST.result.score].join(',') : 'no-roast')].join('|');
 }
 function openWinter(tab) {
+  const wasTab = state.winterTab;
   state.winterTab = winterTabOk(tab) ? tab : (state.winterTab || 'hot');
+  if (wasTab !== state.winterTab && ROAST.live) cancelRoast();
   if (state.winterTab === 'snow') resetSnowDraft();
   if (state.winterTab === 'tree') resetTreeDraft();
   if (state.winterTab === 'ball') resetBall();
+  if (state.winterTab === 'roast') ROAST.food = state.roastPick || ROAST.food;
   openSheet('winter');
   refreshHotPosts();
 }
@@ -7945,20 +8441,23 @@ function renderWinterSheet() {
   if (!body) return;
   if (state.sheet !== 'winter') return;
   if (state.winterTab === 'ball' && BALL.live) return;   /* 굴리는 중에는 다시 그리지 않음 */
+  if (state.winterTab === 'roast' && ROAST.live && ROAST.t0) return;   /* 굽는 중에는 다시 그리지 않음 */
   const keep = body.scrollTop;
   const me = meMember();
   const tab = winterTabOk(state.winterTab) ? state.winterTab : 'hot';
   if (tab === 'snow' && !state.snowDraft) resetSnowDraft();
   if (tab === 'tree' && !state.treeDraft) resetTreeDraft();
   const META = {
-    hot: ['☕', '핫초코 머신'], snow: ['⛄', '눈사람 만들기'], ball: ['⚪', '눈덩이 굴리기'],
-    oden: ['🍢', 'ONI 오뎅바'], tree: ['🎄', '크리스마스 트리 장식']
+    hot: ['☕', '핫초코 머신'], roast: ['🔥', '모닥불 · 군고구마 굽기'], snow: ['⛄', '눈사람 만들기'],
+    ball: ['⚪', '눈덩이 굴리기'], oden: ['🍢', 'ONI 오뎅바'], tree: ['🎄', '크리스마스 트리 장식']
   };
   const ico = $('#sheet-ico'), ttl = $('#sheet-title');
   if (ico) ico.textContent = META[tab][0];
   if (ttl) ttl.textContent = META[tab][1];
-  let h = '<div class="wtabs five">' +
+  if (tab === 'roast') ROAST.food = state.roastPick || ROAST.food;
+  let h = '<div class="wtabs six">' +
     '<button type="button" data-act="winter-tab" data-tab="hot" class="' + (tab === 'hot' ? 'active' : '') + '"><span>☕</span>핫초코</button>' +
+    '<button type="button" data-act="winter-tab" data-tab="roast" class="' + (tab === 'roast' ? 'active' : '') + '"><span>🔥</span>모닥불' + (roastMyPerfect() ? ' <span class="n">' + roastMyPerfect() + '</span>' : '') + '</button>' +
     '<button type="button" data-act="winter-tab" data-tab="snow" class="' + (tab === 'snow' ? 'active' : '') + '"><span>⛄</span>눈사람 <span class="n">' + snowAllCount() + '</span></button>' +
     '<button type="button" data-act="winter-tab" data-tab="ball" class="' + (tab === 'ball' ? 'active' : '') + '"><span>⚪</span>눈덩이</button>' +
     '<button type="button" data-act="winter-tab" data-tab="oden" class="' + (tab === 'oden' ? 'active' : '') + '"><span>🍢</span>오뎅바 <span class="n">' + odenTodayCount() + '</span></button>' +
@@ -7968,7 +8467,8 @@ function renderWinterSheet() {
     : tab === 'tree' ? treeTabHTML(me)
       : tab === 'ball' ? ballTabHTML(me)
         : tab === 'oden' ? odenTabHTML(me)
-          : hotTabHTML(me);
+          : tab === 'roast' ? roastTabHTML(me)
+            : hotTabHTML(me);
   body.innerHTML = h;
   body.scrollTop = keep;
   if (tab === 'hot' && state.hotQuery) filterHotPick(state.hotQuery);
@@ -8581,8 +9081,8 @@ function renderAll() {
     if (sig !== SHEET_SIG.winter) {
       const ae = document.activeElement;
       const typing = !!(ae && ae.tagName === 'INPUT' && ae.closest && ae.closest('#sheet-body'));
-      const m1 = $('#hot-msg'), s1 = $('#hot-search'), s2 = $('#snow-name'), s3 = $('#tree-msg'), s4 = $('#oden-msg');
-      const busy = typing || !!(m1 && m1.value) || !!(s1 && s1.value) || !!(s2 && s2.value) || !!(s3 && s3.value) || !!(s4 && s4.value);
+      const m1 = $('#hot-msg'), s1 = $('#hot-search'), s2 = $('#snow-name'), s3 = $('#tree-msg'), s4 = $('#oden-msg'), s5 = $('#roast-msg');
+      const busy = typing || !!(m1 && m1.value) || !!(s1 && s1.value) || !!(s2 && s2.value) || !!(s3 && s3.value) || !!(s4 && s4.value) || !!(s5 && s5.value);
       if (!busy) { SHEET_SIG.winter = sig; renderWinterSheet(); }
     }
   }
@@ -8619,6 +9119,7 @@ function bindEvents() {
     else if (act === 'winter') { openWinter(state.winterTab || 'hot'); }
     else if (act === 'winter-tab') {
       const tab = winterTabOk(t.dataset.tab) ? t.dataset.tab : 'hot';
+      if (tab !== 'roast' && ROAST.live) cancelRoast();
       state.winterTab = tab;
       if (tab === 'snow' && !state.snowDraft) resetSnowDraft();
       if (tab === 'tree' && !state.treeDraft) resetTreeDraft();
@@ -8637,6 +9138,18 @@ function bindEvents() {
       if (i) { i.value = t.dataset.text || ''; i.focus(); }
     }
     else if (act === 'oden-give') { giveOden(); }
+    else if (act === 'roast-pick') {
+      if (ROAST.live) { toast('굽는 중에는 먹거리를 바꿀 수 없어요 — 먼저 꺼내 주세요'); return; }
+      state.roastPick = ROAST_FOOD_MAP[t.dataset.food] ? t.dataset.food : 'goguma';
+      ROAST.food = state.roastPick;
+      ROAST.g = 0; ROAST.result = null; ROAST.flipped = false;
+      renderWinterSheet();
+      SHEET_SIG.winter = winterSig();
+    }
+    else if (act === 'roast-start') { startRoast(); }
+    else if (act === 'roast-flip') { flipRoast(); }
+    else if (act === 'roast-out') { if (ROAST.live) finishRoast(false); }
+    else if (act === 'roast-note') { saveRoastMsg(); }
     else if (act === 'ball-reset') { if (BALL.cm >= 20) endBallRoll(); resetBall(); }
     else if (act === 'hot-pick') { pickHotTo(t.dataset.id); }
     else if (act === 'hot-top') { pickHotTopping(t.dataset.top); }
@@ -8786,8 +9299,27 @@ function bindEvents() {
     }
   });
 
+  /* 확실한 탭(Tap) 판정 — 손가락이 조금만 끌려도·길게 누르면 시설이 열리지 않게 */
+  let tapDown = null;
+  document.addEventListener('pointerdown', function (e) {
+    if (!e.isTrusted) { tapDown = null; return; }
+    if (!e.isPrimary) { tapDown = null; return; }         /* 두 번째 손가락 = 핀치/스크롤 */
+    if (e.pointerType === 'mouse' && e.button !== 0) { tapDown = null; return; }
+    tapDown = { x: e.clientX, y: e.clientY, t: Date.now() };
+  }, true);
+  document.addEventListener('pointercancel', function () { tapDown = null; }, true);
+  function tapOk(e) {
+    if (e.detail === 0) return true;         /* 키보드(Enter/Space)로 연 click 은 통과 */
+    if (!tapDown) return true;
+    const d = Math.hypot(e.clientX - tapDown.x, e.clientY - tapDown.y);
+    const dt = Date.now() - tapDown.t;
+    tapDown = null;
+    return d <= 9 && dt <= 700;              /* 9px 넘게 끌렸거나 0.7초 넘게 누르고 있었으면 탭 아님 */
+  }
+
   /* 보급상자 · 시설 · 캐릭터 클릭 */
   entEl.addEventListener('click', function (e) {
+    if (!tapOk(e)) return;
     const orn = e.target.closest ? e.target.closest('[data-orn]') : null;
     if (orn) { tapOrn(orn.getAttribute('data-orn')); return; }
     const h = e.target.closest ? e.target.closest('[data-house]') : null;
