@@ -1062,6 +1062,39 @@ img,svg{display:block;max-width:100%}
 .snowman .snow-art svg{width:74px;height:auto;display:block;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
 .snowman.near .snow-art svg{filter:drop-shadow(0 0 10px rgba(255,201,60,.8)) drop-shadow(0 4px 6px rgba(0,0,0,.45))}
 .snowman .actor-name{background:rgba(9,20,34,.8);border-color:rgba(150,205,255,.4);color:#eaf6ff}
+/* 🎄 크리스마스 트리 오너먼트 (장식) */
+.tree-ent{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tree-ent .orn{cursor:pointer}
+.tree-ent .orn-hit{pointer-events:all}
+.tree-ent.near .tree-orns{filter:drop-shadow(0 0 7px rgba(255,216,143,.6))}
+.tree-prev{
+  position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:240px;
+  padding:10px 8px 24px;border-radius:14px;overflow:hidden;border:1px solid #22304e;
+  background:
+    radial-gradient(200px 120px at 50% 102%,rgba(238,246,255,.2),transparent 72%),
+    radial-gradient(150px 150px at 80% 12%,rgba(58,231,255,.12),transparent 70%),
+    linear-gradient(180deg,#17253d,#101a2c);
+}
+.tree-prev svg{width:152px;height:auto;display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.tree-prev .nm{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:11px;font-weight:900;color:#eaf3ff}
+.orn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:11px}
+.orn-pick{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(9,15,28,.55);color:var(--muted)}
+.orn-pick .art{width:34px;height:34px;display:grid;place-items:center}
+.orn-pick .art svg{width:100%;height:100%;display:block;overflow:visible}
+.orn-pick .nm{font-size:10px;font-weight:900;color:#e9eefb;text-align:center;line-height:1.25}
+.orn-pick.active{border-color:#ffc93c;background:rgba(255,201,60,.12);box-shadow:inset 0 0 0 1px rgba(255,201,60,.4)}
+.orn-list{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto;padding-right:2px}
+.orn-row{display:flex;gap:9px;padding:7px 9px;border-radius:12px;background:rgba(9,15,28,.55);border:1px solid #23304c}
+.orn-row.me{border-color:#5c4a1e;background:rgba(255,201,60,.07)}
+.orn-row .art{width:28px;height:28px;flex:0 0 auto;display:grid;place-items:center}
+.orn-row .art svg{width:100%;height:100%;display:block;overflow:visible}
+.orn-row .line1{display:flex;align-items:center;gap:5px;font-size:11px;flex-wrap:wrap}
+.orn-row .nick{font-weight:900;color:#ffe6a3}
+.orn-row .orn-kind{font-size:9.5px;color:var(--muted-2);font-weight:800}
+.orn-row .time{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--muted-2)}
+.orn-row .msg{font-size:11.5px;line-height:1.5;color:#e7edff;margin-top:2px;word-break:break-word}
+.wtabs.three button{font-size:11.5px;padding:9px 4px;gap:4px}
 
 /* ============================================================
    9. 반응형 · 모션
@@ -1135,7 +1168,7 @@ img,svg{display:block;max-width:100%}
   <nav class="dock" aria-label="광장 메뉴">
     <button class="dock-btn" type="button" data-act="check" id="dock-check"><span class="di">📅</span><span>출석체크</span></button>
     <button class="dock-btn" type="button" data-act="arcade" id="dock-arcade"><span class="di">🎮</span><span>오락실</span></button>
-    <button class="dock-btn" type="button" data-act="winter" id="dock-winter" title="겨울 놀이 — 핫초코 머신 · 눈사람 만들기"><span class="di">❄️</span><span>겨울놀이</span><span class="hbadge" id="dock-winter-badge" hidden>0</span></button>
+    <button class="dock-btn" type="button" data-act="winter" id="dock-winter" title="겨울 놀이 — 핫초코 머신 · 눈사람 만들기 · 크리스마스 트리 장식"><span class="di">❄️</span><span>겨울놀이</span><span class="hbadge" id="dock-winter-badge" hidden>0</span></button>
     <button class="dock-btn" type="button" data-act="say"><span class="di">💬</span><span>말풍선</span></button>
     <button class="dock-btn" type="button" data-act="myhouse"><span class="di">📦</span><span>내 상자</span></button>
     <button class="dock-btn" type="button" data-act="edit"><span class="di">🎨</span><span>꾸미기</span></button>
@@ -1323,7 +1356,7 @@ function fmtRel(iso) {
   if (diff < 86400 * 7) return Math.floor(diff / 86400) + '일 전';
   return (d.getMonth() + 1) + '/' + d.getDate();
 }
-function toast(msg, kind) {
+function toast(msg, kind, ms) {
   const wrap = $('#toast-wrap');
   if (!wrap) return;
   const t = el('div', 'toast' + (kind ? ' ' + kind : ''), msg);
@@ -1333,7 +1366,7 @@ function toast(msg, kind) {
     t.style.opacity = '0';
     t.style.transform = 'translateY(6px)';
     setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 280);
-  }, 2800);
+  }, ms || 2800);
 }
 function firstChar(name) {
   const s = String(name || '').trim();
@@ -1358,11 +1391,12 @@ const state = {
   draft: null,
   dirty: false,
   modalMemberId: '',
-  winterTab: 'hot',        // 겨울 놀이 시트 — 'hot' | 'snow'
+  winterTab: 'hot',        // 겨울 놀이 시트 — 'hot' | 'snow' | 'tree'
   hotTo: '',               // 핫초코를 건넬 클랜원 id
   hotTop: 'mallow',        // 고른 토핑
   hotQuery: '',            // 받는 사람 검색어
-  snowDraft: null          // 눈사람 꾸미기 초안
+  snowDraft: null,         // 눈사람 꾸미기 초안
+  treeDraft: null          // 크리스마스 트리 장식 초안 { kind, msg }
 };
 
 function emptyData() {
@@ -1410,6 +1444,9 @@ function charExtrasOf(raw) {
   /* ⛄ 눈사람 (character jsonb 안 snowman — 테이블 변경 없음) */
   const sn = snowmanOf(raw);
   if (sn) out.snowman = { on: 1, name: sn.name, hat: sn.hat, scarf: sn.scarf, face: sn.face, x: sn.x, y: sn.y, at: sn.at };
+  /* 🎄 크리스마스 트리 오너먼트 (character jsonb 안 tree — 테이블 변경 없음) */
+  const tr = treeOf(raw);
+  if (tr) out.tree = { on: 1, kind: tr.kind, msg: tr.msg, at: tr.at };
   const sp = raw.supply;
   if (sp && typeof sp === 'object') {
     const d = String(sp.date || '');
@@ -1440,6 +1477,7 @@ function normMember(m) {
     stage: stageOf(m.character),
     extra: charExtrasOf(m.character),
     snowman: snowmanOf(m.character),
+    tree: treeOf(m.character),
     status_msg: String(m.status_msg || ''),
     created_at: m.created_at || new Date().toISOString()
   };
@@ -1519,19 +1557,19 @@ function sampleData() {
       '오늘 9시 스쿼드 구함! 🍗', -40),
     mk('m-oni', '오니대장', 'officer', 'neon', 'neon',
       { s1: 'airdrop', s5: 'helmet', s3: 'campfire', s4: 'chair', s8: 'neon' },
-      { hat: 'headset', outfit: 'vest', face: 'shades', item: 'gun', color: '#e8524a', posX: 39, posY: 55, snowman: { on: 1, name: '대장눈사람', hat: 'santa', scarf: 'red', face: 'carrot', x: 43.8, y: 60.7, at: minsAgo(180) }, bestAimScore: 3180, bestAimMs: 342, bestAimAcc: 94, bestShootScore: 4260, bestShootKills: 19, bestShootHs: 8, bestShootAcc: 84, bestShootGun: 'kar98' },
+      { hat: 'headset', outfit: 'vest', face: 'shades', item: 'gun', color: '#e8524a', posX: 39, posY: 55, tree: { on: 1, kind: 'star', msg: '클랜원 모두 메리 크리스마스! 오늘도 치킨 각 🍗', at: minsAgo(200) }, snowman: { on: 1, name: '대장눈사람', hat: 'santa', scarf: 'red', face: 'carrot', x: 43.8, y: 60.7, at: minsAgo(180) }, bestAimScore: 3180, bestAimMs: 342, bestAimAcc: 94, bestShootScore: 4260, bestShootKills: 19, bestShootHs: 8, bestShootAcc: 84, bestShootGun: 'kar98' },
       '네온 아지트에서 대기 중 🌃', -39),
     mk('m-ttuk', '3뚝장인', 'member', 'log', 'sunset',
       { s1: 'pan', s2: 'chair', s3: 'campfire', s5: 'helmet', s4: 'crate' },
-      { hat: 'lvl3', outfit: 'tracksuit', face: 'chic', item: 'pan', color: '#4a8fe8', posX: 60, posY: 54, snowman: { on: 1, name: '3뚝눈사람', hat: 'pot', scarf: 'blue', face: 'coal', x: 45.9, y: 60.7, at: minsAgo(150) }, bestAimScore: 2860, bestAimMs: 371, bestAimAcc: 90, bestShootScore: 3580, bestShootKills: 16, bestShootHs: 6, bestShootAcc: 81, bestShootGun: 'm416' },
+      { hat: 'lvl3', outfit: 'tracksuit', face: 'chic', item: 'pan', color: '#4a8fe8', posX: 60, posY: 54, tree: { on: 1, kind: 'helm', msg: '3뚝 쓰고 메리 크리스마스 🪖', at: minsAgo(170) }, snowman: { on: 1, name: '3뚝눈사람', hat: 'pot', scarf: 'blue', face: 'coal', x: 45.9, y: 60.7, at: minsAgo(150) }, bestAimScore: 2860, bestAimMs: 371, bestAimAcc: 90, bestShootScore: 3580, bestShootKills: 16, bestShootHs: 6, bestShootAcc: 81, bestShootGun: 'm416' },
       '3뚝만 보면 심장이 뛰어요 🪖', -35),
     mk('m-chicken', '치킨헌터', 'member', 'bungalow', 'night',
       { s1: 'trophy', s2: 'chair', s3: 'campfire', s7: 'cat', s9: 'aid' },
-      { hat: 'cap', outfit: 'hoodie', face: 'wink', item: 'drink', color: '#5fbf72', posX: 55, posY: 47, snowman: { on: 1, name: '치킨눈사람', hat: 'beanie', scarf: 'green', face: 'blush', x: 48.1, y: 60.7, at: minsAgo(96) }, bestAimScore: 1990, bestAimMs: 452, bestAimAcc: 81 },
+      { hat: 'cap', outfit: 'hoodie', face: 'wink', item: 'drink', color: '#5fbf72', posX: 55, posY: 47, tree: { on: 1, kind: 'sock', msg: '양말에 치킨 넣어 두세요 🍗', at: minsAgo(120) }, snowman: { on: 1, name: '치킨눈사람', hat: 'beanie', scarf: 'green', face: 'blush', x: 48.1, y: 60.7, at: minsAgo(96) }, bestAimScore: 1990, bestAimMs: 452, bestAimAcc: 81 },
       '어제 치킨 두 번 먹음 🍗', -30),
     mk('m-fox', '사녹여우', 'member', 'log', 'sunset',
       { s2: 'chair', s3: 'campfire', s5: 'scope', s7: 'cat' },
-      { hat: 'ghillie', outfit: 'vest', face: 'chic', item: 'pan', color: '#8b6bd9', posX: 36.2, posY: 50, snowman: { on: 1, name: '여우눈사람', hat: 'bucket', scarf: 'yellow', face: 'button', x: 44.5, y: 62.6, at: minsAgo(74) }, bestAimScore: 3320, bestAimMs: 318, bestAimAcc: 96, bestShootScore: 4890, bestShootKills: 22, bestShootHs: 11, bestShootAcc: 88, bestShootGun: 'kar98' },
+      { hat: 'ghillie', outfit: 'vest', face: 'chic', item: 'pan', color: '#8b6bd9', posX: 36.2, posY: 50, tree: { on: 1, kind: 'bell', msg: '종 소리 들리면 스쿼드 모여요 🔔', at: minsAgo(88) }, snowman: { on: 1, name: '여우눈사람', hat: 'bucket', scarf: 'yellow', face: 'button', x: 44.5, y: 62.6, at: minsAgo(74) }, bestAimScore: 3320, bestAimMs: 318, bestAimAcc: 96, bestShootScore: 4890, bestShootKills: 22, bestShootHs: 11, bestShootAcc: 88, bestShootGun: 'kar98' },
       '연막 속에서 만나요 🌫', -22),
     mk('m-ddal', '딸피장인', 'member', 'classic', 'neon',
       { s1: 'aid', s2: 'crate', s3: 'campfire', s7: 'neon', s8: 'trophy' },
@@ -1539,7 +1577,7 @@ function sampleData() {
       '오늘도 딸피 탈출 실패 😇', -18),
     mk('m-bo', '보급헌터', 'member', 'neon', 'night',
       { s1: 'airdrop', s2: 'chair', s7: 'scope', s8: 'neon' },
-      { hat: 'lvl3', outfit: 'tracksuit', face: 'shades', item: 'gun', color: '#e8524a', posX: 62, posY: 58, bestAimScore: 2250, bestAimMs: 410, bestAimAcc: 86 },
+      { hat: 'lvl3', outfit: 'tracksuit', face: 'shades', item: 'gun', color: '#e8524a', posX: 62, posY: 58, tree: { on: 1, kind: 'candy', msg: '사탕 하나씩 나눠 먹어요 🍬', at: minsAgo(60) }, bestAimScore: 2250, bestAimMs: 410, bestAimAcc: 86 },
       '보급 떨어지면 달려갑니다 🪂', -14),
     mk('m-night', '야간근무', 'member', 'bungalow', 'sunset',
       { s1: 'campfire', s2: 'pan', s3: 'chair', s5: 'helmet' },
@@ -1926,6 +1964,29 @@ const Store = {
     m.character = characterWithStage(m.character, m);
     if (!snow) delete m.character.snowman;
     m.snowman = snow ? snowmanOf(m.character) : null;
+    if (!LIVE) { this.persistLocal(); return Promise.resolve(m); }
+    return sbFetch('oni_members?id=eq.' + encodeURIComponent(memberId), {
+      method: 'PATCH',
+      body: JSON.stringify({ character: m.character }),
+      headers: { 'Prefer': 'return=minimal' }
+    }).then(function () {
+      self.persistCache();
+      return m;
+    });
+  },
+
+  /* 🎄 크리스마스 트리 장식 저장 (character jsonb 안 tree) — null 이면 내리기 */
+  saveTree: function (memberId, tree) {
+    const self = this;
+    const m = this.memberById(memberId);
+    if (!m) return Promise.reject(new Error('내 캐릭터를 찾지 못했어요.'));
+    const ex = Object.assign({}, m.extra || {});
+    if (tree) ex.tree = tree;
+    else delete ex.tree;
+    m.extra = ex;
+    m.character = characterWithStage(m.character, m);
+    if (!tree) delete m.character.tree;
+    m.tree = treeOf(m.character);
     if (!LIVE) { this.persistLocal(); return Promise.resolve(m); }
     return sbFetch('oni_members?id=eq.' + encodeURIComponent(memberId), {
       method: 'PATCH',
@@ -3495,7 +3556,7 @@ function facilArtSVG(kind) {
     '</svg>';
 }
 
-function xmasTreeSVG() {
+function xmasTreeSVG(orns) {
   const s = [];
   s.push('<svg class="facil-svg" width="260" height="380" viewBox="0 0 260 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">');
   s.push('<ellipse cx="130" cy="366" rx="104" ry="15" fill="#04070d" opacity=".45"/>');
@@ -3521,6 +3582,8 @@ function xmasTreeSVG() {
   s.push('<g><rect x="44" y="324" width="40" height="34" rx="3" fill="#c0392b" stroke="#080d16" stroke-width="1.6"/><rect x="60" y="324" width="8" height="34" fill="#ffc93c"/><path d="M44 338 h40" stroke="#ffc93c" stroke-width="6"/></g>');
   s.push('<g><rect x="176" y="330" width="36" height="28" rx="3" fill="#2f7fd8" stroke="#080d16" stroke-width="1.6"/><rect x="190" y="330" width="7" height="28" fill="#ffe08a"/><path d="M176 342 h36" stroke="#ffe08a" stroke-width="5"/></g>');
   s.push('<g><rect x="96" y="334" width="30" height="24" rx="3" fill="#8b6bd9" stroke="#080d16" stroke-width="1.6"/><rect x="107" y="334" width="7" height="24" fill="#c9ff9f"/></g>');
+  /* 🎄 클랜원 오너먼트 — 트리 위에 매달아 보이기 */
+  if (orns) s.push('<g class="tree-orns">' + orns + '</g>');
   s.push('</svg>');
   return s.join('');
 }
@@ -3613,7 +3676,11 @@ function entitySig() {
     const sm = m.snowman;
     return m.id + ':' + [sm.name, sm.hat, sm.scarf, sm.face, sm.x, sm.y].join(',');
   }).join('|');
-  return hs + '//' + ns + '//' + ss + '//' + (state.meId || '') + '//' + Math.round(view.w) + '//P' + (state.plaza || 1) + '/' + plazaCount();
+  const ts = treeRoster().map(function (m) {
+    const t = m.tree;
+    return m.id + ':' + [t.kind, t.msg, t.at].join(',');
+  }).join('|');
+  return hs + '//' + ns + '//' + ss + '//' + ts + '//' + (state.meId || '') + '//' + Math.round(view.w) + '//P' + (state.plaza || 1) + '/' + plazaCount();
 }
 function buttOf(m) { return bubbleOf(m) || ((m.status_msg || '').slice(0, 18)); }
 
@@ -3728,15 +3795,25 @@ function buildEntities(force) {
   });
   /* 크리스마스 트리 */
   const tree = document.createElement('div');
-  tree.className = 'ent facil';
+  tree.className = 'ent facil tree-ent';
+  tree.dataset.facil = 'tree';
+  tree.setAttribute('role', 'button');
+  tree.setAttribute('aria-label', '크리스마스 트리 — 클랜원 장식 구경하기 · 장식 달기');
   tree.style.transform = 'translate3d(' + XMAS.x + 'px,' + XMAS.y + 'px,0)';
   tree.style.zIndex = String(Math.round(XMAS.y));
   const ti = document.createElement('div');
   ti.className = 'ent-in';
   ti.style.transform = 'scale(' + depthScale(XMAS.y).toFixed(3) + ') translate(-50%,-100%)';
-  ti.innerHTML = xmasTreeSVG();
+  ti.innerHTML = xmasTreeSVG(treeOrnMarkup(treeRoster().map(function (m) {
+    const o = treeOrn(m.tree.kind);
+    return { id: m.id, kind: m.tree.kind, label: m.nickname + '님의 ' + o.name + (m.tree.msg ? ' — ' + m.tree.msg : '') };
+  })));
   tree.appendChild(ti);
   entEl.appendChild(tree);
+  ENT.targets.push({
+    kind: 'facil', id: 'tree', x: XMAS.x, y: XMAS.y, ix: XMAS.x, iy: XMAS.y - 20,
+    label: '크리스마스 트리', ico: '🎄', verb: '장식하기'
+  });
 
   /* 보급상자 집 */
   ENT.houses = {};
@@ -4043,6 +4120,7 @@ function enterNear() {
   else if (nearTarget.id === 'arcade') openSheet('arcade');
   else if (nearTarget.id === 'hot') openWinter('hot');
   else if (nearTarget.id === 'snow') openWinter('snow');
+  else if (nearTarget.id === 'tree') openWinter('tree');
 }
 
 /* ---------- 터치 / 클릭 ---------- */
@@ -4077,12 +4155,15 @@ function tapHouse(id) {
   if (m2) toast(m2.nickname + '님의 보급상자로 걸어가는 중… 📦');
 }
 function tapFacil(id) {
+  /* 트리는 시설 목록 밖에서 그리는 오브젝트라 먼저 처리 */
+  if (id === 'tree') { openWinter('tree'); return; }
   const f = FACIL.filter(function (x) { return x.id === id; })[0];
   if (!f) return;
-  /* 오락실 · 핫초코 · 눈밭은 멀리서 터치해도 바로 열려요 (하단 독과 같은 동작) */
+  /* 오락실 · 핫초코 · 눈밭 · 트리는 멀리서 터치해도 바로 열려요 (하단 독과 같은 동작) */
   if (id === 'arcade') { openSheet('arcade'); return; }
   if (id === 'hot') { openWinter('hot'); return; }
   if (id === 'snow') { openWinter('snow'); return; }
+  if (id === 'tree') { openWinter('tree'); return; }
   const d = Math.hypot(f.ix - mePos.x, f.iy - mePos.y);
   if (f.pill && d < NEAR_DIST * 0.75) {
     if (id === 'board') openSheet('board');
@@ -6753,19 +6834,229 @@ function tapSnowman(id) {
   toast('⛄ ' + (sm.name ? '"' + sm.name + '" · ' : '') + m.nickname + '님이 만든 눈사람' + (sm.at ? ' · ' + fmtRel(sm.at) : ''), 'good');
 }
 
+/* ==========================================================================
+   10.8 🎄 크리스마스 트리 오너먼트 (장식 달기)
+   · 저장: oni_members.character jsonb 안 tree { on, kind, msg, at } — 테이블 변경 없음
+   ========================================================================== */
+const TREE_ORNS = [
+  { id: 'star',  name: '황금 별',      emoji: '⭐' },
+  { id: 'ball',  name: '빨간 방울',    emoji: '🔴' },
+  { id: 'candy', name: '사탕지팡이',   emoji: '🍬' },
+  { id: 'bell',  name: '황금 종',      emoji: '🔔' },
+  { id: 'sock',  name: '산타 양말',    emoji: '🧦' },
+  { id: 'helm',  name: '3뚝 오너먼트', emoji: '🪖' }
+];
+const TREE_ORN_MAP = {};
+TREE_ORNS.forEach(function (x) { TREE_ORN_MAP[x.id] = x; });
+const TREE_MSG_MAX = 40;
+const TREE_MAX_ON = 18;          // 광장 트리에 한 번에 보이는 장식 수 (넘치면 겹쳐서)
+const TREE_QUICK = ['메리 크리스마스! 🎄', '올해도 고생 많았어요', '스쿼드 구함! 🍗', '치킨 먹고 힘내요'];
+
+/* character jsonb 안 tree 정리 */
+function treeOf(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const t = raw.tree;
+  if (!t || typeof t !== 'object' || !t.on) return null;
+  return {
+    on: 1,
+    kind: TREE_ORN_MAP[t.kind] ? t.kind : 'star',
+    msg: String(t.msg == null ? '' : t.msg).replace(/\s+/g, ' ').trim().slice(0, TREE_MSG_MAX),
+    at: typeof t.at === 'string' ? t.at.slice(0, 32) : ''
+  };
+}
+function treeOrn(kind) { return TREE_ORN_MAP[kind] || TREE_ORNS[0]; }
+/* 받침에 맞춰 '을/를' 골라 쓰기 */
+function eulReul(word) {
+  const s = String(word || '').trim();
+  if (!s) return '를';
+  const c = s.charCodeAt(s.length - 1);
+  if (c < 0xAC00 || c > 0xD7A3) return '를';
+  return ((c - 0xAC00) % 28) ? '을' : '를';
+}
+
+/* 이 광장 / 클랜 전체의 장식 */
+function treeRoster() {
+  return plazaMembers().filter(function (m) { return !!(m.tree && m.tree.on); })
+    .sort(function (a, b) { return memberNo(a.id) - memberNo(b.id); });
+}
+function treeAllRoster() {
+  return dedupeMembers(Store.data.members).filter(function (m) { return !!(m.tree && m.tree.on); })
+    .sort(function (a, b) { return memberNo(a.id) - memberNo(b.id); });
+}
+function treeAllCount() {
+  return dedupeMembers(Store.data.members).filter(function (m) { return !!(m.tree && m.tree.on); }).length;
+}
+
+/* 오너먼트 그림 — 매다는 고리가 (0,0), 몸통은 아래로 (약 32×30) */
+function ornArt(kind) {
+  const id = treeOrn(kind).id;
+  const s = [];
+  s.push('<circle cx="0" cy="-3.6" r="2.7" fill="none" stroke="#ffe08a" stroke-width="1.4" opacity=".95"/>');
+  if (id === 'ball') {
+    s.push('<circle cx="0" cy="18" r="15" fill="#ff5a5a" opacity=".16"/>');
+    s.push('<rect x="-3.6" y="-1.4" width="7.2" height="6" rx="1.4" fill="#ffc93c" stroke="#8a5a12" stroke-width="1"/>');
+    s.push('<circle cx="0" cy="18" r="12.4" fill="#e23b3b" stroke="#7d1c1c" stroke-width="1.4"/>');
+    s.push('<circle cx="0" cy="18" r="12.4" fill="none" stroke="#ff9d9d" stroke-opacity=".4" stroke-width="1"/>');
+    s.push('<ellipse cx="-4.4" cy="13.2" rx="3.6" ry="2.2" fill="#ffffff" opacity=".6" transform="rotate(-30 -4.4 13.2)"/>');
+    s.push('<rect x="-4" y="26" width="8" height="3" rx="1.4" fill="#ffc93c" stroke="#8a5a12" stroke-width=".9"/>');
+  } else if (id === 'candy') {
+    const cane = 'M-9 2 V19 a10 10 0 0 0 20 0 V11';
+    s.push('<path d="' + cane + '" fill="none" stroke="#6f1a1a" stroke-width="9.4" stroke-linecap="round"/>');
+    s.push('<path d="' + cane + '" fill="none" stroke="#fff6f6" stroke-width="7" stroke-linecap="round"/>');
+    s.push('<path d="' + cane + '" fill="none" stroke="#e23b3b" stroke-width="7" stroke-dasharray="5 5.4"/>');
+  } else if (id === 'bell') {
+    s.push('<circle cx="0" cy="17" r="16" fill="#ffd88f" opacity=".16"/>');
+    s.push('<path d="M-9.6 21 Q-9.6 5 0 5 Q9.6 5 9.6 21 Z" fill="#ffc93c" stroke="#8a5a12" stroke-width="1.3"/>');
+    s.push('<rect x="-11.6" y="20" width="23.2" height="4.2" rx="2" fill="#ffd23f" stroke="#8a5a12" stroke-width="1.1"/>');
+    s.push('<path d="M-5 7 Q0 3.8 5 7" fill="none" stroke="#fff6cf" stroke-width="1.6"/>');
+    s.push('<path d="M-4.8 12 Q-5.8 17 -4.6 20.4" fill="none" stroke="#fff6cf" stroke-opacity=".85" stroke-width="1.5"/>');
+    s.push('<circle cx="0" cy="27" r="3.2" fill="#e0a92a" stroke="#8a5a12" stroke-width="1"/>');
+  } else if (id === 'sock') {
+    s.push('<path d="M-2.6 8 H8.6 V17.6 Q8.6 25.6 1.6 28.2 Q-5.6 30.6 -7.2 24.2 Q-8.4 19 -3.4 18 L-2.6 17.6 Z" fill="#e23b3b" stroke="#7d1c1c" stroke-width="1.3" stroke-linejoin="round"/>');
+    s.push('<rect x="-4.4" y="1.6" width="14" height="6.4" rx="2.2" fill="#f7fbff" stroke="#c2d6ec" stroke-width="1.1"/>');
+    s.push('<path d="M-6.4 23.4 Q-4.4 27 -1 28.2" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6"/>');
+    s.push('<path d="M1 12 v6 M4.6 12 v6" stroke="#ffffff" stroke-opacity=".3" stroke-width="1.2"/>');
+  } else if (id === 'helm') {
+    s.push('<circle cx="0" cy="14" r="16" fill="#9ff5a8" opacity=".12"/>');
+    s.push('<path d="M-12.4 20 Q-12.4 3.4 0 3.4 Q12.4 3.4 12.4 20 Z" fill="#46603f" stroke="#1d2a1a" stroke-width="1.4"/>');
+    s.push('<path d="M-13.6 19.2 h27.2 q1.8 0 1.8 1.8 v2.2 q0 1.8 -1.8 1.8 h-27.2 q-1.8 0 -1.8 -1.8 v-2.2 q0 -1.8 1.8 -1.8 z" fill="#5a7a4f" stroke="#1d2a1a" stroke-width="1.2"/>');
+    s.push('<path d="M-8.6 9 Q-2.4 4.6 6.6 8.4" fill="none" stroke="#ffffff" stroke-opacity=".26" stroke-width="2"/>');
+    s.push('<text x="0" y="17.6" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffd23f" font-family="sans-serif">3</text>');
+    s.push('<path d="M-9.2 23.6 q-1.8 4.4 1.8 6.2" fill="none" stroke="#2b3a26" stroke-width="1.6" stroke-linecap="round"/>');
+  } else {
+    s.push('<circle cx="0" cy="18" r="17" fill="#ffd88f" opacity=".2"/>');
+    s.push('<path d="M0 6.6 L3.4 15.4 L12.6 16 L5.4 21.8 L7.8 30.6 L0 25.6 L-7.8 30.6 L-5.4 21.8 L-12.6 16 L-3.4 15.4 Z" fill="#ffe08a" stroke="#ffb257" stroke-width="1.4" stroke-linejoin="round"/>');
+    s.push('<path d="M0 6.6 L3.4 15.4 L0 25.6 L-3.4 15.4 Z" fill="#fff8d2" opacity=".6"/>');
+  }
+  return s.join('');
+}
+function ornSVG(kind) {
+  return '<svg viewBox="-19 -11 38 45" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + ornArt(kind) + '</svg>';
+}
+
+/* 트리 위 매다는 자리 (viewBox 260×380) — 바깥·위쪽부터 채웁니다 */
+const TREE_SLOTS = [
+  { x: 92, y: 104 },   { x: 172, y: 166 },  { x: 80, y: 238 },
+  { x: 130, y: 146 },  { x: 180, y: 240 },  { x: 106, y: 202 },
+  { x: 154, y: 202 },  { x: 130, y: 232 },  { x: 168, y: 104 },
+  { x: 84, y: 166 },   { x: 62, y: 280 },   { x: 198, y: 280 },
+  { x: 94, y: 264 },   { x: 166, y: 264 },  { x: 130, y: 298 }
+];
+/* list: [{ id, kind }] */
+function treeOrnMarkup(list) {
+  const rows = (list || []).slice(0, TREE_MAX_ON);
+  let out = '';
+  for (let i = 0; i < rows.length; i++) {
+    const o = rows[i];
+    let slot = TREE_SLOTS[i];
+    if (!slot) {
+      const b = TREE_SLOTS[i % TREE_SLOTS.length];
+      const j = hashNum(String(o.id || i) + 'orn');
+      slot = { x: b.x + (j % 9) - 4, y: b.y + ((j >> 5) % 7) - 3 };
+    }
+    const sc = 0.95 + 0.26 * Math.max(0, Math.min(1, (slot.y - 90) / 220));
+    out += '<g class="orn" data-orn="' + esc(o.id) + '" role="button" aria-label="' + esc(o.label || '트리 장식') + '" transform="translate(' + slot.x + ',' + slot.y + ') scale(' + sc.toFixed(2) + ')">' +
+      '<path d="M0 -13 V-1" stroke="#cfe3ff" stroke-opacity=".5" stroke-width="1.2"/>' +
+      '<circle cx="0" cy="-13" r="1.9" fill="#ffd88f" opacity=".85"/>' +
+      ornArt(o.kind) +
+      '<rect class="orn-hit" x="-17" y="-9" width="34" height="46" rx="9" fill="transparent"/>' +
+      '</g>';
+  }
+  return out;
+}
+function treePreviewSVG() {
+  const d = state.treeDraft || { kind: 'star' };
+  const others = treeRoster().filter(function (m) { return m.id !== state.meId; }).slice(0, 8)
+    .map(function (m) { return { id: m.id, kind: m.tree.kind }; });
+  return xmasTreeSVG(treeOrnMarkup([{ id: 'preview', kind: d.kind }].concat(others)));
+}
+
+/* ---------- 장식 달기 / 고치기 / 내리기 ---------- */
+function resetTreeDraft() {
+  const me = meMember();
+  const t = me && me.tree;
+  state.treeDraft = { kind: t ? t.kind : 'star', msg: t ? t.msg : '' };
+}
+function pickTreeKind(kind) {
+  if (!TREE_ORN_MAP[kind]) return;
+  if (!state.treeDraft) resetTreeDraft();
+  state.treeDraft.kind = kind;
+  $all('#tree-opts [data-kind]').forEach(function (b) {
+    b.classList.toggle('active', b.dataset.kind === kind);
+  });
+  const prev = $('#tree-prev');
+  if (prev) prev.innerHTML = treePreviewSVG();
+  const o = treeOrn(kind);
+  const nm = $('#tree-prev-name');
+  if (nm) nm.textContent = o.emoji + ' ' + o.name;
+}
+function hangTree() {
+  const me = meMember();
+  if (!me) { toast('먼저 닉네임을 정해 주세요 🙂', 'warn'); openWho(); return; }
+  if (!state.treeDraft) resetTreeDraft();
+  const d = state.treeDraft;
+  const input = $('#tree-msg');
+  const msg = String((input ? input.value : d.msg) || '').replace(/\s+/g, ' ').trim().slice(0, TREE_MSG_MAX);
+  const kind = TREE_ORN_MAP[d.kind] ? d.kind : 'star';
+  const had = !!me.tree;
+  const btn = $('#tree-save');
+  if (btn) { btn.disabled = true; btn.textContent = '다는 중…'; }
+  const obj = { on: 1, kind: kind, msg: msg, at: new Date().toISOString() };
+  Store.saveTree(me.id, obj).then(function () {
+    ENT.sig = '';
+    state.treeDraft = { kind: kind, msg: msg };
+    const o = treeOrn(kind);
+    toast('🎄 트리에 ' + o.emoji + ' ' + o.name + eulReul(o.name) + ' ' + (had ? '다시 달았어요!' : '달았어요!'), 'good');
+    showEmote('🎄');
+    renderAll();
+    if (state.sheet === 'winter') { renderWinterSheet(); SHEET_SIG.winter = winterSig(); }
+  }).catch(function (err) {
+    if (btn) { btn.disabled = false; btn.textContent = had ? '🎄 장식 고치기' : '🎄 트리에 걸기'; }
+    toast('장식을 달지 못했어요: ' + (err && err.message ? err.message : err), 'warn');
+  });
+}
+function unhangTree() {
+  const me = meMember();
+  if (!me || !me.tree) return;
+  if (!window.confirm('내 장식을 트리에서 내릴까요? 한마디도 함께 사라져요.')) return;
+  Store.saveTree(me.id, null).then(function () {
+    ENT.sig = '';
+    resetTreeDraft();
+    toast('🎄 트리에서 내 장식을 내렸어요');
+    renderAll();
+    if (state.sheet === 'winter') { renderWinterSheet(); SHEET_SIG.winter = winterSig(); }
+  }).catch(function (err) {
+    toast('내리지 못했어요: ' + (err && err.message ? err.message : err), 'warn');
+  });
+}
+function tapOrn(id) {
+  const m = Store.memberById(id);
+  if (!m || !m.tree) return;
+  const t = m.tree;
+  const o = treeOrn(t.kind);
+  const msg = t.msg ? (' · "' + t.msg + '"') : ' · 한마디 없이 장식만 달았어요';
+  toast(o.emoji + ' ' + m.nickname + '님의 ' + o.name + msg, 'good', 4200);
+}
+
 /* ---------- 겨울 시트 (탭) ---------- */
 function winterSig() {
   const me = meMember();
   const b = Store.data.board;
   const sm = me && me.snowman;
+  const tr = me && me.tree;
+  const trees = treeRoster().map(function (m) { return m.id + ':' + m.tree.kind + ':' + m.tree.msg; }).join(',');
   return [state.winterTab || 'hot', state.meId || '', state.hotTo || '', state.hotTop || '',
     Store.data.members.length, b.length, b.length ? String(b[b.length - 1].id) : '',
     sm ? [sm.hat, sm.scarf, sm.face, sm.name, sm.x, sm.y, sm.at].join(',') : 'none',
-    (state.snowDraft ? [state.snowDraft.hat, state.snowDraft.scarf, state.snowDraft.face].join(',') : '')].join('|');
+    (state.snowDraft ? [state.snowDraft.hat, state.snowDraft.scarf, state.snowDraft.face].join(',') : ''),
+    tr ? [tr.kind, tr.msg, tr.at].join(',') : 'no-tree',
+    (state.treeDraft ? [state.treeDraft.kind, state.treeDraft.msg].join(',') : ''),
+    trees, treeAllCount()].join('|');
 }
 function openWinter(tab) {
-  state.winterTab = (tab === 'snow' || tab === 'hot') ? tab : (state.winterTab || 'hot');
+  state.winterTab = (tab === 'snow' || tab === 'tree' || tab === 'hot') ? tab : (state.winterTab || 'hot');
   if (state.winterTab === 'snow') resetSnowDraft();
+  if (state.winterTab === 'tree') resetTreeDraft();
   openSheet('winter');
   refreshHotPosts();
 }
@@ -6948,22 +7239,83 @@ function snowTabHTML(me) {
   h += '</div>';
   return h;
 }
+function ornRowHTML(m) {
+  const t = m.tree;
+  const o = treeOrn(t.kind);
+  return '<div class="orn-row' + (m.id === state.meId ? ' me' : '') + '">' +
+    '<span class="art">' + ornSVG(t.kind) + '</span>' +
+    '<div class="grow"><div class="line1"><span class="nick">' + esc(m.nickname) + '</span>' +
+    (m.id === state.meId ? '<span class="chip neon" style="padding:1px 6px;font-size:9px">나</span>' : '') +
+    '<span class="orn-kind">' + o.emoji + ' ' + esc(o.name) + '</span>' +
+    '<span class="time">' + (t.at ? fmtRel(t.at) : '') + '</span></div>' +
+    '<div class="msg">' + (t.msg ? esc(t.msg) : '<span class="hint">한마디 없이 장식만 달았어요</span>') + '</div></div></div>';
+}
+function treeTabHTML(me) {
+  if (!state.treeDraft) resetTreeDraft();
+  const d = state.treeDraft;
+  const mine = me && me.tree;
+  const kind = treeOrn(d.kind);
+  const here = treeRoster().length;
+  const all = treeAllCount();
+  let h = '';
+  h += '<div class="winter-hero tree-hero">' +
+    '<h3>🎄 크리스마스 트리 장식</h3>' +
+    '<p>광장 한가운데 트리에 <b>내 오너먼트 한 개</b>와 <b>덕담 한마디</b>를 달아 두세요. 클랜원 모두의 광장 트리에 매달리고, 그 장식을 톡 누르면 누가 남긴 말인지 바로 읽립니다.</p>' +
+    '<div class="chips">' +
+    '<span class="chip gold">이 광장 장식 <b>' + here + '</b>개</span>' +
+    '<span class="chip green">클랜 전체 <b>' + all + '</b>개</span>' +
+    (mine ? '<span class="chip neon">내 장식 달려 있음</span>' : '<span class="chip">아직 안 달았어요</span>') +
+    '</div></div>';
+  if (!me) {
+    h += '<div class="card"><div class="empty-state">닉네임을 정하면 트리에 내 장식을 달 수 있어요.</div>' +
+      '<button class="btn btn-primary btn-block" type="button" data-act="who" style="margin-top:10px">닉네임 적고 입장</button></div>';
+    return h;
+  }
+  h += '<div class="card"><div class="card-title">내 오너먼트 <span class="hint">' + (mine ? '트리에 달려 있어요' : '고르고 한마디를 적어 보세요') + '</span></div>';
+  h += '<div class="tree-prev"><div id="tree-prev">' + treePreviewSVG() + '</div>' +
+    '<div class="nm" id="tree-prev-name">' + kind.emoji + ' ' + esc(kind.name) + '</div></div>';
+  h += '<div class="orn-grid" id="tree-opts">' + TREE_ORNS.map(function (o) {
+    return '<button class="orn-pick' + (d.kind === o.id ? ' active' : '') + '" type="button" data-act="tree-kind" data-kind="' + o.id + '">' +
+      '<span class="art">' + ornSVG(o.id) + '</span><span class="nm">' + o.emoji + ' ' + esc(o.name) + '</span></button>';
+  }).join('') + '</div>';
+  h += '<div class="sec-title" style="margin-top:11px">한마디 <span class="hint">' + TREE_MSG_MAX + '자까지 · 없어도 괜찮아요</span></div>';
+  h += '<input class="input" id="tree-msg" maxlength="' + TREE_MSG_MAX + '" placeholder="예: 메리 크리스마스! 올해도 고마웠어요 🎄" autocomplete="off" aria-label="트리 장식과 함께 남길 한마디" value="' + esc(d.msg) + '" />';
+  h += '<div class="chip-row" style="margin-top:7px">' + TREE_QUICK.map(function (t) {
+    return '<button class="chip-btn" type="button" data-act="tree-quick" data-text="' + esc(t) + '">' + esc(t) + '</button>';
+  }).join('') + '</div>';
+  h += '<div class="hot-send" style="margin-top:11px"><button class="btn btn-primary grow" type="button" data-act="tree-save" id="tree-save">' +
+    (mine ? '🎄 장식 고치기' : '🎄 트리에 걸기') + '</button>' +
+    (mine ? '<button class="btn btn-sm btn-ghost" type="button" data-act="tree-off">내리기</button>' : '') + '</div>';
+  h += '<p class="hint" style="margin-top:9px">트리는 광장 오른쪽, ☕ 핫초코 머신 옆이에요. 단 장식은 클랜원 모두의 광장 트리에 8초 안에 나타나고, 장식을 톡 누르면 한마디가 읽혀요.</p>';
+  h += '</div>';
+  const list = treeAllRoster().slice().sort(function (a, b) { return String(b.tree.at || '').localeCompare(String(a.tree.at || '')); });
+  h += '<div class="card"><div class="card-title">🎁 트리에 걸린 장식 <span class="hint">' + list.length + '개 · 최근 순서</span></div>';
+  if (!list.length) {
+    h += '<div class="empty-state">아직 아무도 장식을 달지 않았어요. 첫 장식을 달아 보세요 🎄</div>';
+  } else {
+    h += '<div class="orn-list">' + list.map(ornRowHTML).join('') + '</div>';
+  }
+  h += '</div>';
+  return h;
+}
 function renderWinterSheet() {
   const body = $('#sheet-body');
   if (!body) return;
   if (state.sheet !== 'winter') return;
   const keep = body.scrollTop;
   const me = meMember();
-  const tab = (state.winterTab === 'snow') ? 'snow' : 'hot';
+  const tab = (state.winterTab === 'snow') ? 'snow' : (state.winterTab === 'tree' ? 'tree' : 'hot');
   if (tab === 'snow' && !state.snowDraft) resetSnowDraft();
+  if (tab === 'tree' && !state.treeDraft) resetTreeDraft();
   const ico = $('#sheet-ico'), ttl = $('#sheet-title');
-  if (ico) ico.textContent = tab === 'snow' ? '⛄' : '☕';
-  if (ttl) ttl.textContent = tab === 'snow' ? '눈사람 만들기' : '핫초코 머신';
-  let h = '<div class="wtabs">' +
+  if (ico) ico.textContent = tab === 'snow' ? '⛄' : (tab === 'tree' ? '🎄' : '☕');
+  if (ttl) ttl.textContent = tab === 'snow' ? '눈사람 만들기' : (tab === 'tree' ? '크리스마스 트리 장식' : '핫초코 머신');
+  let h = '<div class="wtabs three">' +
     '<button type="button" data-act="winter-tab" data-tab="hot" class="' + (tab === 'hot' ? 'active' : '') + '"><span>☕</span>핫초코 머신</button>' +
     '<button type="button" data-act="winter-tab" data-tab="snow" class="' + (tab === 'snow' ? 'active' : '') + '"><span>⛄</span>눈사람 <span class="n">' + snowAllCount() + '</span></button>' +
+    '<button type="button" data-act="winter-tab" data-tab="tree" class="' + (tab === 'tree' ? 'active' : '') + '"><span>🎄</span>트리 장식 <span class="n">' + treeAllCount() + '</span></button>' +
     '</div>';
-  h += tab === 'snow' ? snowTabHTML(me) : hotTabHTML(me);
+  h += tab === 'snow' ? snowTabHTML(me) : (tab === 'tree' ? treeTabHTML(me) : hotTabHTML(me));
   body.innerHTML = h;
   body.scrollTop = keep;
   if (tab === 'hot' && state.hotQuery) filterHotPick(state.hotQuery);
@@ -7575,8 +7927,8 @@ function renderAll() {
     if (sig !== SHEET_SIG.winter) {
       const ae = document.activeElement;
       const typing = !!(ae && ae.tagName === 'INPUT' && ae.closest && ae.closest('#sheet-body'));
-      const m1 = $('#hot-msg'), s1 = $('#hot-search'), s2 = $('#snow-name');
-      const busy = typing || !!(m1 && m1.value) || !!(s1 && s1.value) || !!(s2 && s2.value);
+      const m1 = $('#hot-msg'), s1 = $('#hot-search'), s2 = $('#snow-name'), s3 = $('#tree-msg');
+      const busy = typing || !!(m1 && m1.value) || !!(s1 && s1.value) || !!(s2 && s2.value) || !!(s3 && s3.value);
       if (!busy) { SHEET_SIG.winter = sig; renderWinterSheet(); }
     }
   }
@@ -7612,9 +7964,10 @@ function bindEvents() {
     else if (act === 'arcade') { openSheet('arcade'); }
     else if (act === 'winter') { openWinter(state.winterTab || 'hot'); }
     else if (act === 'winter-tab') {
-      const tab = t.dataset.tab === 'snow' ? 'snow' : 'hot';
+      const tab = t.dataset.tab === 'snow' ? 'snow' : (t.dataset.tab === 'tree' ? 'tree' : 'hot');
       state.winterTab = tab;
       if (tab === 'snow' && !state.snowDraft) resetSnowDraft();
+      if (tab === 'tree' && !state.treeDraft) resetTreeDraft();
       renderWinterSheet();
       SHEET_SIG.winter = winterSig();
       if (tab === 'hot') { hotMarkSeen(); refreshHotPosts(); }
@@ -7630,6 +7983,17 @@ function bindEvents() {
     else if (act === 'snow-opt') { setSnowOpt(t.dataset.key, t.dataset.val); }
     else if (act === 'snow-save') { saveSnowman(); }
     else if (act === 'snow-melt') { meltSnowman(); }
+    else if (act === 'tree-kind') { pickTreeKind(t.dataset.kind); }
+    else if (act === 'tree-quick') {
+      const i = $('#tree-msg');
+      if (i) {
+        i.value = t.dataset.text || '';
+        if (state.treeDraft) state.treeDraft.msg = i.value;
+        i.focus();
+      }
+    }
+    else if (act === 'tree-save') { hangTree(); }
+    else if (act === 'tree-off') { unhangTree(); }
     else if (act === 'plaza') { switchPlaza(Number(t.dataset.plaza)); }
     else if (act === 'aim-start') { startAimGame(); }
     else if (act === 'aim-quit') { endAimGame(true); }
@@ -7703,6 +8067,9 @@ function bindEvents() {
       state.snowDraft.name = t.value.slice(0, 12);
       const el2 = $('#snow-prev-name');
       if (el2) el2.textContent = t.value.trim() || '이름 없음';
+    } else if (t.id === 'tree-msg') {
+      if (!state.treeDraft) state.treeDraft = { kind: 'star', msg: '' };
+      state.treeDraft.msg = String(t.value || '').replace(/\s+/g, ' ').trim().slice(0, TREE_MSG_MAX);
     }
   });
 
@@ -7755,6 +8122,8 @@ function bindEvents() {
 
   /* 보급상자 · 시설 · 캐릭터 클릭 */
   entEl.addEventListener('click', function (e) {
+    const orn = e.target.closest ? e.target.closest('[data-orn]') : null;
+    if (orn) { tapOrn(orn.getAttribute('data-orn')); return; }
     const h = e.target.closest ? e.target.closest('[data-house]') : null;
     if (h) { tapHouse(h.dataset.house); return; }
     const f = e.target.closest ? e.target.closest('[data-facil]') : null;
