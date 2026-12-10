@@ -8765,7 +8765,7 @@ const CAROL_AUDIO_SRC = 'carol.mp3';
 const CAROL = {
   on: false, src: 'none', i: 0, errs: 0, dead: {}, log: [], cbs: [],
   yt: null, api: 0, apiScript: 0, audio: null, audioDead: false,
-  watch: 0, fadeT: 0, fold: false
+  watch: 0, fadeT: 0, fold: false, lastNext: 0
 };
 
 const CAROL_MELODY = (function () {
@@ -9155,6 +9155,8 @@ function carolUseSynth() {
 function carolNext() {
   if (!CAROL.on) return;
   if (carolAllDead()) { carolUseAudio('all-dead'); return; }
+  if (CAROL.lastNext && Date.now() - CAROL.lastNext < 4000) return;   /* ENDED 이벤트와 감시 타이머 중복 방지 */
+  CAROL.lastNext = Date.now();
   let guard = 0;
   do {
     CAROL.i = (CAROL.i + 1) % CAROL_TRACKS.length;
@@ -9259,22 +9261,32 @@ function armAudio() {
   if (readLS(BGM_LS) === '1') { renderBgmBtn(); return; }
   if (!startBGM()) AUDIO_ARMED = false;   /* 실패하면 다음 터치에서 바로 다시 시도 */
 }
+/* 곡 끝 감시 — ENDED 이벤트를 놓치는 브라우저가 있어 5초마다 한 번 더 확인 */
+setInterval(function () {
+  if (!CAROL.on || !CAROL.yt || !CAROL.yt.getPlayerState) return;
+  try {
+    if (CAROL.yt.getPlayerState() === 0) { carolLog('tick:ended'); carolNext(); }
+  } catch (e) { /* 무시 */ }
+}, 5000);
+
 /* 진단용 (테스트/문제 확인) */
 window.__errs = [];
 window.addEventListener('error', function (e) { try { window.__errs.push(String((e && e.message) || 'error')); } catch (x) { /* 무시 */ } });
 window.addEventListener('unhandledrejection', function (e) { try { window.__errs.push('reject:' + String(e && e.reason)); } catch (x) { /* 무시 */ } });
 window.carolStatus = function () {
-  let st = null, vol = null, muted = null;
+  let st = null, vol = null, muted = null, ct = null, dur = null;
   try {
     if (CAROL.yt && CAROL.yt.getPlayerState) {
       st = CAROL.yt.getPlayerState();
       vol = CAROL.yt.getVolume ? CAROL.yt.getVolume() : null;
       muted = CAROL.yt.isMuted ? CAROL.yt.isMuted() : null;
+      ct = CAROL.yt.getCurrentTime ? Math.round(CAROL.yt.getCurrentTime()) : null;
+      dur = CAROL.yt.getDuration ? Math.round(CAROL.yt.getDuration()) : null;
     }
   } catch (e) { /* 무시 */ }
   return {
     on: CAROL.on, src: CAROL.src, track: carolTrack().id, i: CAROL.i,
-    ytState: st, ytVol: vol, ytMuted: muted, errs: CAROL.errs,
+    ytState: st, ytVol: vol, ytMuted: muted, ytTime: ct, ytDur: dur, errs: CAROL.errs,
     dead: Object.keys(CAROL.dead),
     audioPaused: CAROL.audio ? CAROL.audio.paused : null,
     audioVol: CAROL.audio ? Math.round(CAROL.audio.volume * 100) / 100 : null,
