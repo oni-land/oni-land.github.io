@@ -3067,7 +3067,7 @@ function xmasTreeSVG() {
    1~50번은 1광장, 51~100번은 2광장 … 광장마다 집 50채씩 받습니다. */
 let MEM_NO_CACHE = { sig: '', map: {} };
 function memberNoMap() {
-  const list = Store.data.members;
+  const list = dedupeMembers(Store.data.members);
   const sig = list.length + '|' + (list[0] ? list[0].id : '') + '|' + (list[list.length - 1] ? list[list.length - 1].id : '');
   if (MEM_NO_CACHE.sig === sig) return MEM_NO_CACHE.map;
   const rows = list.slice().sort(function (a, b) {
@@ -3082,11 +3082,11 @@ function memberNoMap() {
 function memberNo(id) { return memberNoMap()[String(id)] || 0; }
 function plazaOfNum(n) { return n > 0 ? Math.floor((n - 1) / PLAZA_CAP) + 1 : 1; }
 function plazaOfMember(m) { return plazaOfNum(memberNo(m.id)); }
-function plazaCount() { return Math.max(MIN_PLAZA_COUNT, Math.ceil(Store.data.members.length / PLAZA_CAP)); }
+function plazaCount() { return Math.max(MIN_PLAZA_COUNT, Math.ceil(dedupeMembers(Store.data.members).length / PLAZA_CAP)); }
 function plazaMembers(p) {
   const n = p || state.plaza || 1;
   const no = memberNoMap();
-  return Store.data.members.filter(function (m) { return plazaOfNum(no[m.id] || 0) === n; });
+  return dedupeMembers(Store.data.members).filter(function (m) { return plazaOfNum(no[m.id] || 0) === n; });
 }
 function slotOfMember(m) {
   const n = memberNo(m.id);
@@ -3745,7 +3745,7 @@ function attendeeChipsHTML() {
 }
 
 function rankHTML() {
-  const members = Store.data.members.slice();
+  const members = dedupeMembers(Store.data.members).slice();
   let rows;
   if (state.rankMode === 'month') {
     rows = members.map(function (m) { return { m: m, v: monthRateOf(m.id), d: monthDaysOf(m.id) }; })
@@ -3772,7 +3772,7 @@ function rankHTML() {
 function renderCheckSheet() {
   const body = $('#sheet-body');
   const me = meMember();
-  const members = Store.data.members;
+  const members = dedupeMembers(Store.data.members);
   const done = !!(me && attendedToday(me.id));
   const todayN = members.filter(function (m) { return attendedToday(m.id); }).length;
   const elapsed = daysElapsedThisMonth();
@@ -3870,7 +3870,7 @@ function themeDot(m) {
 }
 function filteredMembers() {
   const q = state.query.trim().toLowerCase();
-  let list = Store.data.members.slice();
+  let list = dedupeMembers(Store.data.members).slice();
   if (state.filter === 'today') list = list.filter(function (m) { return attendedToday(m.id); });
   else if (state.filter === 'squad') list = list.filter(isSquadLooking);
   else if (state.filter === 'mine') list = list.filter(function (m) { return m.id === state.meId; });
@@ -3928,7 +3928,7 @@ function miniMapSVG() {
   return s;
 }
 function renderMapSheet() {
-  const all = Store.data.members;
+  const all = dedupeMembers(Store.data.members);
   const todayN = all.filter(function (m) { return attendedToday(m.id); }).length;
   const counts = plazaMemberCounts();
   const n = plazaCount();
@@ -4250,7 +4250,7 @@ function saveHouse(silent) {
 function plazaMemberCounts() {
   const counts = {};
   const no = memberNoMap();
-  Store.data.members.forEach(function (m) {
+  dedupeMembers(Store.data.members).forEach(function (m) {
     const p = plazaOfNum(no[m.id] || 0);
     counts[p] = (counts[p] || 0) + 1;
   });
@@ -4262,7 +4262,7 @@ function renderPlazaSwitch() {
   if (!box) return;
   const n = plazaCount();
   const counts = plazaMemberCounts();
-  const total = Store.data.members.length;
+  const total = dedupeMembers(Store.data.members).length;
   const me = meMember();
   const mine = me ? plazaOfMember(me) : 0;
   let h = '';
@@ -4341,7 +4341,7 @@ function sfx(kind) {
 
 /* ---------- 에임 랭킹 ---------- */
 function aimRankRows() {
-  return Store.data.members.filter(function (m) { return !!(m.extra && m.extra.bestAimScore > 0); })
+  return dedupeMembers(Store.data.members).filter(function (m) { return !!(m.extra && m.extra.bestAimScore > 0); })
     .map(function (m) {
       return {
         m: m,
@@ -4938,7 +4938,7 @@ function renderWhoSuggest() {
   if (!box) return;
   box.innerHTML = '';
   const me = meMember();
-  const recent = Store.data.members.slice().sort(function (a, b) {
+  const recent = dedupeMembers(Store.data.members).slice().sort(function (a, b) {
     return String(b.created_at).localeCompare(String(a.created_at));
   }).slice(0, 6);
   if (!recent.length) return;
