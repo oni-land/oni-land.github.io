@@ -911,6 +911,182 @@ img,svg{display:block;max-width:100%}
 }
 
 /* ============================================================
+   5.7 🌀 차원문 · 🎡 ONI 랜드 (놀이공원)
+   ============================================================ */
+.plaza-switch{flex-wrap:wrap;max-width:calc(100vw - 24px)}
+.plaza-switch .zone-now{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,110,190,.26),rgba(255,110,190,.08));
+  color:#ffd6ef;font-size:11.5px;font-weight:900;letter-spacing:.1px;white-space:nowrap;
+  box-shadow:inset 0 0 0 1px rgba(255,150,210,.42);
+}
+.plaza-switch .zone-now .n{font-family:var(--mono);font-size:9.5px;font-weight:900;color:#ffb8e6}
+.plaza-switch .zone-go{
+  background:rgba(255,110,190,.13);color:#ffd6ef;
+  box-shadow:inset 0 0 0 1px rgba(255,150,210,.32);
+}
+.plaza-switch .zone-go:hover{background:rgba(255,110,190,.22);color:#fff0f8}
+.plaza-switch .zone-back{
+  background:rgba(141,244,255,.13);color:#c9f7ff;
+  box-shadow:inset 0 0 0 1px rgba(141,244,255,.34);
+}
+.plaza-switch .zone-back:hover{background:rgba(141,244,255,.22);color:#eafcff}
+
+/* 탑승 중 내리기 */
+#ride-pill{
+  position:absolute;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(12px);opacity:0;pointer-events:none;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:10px 20px;border-radius:999px;
+  border:1px solid rgba(141,244,255,.55);
+  background:linear-gradient(180deg,rgba(12,32,46,.95),rgba(6,16,26,.96));
+  color:#c9f7ff;font-size:13.5px;font-weight:900;letter-spacing:.1px;
+  box-shadow:0 12px 30px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.35);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:opacity .18s ease,transform .18s ease;white-space:nowrap;max-width:92vw;
+}
+#ride-pill.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#ride-pill .ico{font-size:14px}
+#ride-pill .arrow{font-size:12px;opacity:.8}
+
+/* 공원 시설 그림 */
+.park-facil .ent-in{transition:filter .2s ease}
+.park-facil.near .facil-svg{filter:drop-shadow(0 0 16px rgba(160,235,255,.85))}
+.park-svg{overflow:visible}
+
+/* 전구 깜빡임 · 눈꽃 회전 */
+.glow-pulse{animation:glowPulse 2.8s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.95}50%{opacity:.38}}
+.park-spin{transform-box:fill-box;transform-origin:50% 50%;animation:parkSpin 26s linear infinite}
+@keyframes parkSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  .glow-pulse,.park-spin{animation:none}
+}
+
+/* 🍭 솜사탕 · 팝콘 시트 */
+.sweet-hero{
+  position:relative;overflow:hidden;border-radius:16px;padding:14px;margin-bottom:12px;
+  border:1px solid #5a3f78;display:flex;gap:12px;align-items:flex-start;
+  background:
+    radial-gradient(200px 120px at 86% 10%,rgba(255,157,214,.26),transparent 72%),
+    radial-gradient(220px 140px at 6% 96%,rgba(255,201,60,.18),transparent 74%),
+    linear-gradient(160deg,#2a1f3f,#1a1930 62%,#121626);
+}
+.sweet-hero-ico{font-size:34px;line-height:1;filter:drop-shadow(0 4px 10px rgba(255,120,200,.5))}
+.sweet-hero h3{margin:0 0 4px;font-size:15px;font-weight:900;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
+.sweet-hero p{margin:0;font-size:11.5px;line-height:1.6;color:#e3d6f2}
+.sweet-hero .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.sweet-hero .chip{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,180,230,.26);color:#ffd9ee}
+.sweet-hero .chip b{color:#fff}
+.sweet-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}
+.sweet-pick{
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border-radius:14px;
+  border:1px solid #2a3556;background:rgba(9,15,28,.62);color:var(--muted);
+  transition:border-color .15s ease,background .15s ease,transform .12s ease;
+}
+.sweet-pick .ico{font-size:26px;line-height:1.1}
+.sweet-pick b{font-size:12.5px;font-weight:900;color:#eef3ff}
+.sweet-pick small{font-size:9.5px;color:var(--muted-2)}
+.sweet-pick.active{border-color:rgba(255,150,210,.6);background:linear-gradient(180deg,rgba(255,110,190,.2),rgba(255,110,190,.06));color:#ffd6ef}
+.sweet-pick.active small{color:#ffb8e6}
+.sweet-pick:active{transform:scale(.98)}
+.sweet-form{display:flex;flex-direction:column;gap:7px}
+.sweet-label{font-size:10.5px;font-weight:900;color:var(--muted-2);letter-spacing:.2px}
+.sweet-list{display:flex;flex-direction:column;gap:5px}
+.sweet-row{
+  display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;
+  padding:8px 10px;border-radius:11px;background:rgba(9,15,28,.55);border:1px solid #222d49;
+}
+.sweet-row.me{border-color:rgba(255,150,210,.42);background:rgba(40,18,34,.5)}
+.sweet-row .ico{font-size:17px}
+.sweet-row .body{font-size:11.5px;font-weight:800;color:#dbe4ff;line-height:1.45;min-width:0}
+.sweet-row .body b{color:#fff}
+.sweet-row .msg{font-size:11px;font-weight:600;color:var(--muted);margin-top:1px;word-break:break-word}
+.sweet-row .t{font-family:var(--mono);font-size:9.5px;color:var(--muted-2);white-space:nowrap}
+
+/* 🎯 풍선 다트 */
+#dart-root{position:fixed;inset:0;z-index:80;display:none;overflow:hidden;
+  background:radial-gradient(circle at 50% 16%,#1c2b56 0%,#0d1529 58%,#05080f 100%)}
+#dart-root.open{display:block}
+.dart-sky{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 68% at 50% 104%,rgba(255,170,90,.26),transparent 62%),
+    radial-gradient(340px 240px at 84% 12%,rgba(141,244,255,.16),transparent 70%),
+    radial-gradient(300px 220px at 12% 6%,rgba(255,157,214,.16),transparent 72%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 54px);
+}
+.dart-sky::before{content:"";position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 20% 30%,rgba(255,230,163,.8) 0 3px,transparent 4px),
+    radial-gradient(circle at 64% 74%,rgba(141,244,255,.7) 0 2.4px,transparent 4px),
+    radial-gradient(circle at 88% 22%,rgba(255,157,214,.7) 0 2.8px,transparent 4px);
+  background-size:260px 260px,320px 320px,220px 220px;
+  background-position:0 0,70px 40px,120px 12px;
+  opacity:.75}
+.dart-sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(255,210,140,.14) 0 8px,transparent 8px 40px);
+  mask-image:linear-gradient(0deg,#000 0%,transparent 100%);
+  -webkit-mask-image:linear-gradient(0deg,#000 0%,transparent 100%)}
+.dart-top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
+  padding:calc(12px + env(safe-area-inset-top)) 12px 0;pointer-events:none}
+.dart-top > *{pointer-events:auto}
+.dart-hud{display:flex;gap:5px;flex-wrap:wrap;flex:1;min-width:0}
+.dart-stat{display:flex;flex-direction:column;gap:1px;padding:5px 9px;border-radius:11px;
+  background:rgba(8,14,26,.78);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.dart-stat .k{font-size:9px;font-weight:800;color:var(--muted-2);letter-spacing:.2px}
+.dart-stat b{font-family:var(--mono);font-size:14.5px;font-weight:900;color:#eaf2ff;line-height:1.15}
+.dart-stat.time b{color:#8df4ff}
+.dart-stat.hot b{color:#ff9dd6}
+.dart-field{position:absolute;inset:0;z-index:2;overflow:hidden;touch-action:manipulation}
+.dart-balloon{position:absolute;bottom:-96px;padding:0;border:0;background:none;
+  -webkit-tap-highlight-color:transparent;
+  animation:dartRise var(--dur,3.2s) linear forwards;will-change:transform;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.dart-balloon svg{width:100%;height:100%;pointer-events:none}
+.dart-balloon.pop{animation:dartPop .22s ease both}
+@keyframes dartRise{
+  0%{transform:translate3d(0,0,0) rotate(-3deg)}
+  50%{transform:translate3d(var(--sway,0px),-46vh,0) rotate(3deg)}
+  100%{transform:translate3d(0,-108vh,0) rotate(-2deg)}
+}
+@keyframes dartPop{to{transform:scale(1.55);opacity:0}}
+.dart-center{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:16px;pointer-events:none}
+.dart-center > *{pointer-events:auto}
+.dart-card{width:min(420px,94vw);max-height:88dvh;overflow-y:auto;text-align:center;
+  border-radius:20px;border:1px solid var(--line-2);padding:18px 16px;
+  background:linear-gradient(180deg,#1c2646,#0f1728);box-shadow:0 30px 80px rgba(0,0,0,.7);
+  animation:sheetPop .24s cubic-bezier(.2,.85,.3,1) both}
+.dart-card-ico{font-size:44px;line-height:1;margin-bottom:4px}
+.dart-card h3{margin:0 0 6px;font-size:17px;font-weight:900}
+.dart-card p{margin:0 0 12px;font-size:11.5px;line-height:1.65;color:#cfd9f2}
+.dart-best{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.dart-best span{font-size:11px;font-weight:800;color:var(--muted);padding:5px 10px;border-radius:999px;
+  background:rgba(9,15,28,.6);border:1px solid #223050}
+.dart-best b{color:#ffe08a;font-family:var(--mono);font-size:12px}
+.dart-rank-title{font-size:10.5px;font-weight:900;color:var(--muted-2);letter-spacing:.4px;margin:8px 0 6px;text-align:left}
+.dart-rank{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.dart-rank-row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:7px;align-items:center;
+  padding:6px 9px;border-radius:10px;background:rgba(9,15,28,.55);border:1px solid #1e2a45;text-align:left}
+.dart-rank-row.top1{border-color:rgba(255,201,60,.42)}
+.dart-rank-row.me{border-color:rgba(141,244,255,.4)}
+.dart-rank-row .no{font-family:var(--mono);font-size:11px;font-weight:900;color:var(--muted-2);text-align:center}
+.dart-rank-row.top1 .no{color:var(--gold)}
+.dart-rank-row .nm{font-size:12px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dart-rank-row .sc{font-family:var(--mono);font-size:11.5px;font-weight:900;color:#ffe08a}
+.dart-empty{font-size:11px;color:var(--muted-2);padding:10px 0 12px}
+.dart-acts{display:flex;flex-direction:column;gap:7px}
+.dart-score-big{font-family:var(--mono);font-size:44px;font-weight:900;color:#ffe08a;line-height:1.1;margin:2px 0 8px;text-shadow:0 8px 24px rgba(255,180,80,.35)}
+.dart-score-big small{font-size:14px;color:var(--muted);margin-left:4px}
+
+@media (max-width:400px){
+  .plaza-switch{font-size:10px;gap:2px;padding:3px}
+  .plaza-switch button{padding:5px 8px;font-size:10.5px}
+  .plaza-switch .total{padding:4px 7px;font-size:9px}
+  .sweet-hero-ico{font-size:28px}
+}
+
+/* ============================================================
    6. 보급상자 안 (실내 모달)
    ============================================================ */
 #modal-root{position:fixed;inset:0;z-index:70;display:none}
@@ -1249,7 +1425,7 @@ img,svg{display:block;max-width:100%}
   .input{font-size:16px}
   .board-list{max-height:40vh}
   #toast-wrap{bottom:calc(166px + env(safe-area-inset-bottom))}
-  .move-hint{top:calc(104px + env(safe-area-inset-top));font-size:10.5px;padding:7px 13px}
+  .move-hint{top:calc(136px + env(safe-area-inset-top));font-size:10.5px;padding:7px 13px}
 }
 @media (min-width:760px){
   .dock{border-radius:26px;padding:7px;gap:4px;bottom:calc(20px + env(safe-area-inset-bottom))}
@@ -1295,7 +1471,7 @@ img,svg{display:block;max-width:100%}
 .cm-frame iframe{width:100%;height:100%;border:0;display:block}
 .cm-frame [id^="widget"],.cm-frame #yt-host{width:100%;height:100%}
 @media (max-width:620px){
-  #carol-mini{top:calc(52px + env(safe-area-inset-top));height:24px;max-width:min(168px,calc(100vw - 22px))}
+  #carol-mini{top:calc(100px + env(safe-area-inset-top));height:24px;max-width:min(168px,calc(100vw - 22px))}
   .cm-tt{font-size:9.5px;max-width:100px}
   .cm-btn{width:17px;height:17px;font-size:9px}
 }
@@ -1321,7 +1497,7 @@ img,svg{display:block;max-width:100%}
 <div id="hud">
   <div class="hud-top">
     <button class="hud-pill" type="button" data-act="map" aria-label="광장 안내 — 지도와 클랜원 검색">
-      <span class="ico">🗺️</span><span class="lbl">광장 안내</span>
+      <span class="ico" id="map-ico">🗺️</span><span class="lbl" id="map-lbl">광장 안내</span>
     </button>
     <div class="hud-top-right">
       <button class="hud-pill" type="button" id="bgm-btn" data-act="bgm" aria-pressed="false" title="크리스마스 캐롤 BGM 켜기 / 끄기">
@@ -1352,6 +1528,13 @@ img,svg{display:block;max-width:100%}
     <span class="ico" id="enter-ico">📦</span>
     <span id="enter-label">입장</span>
     <span class="arrow">↗</span>
+  </button>
+
+  <!-- 🎡 탑승 중 — 내리기 -->
+  <button id="ride-pill" type="button" data-act="ride-off" aria-live="polite" hidden>
+    <span class="ico" id="ride-ico">🎡</span>
+    <span id="ride-label">내리기</span>
+    <span class="arrow">✕</span>
   </button>
 
   <div class="plaza-switch" id="plaza-switch" role="group" aria-label="광장 선택 — 1광장 / 2광장"></div>
@@ -1591,7 +1774,10 @@ const state = {
   hotTop: 'mallow',        // 고른 토핑
   hotQuery: '',            // 받는 사람 검색어
   snowDraft: null,         // 눈사람 꾸미기 초안
-  treeDraft: null          // 크리스마스 트리 장식 초안 { kind, msg }
+  treeDraft: null,         // 크리스마스 트리 장식 초안 { kind, msg }
+  zone: 'plaza',           // 지금 내가 있는 구역 — 'plaza' | 'park'
+  sweetPick: 'candy',      // 🍭 솜사탕·팝콘 가판대에서 고른 간식
+  sweetTo: ''              // 간식을 건넬 클랜원 (빈 값 = 나)
 };
 
 function emptyData() {
@@ -1648,6 +1834,16 @@ function charExtrasOf(raw) {
   /* 🎄 크리스마스 트리 오너먼트 (character jsonb 안 tree — 테이블 변경 없음) */
   const tr = treeOf(raw);
   if (tr) out.tree = { on: 1, kind: tr.kind, msg: tr.msg, at: tr.at };
+  /* 🌀 구역(plaza/park) · 공원 좌표 · 🎯 풍선 다트 기록 (테이블 변경 없음) */
+  if (raw.zone === 'park' || raw.zone === 'plaza') out.zone = raw.zone;
+  const pkx = Number(raw.parkX), pky = Number(raw.parkY);
+  if (isFinite(pkx) && pkx >= 2 && pkx <= 98) out.parkX = Math.round(pkx * 10) / 10;
+  if (isFinite(pky) && pky >= 2 && pky <= 98) out.parkY = Math.round(pky * 10) / 10;
+  const drb = Math.round(Number(raw.parkDartBest));
+  if (isFinite(drb) && drb > 0) out.parkDartBest = Math.min(999999, drb);
+  const drp = Math.round(Number(raw.parkDartPlays));
+  if (isFinite(drp) && drp > 0) out.parkDartPlays = Math.min(99999, drp);
+  if (typeof raw.parkDartAt === 'string' && raw.parkDartAt) out.parkDartAt = raw.parkDartAt.slice(0, 32);
   /* 🔥 모닥불 굽기 기록 (character jsonb — 테이블 변경 없음) */
   const rb = Math.round(Number(raw.roastBestScore));
   if (isFinite(rb) && rb > 0) out.roastBestScore = Math.min(100, rb);
@@ -2135,20 +2331,44 @@ const Store = {
     });
   },
 
-  saveStage: function (memberId, pos) {
+  saveStage: function (memberId, pos, zone) {
     const self = this;
     const m = this.memberById(memberId);
     if (!m) return Promise.reject(new Error('내 캐릭터를 찾지 못했어요.'));
     const x = Math.round(Number(pos.x) * 10) / 10;
     const y = Math.round(Number(pos.y) * 10) / 10;
     if (!isFinite(x) || !isFinite(y)) return Promise.resolve(m);
-    m.stage = { x: x, y: y };
+    if (zone === 'park') {
+      /* 공원 좌표는 따로 — 광장에 있을 때의 자리(posX/posY)를 덮어쓰지 않습니다 */
+      m.extra = Object.assign({}, m.extra || {}, { parkX: x, parkY: y, zone: 'park' });
+    } else {
+      m.stage = { x: x, y: y };
+      m.extra = Object.assign({}, m.extra || {}, { zone: 'plaza' });
+    }
     m.character = characterWithStage(m.character, m);
     if (!LIVE) { this.persistLocal(); return Promise.resolve(m); }
     const payload = m.character;
     return sbFetch('oni_members?id=eq.' + encodeURIComponent(memberId), {
       method: 'PATCH',
       body: JSON.stringify({ character: payload }),
+      headers: { 'Prefer': 'return=minimal' }
+    }).then(function () {
+      self.persistCache();
+      return m;
+    });
+  },
+
+  /* 🌀 구역 이동 저장 (character jsonb 안 zone — 테이블 변경 없음) */
+  setZone: function (memberId, zone) {
+    const self = this;
+    const m = this.memberById(memberId);
+    if (!m) return Promise.reject(new Error('내 캐릭터를 찾지 못했어요.'));
+    m.extra = Object.assign({}, m.extra || {}, { zone: zone === 'park' ? 'park' : 'plaza' });
+    m.character = characterWithStage(m.character, m);
+    if (!LIVE) { this.persistLocal(); return Promise.resolve(m); }
+    return sbFetch('oni_members?id=eq.' + encodeURIComponent(memberId), {
+      method: 'PATCH',
+      body: JSON.stringify({ character: m.character }),
       headers: { 'Prefer': 'return=minimal' }
     }).then(function () {
       self.persistCache();
@@ -2225,7 +2445,8 @@ const Store = {
     if (!LIVE) return Promise.resolve(false);
     const qs = [
       'oni_board?select=*&message=like.' + encodeURIComponent('[핫초코]') + '*&order=created_at.desc',
-      'oni_board?select=*&message=like.' + encodeURIComponent('[오뎅바]') + '*&order=created_at.desc'
+      'oni_board?select=*&message=like.' + encodeURIComponent('[오뎅바]') + '*&order=created_at.desc',
+      'oni_board?select=*&message=like.' + encodeURIComponent('[놀이공원]') + '*&order=created_at.desc'
     ];
     return Promise.all(qs.map(function (q) {
       return sbFetch(q, { headers: { 'Range': '0-199' } }).catch(function () { return []; });
@@ -3217,13 +3438,18 @@ function houseBoxHits(x, y) {
   const x0 = x - HOUSE_BOX.w, x1 = x + HOUSE_BOX.w, y0 = y - HOUSE_BOX.h, y1 = y + 6;
   if (x1 > SNOW_FIELD.x0 && x0 < SNOW_FIELD.x1 && y1 > SNOW_FIELD.y0 && y0 < SNOW_FIELD.y1) return 'snow';
   if (x1 > ODEN_SPOT.x - 140 && x0 < ODEN_SPOT.x + 140 && y1 > ODEN_SPOT.y - 220 && y0 < ODEN_SPOT.y + 20) return 'oden';
+  if (x1 > PORTAL_SPOT.x - 132 && x0 < PORTAL_SPOT.x + 132 && y1 > PORTAL_SPOT.y - 276 && y0 < PORTAL_SPOT.y + 30) return 'portal';
   const cx = clamp(TREE_ZONE.x, x0, x1), cy = clamp(TREE_ZONE.y, y0, y1);
   const dx = (cx - TREE_ZONE.x) / TREE_ZONE.rx, dy = (cy - TREE_ZONE.y) / TREE_ZONE.ry;
   if (dx * dx + dy * dy <= 1) return 'tree';
   return '';
 }
 
+/* 🌀 놀이공원 차원문 자리 (광장 왼쪽 · 게시판/오락실과 겹치지 않는 곳) */
+const PORTAL_SPOT = { x: 1250, y: 1180 };
+
 const FACIL = [
+  { id: 'portal', kind: 'portal', x: PORTAL_SPOT.x, y: PORTAL_SPOT.y, ix: PORTAL_SPOT.x, iy: PORTAL_SPOT.y + 44, label: '놀이공원 차원문', pill: true, verb: '입장', ico: '🌀' },
   { id: 'arch', kind: 'arch', x: 1300 + PX, y: 800 + PY, ix: 1300 + PX, iy: 890 + PY, label: 'ONI 아치', pill: false },
   { id: 'board', kind: 'board', x: 1080 + PX, y: 930 + PY, ix: 1080 + PX, iy: 1014 + PY, label: '광장 게시판', pill: true, verb: '열기', ico: '📌' },
   { id: 'booth', kind: 'booth', x: 1520 + PX, y: 930 + PY, ix: 1520 + PX, iy: 1014 + PY, label: '출석체크', pill: true, verb: '열기', ico: '📅' },
@@ -3556,6 +3782,7 @@ function worldBgSVG() {
     if (inSnowField(x, y, pad)) return true;
     if (inTreeZone(x, y, pad)) return true;
     if (x > 1700 - pad && x < 2080 + pad && y > 1600 - pad && y < 2020 + pad) return true;   /* 🍢 오뎅바 */
+    if (Math.abs(x - PORTAL_SPOT.x) < 190 + pad && Math.abs(y - PORTAL_SPOT.y) < 250 + pad) return true;  /* 🌀 놀이공원 차원문 */
     return false;
   }
   /* 땅 끝 숲 */
@@ -3663,6 +3890,7 @@ function houseArtSVG(themeKey, lit) {
 }
 
 function facilArtSVG(kind) {
+  if (kind === 'portal') return portalArtSVG('🌀 놀이공원으로');
   if (kind === 'arch') {
     return '<svg class="facil-svg" width="280" height="250" viewBox="0 0 280 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<ellipse cx="140" cy="242" rx="120" ry="12" fill="#04070d" opacity=".4"/>' +
@@ -4082,7 +4310,7 @@ function safeHouseSlot(slot, n) {
 /* 트리존 안에 서 있지 않게 살짝 밀어냅니다 (저장된 좌표가 존 안일 때) */
 function safeStandPos(x, y) {
   let px = x, py = y;
-  if (inTreeZone(px, py, 8)) {
+  if (state.zone !== 'park' && inTreeZone(px, py, 8)) {
     const ang = Math.atan2((py - TREE_ZONE.y) || 1, (px - TREE_ZONE.x) || -1);
     px = TREE_ZONE.x + Math.cos(ang) * (TREE_ZONE.rx + 52);
     py = TREE_ZONE.y + Math.sin(ang) * (TREE_ZONE.ry + 46);
@@ -4111,6 +4339,8 @@ function npcRoster() {
   return houseRoster().filter(function (m) {
     const id = String(m.id || '');
     const nick = nickKey(m.nickname);
+    /* 놀이공원에 있는 클랜원은 광장에 그리지 않습니다 (구역 분리) */
+    if (memberZone(m) === 'park') return false;
     /* 내 캐릭터는 아래에서 따로 그리므로 절대 NPC 로 또 그리지 않음 */
     if (me && (id === me.id || (myNick && nick === myNick))) return false;
     if ((id && seenId[id]) || (nick && seenNick[nick])) return false;
@@ -4134,6 +4364,10 @@ function lookKey(m) {
   return [c.hat, c.outfit, c.face, c.item, c.color, c.gender].join(',');
 }
 function entitySig() {
+  if (state.zone === 'park') {
+    return 'PARK/' + Math.round(view.w) + '/' + (state.meId || '') + '//' +
+      parkRoster().map(function (m) { return m.id + ':' + buttOf(m) + ':' + lookKey(m); }).join('|');
+  }
   const hs = houseRoster().map(function (m) {
     const s = ENT.slots[m.id] || {};
     return m.id + '@' + s.x + ',' + s.y + '#' + m.house_theme + '/' + m.house_bg + (attendedToday(m.id) ? '1' : '0') + m.role + m.nickname;
@@ -4248,6 +4482,13 @@ function buildEntities(force) {
   ENT.sig = sig;
 
   const me = meMember();
+  if (state.zone === 'park') {
+    buildParkEntities(me);
+    ENT.built = true;
+    ENT.ready = true;
+    ENT.sig = entitySig();
+    return;
+  }
   const list = houseRoster();
   ENT.slots = assignSlots(list);
 
@@ -4378,6 +4619,1202 @@ function hopMe() {
 }
 
 /* ==========================================================================
+   7-B. 🌀 차원문 · 🎡 ONI 랜드 (놀이공원, zone = 'park')
+   --------------------------------------------------------------------------
+   · 1·2광장(plaza) ↔ 놀이공원(park) 두 구역을 오갑니다.
+   · 내가 어느 구역에 있는지는 oni_members.character jsonb 의 zone 에 저장합니다.
+     → zone 이 없는 기존 클랜원은 'plaza' 로 읽어 100% 호환.
+   · 좌표도 구역별로 따로 저장합니다 (광장 posX/posY · 공원 parkX/parkY).
+     → 광장에 있을 때의 자리와 공원에서의 자리가 서로 덮어쓰이지 않아요.
+   · 어트랙션 : 🎡 대관람차 · 🎠 회전목마 · 🎯 풍선 다트 · 🍭 솜사탕·팝콘
+   ========================================================================== */
+const PLAZA_WORLD = { w: 3400, h: 2500 };
+const PARK_WORLD = { w: 3000, h: 2500 };
+const PARK_START = { x: 1500, y: 2240 };
+const PARK_PORTAL = { x: 1500, y: 2080 };       /* 공원 쪽 겨울 광장 차원문 */
+const LS_PARK_HINT = 'oni_park_hint';
+
+/* 공원 시설 — 라벨/아이콘/상호작용 지점 */
+const PARK_FACIL = [
+  { id: 'portal', kind: 'portal', x: PARK_PORTAL.x, y: PARK_PORTAL.y, ix: PARK_PORTAL.x, iy: PARK_PORTAL.y + 62, label: '겨울 광장으로', pill: true, verb: '돌아가기', ico: '🌀' },
+  { id: 'ferris', kind: 'ferris', x: 820, y: 1180, ix: 820, iy: 1256, label: '대관람차', pill: true, verb: '타기', ico: '🎡' },
+  { id: 'merry', kind: 'merry', x: 2140, y: 1180, ix: 2140, iy: 1256, label: '회전목마', pill: true, verb: '타기', ico: '🎠' },
+  { id: 'dart', kind: 'dart', x: 2040, y: 1620, ix: 2040, iy: 1684, label: '풍선 다트', pill: true, verb: '도전', ico: '🎯' },
+  { id: 'sweet', kind: 'sweet', x: 1060, y: 1600, ix: 1060, iy: 1662, label: '솜사탕·팝콘', pill: true, verb: '열기', ico: '🍭' }
+];
+const PARK_ART = {
+  portal: { w: 250, h: 280 },
+  ferris: { w: 760, h: 720 },
+  merry: { w: 720, h: 540 },
+  dart: { w: 280, h: 300 },
+  sweet: { w: 360, h: 280 }
+};
+const PARK_HOMES = [
+  { x: 1500, y: 1540 }, { x: 1180, y: 1400 }, { x: 1810, y: 1400 },
+  { x: 1330, y: 1700 }, { x: 1670, y: 1700 }, { x: 980, y: 1500 },
+  { x: 2020, y: 1500 }, { x: 1500, y: 1280 }, { x: 1240, y: 1200 },
+  { x: 1760, y: 1200 }, { x: 1500, y: 1830 }, { x: 900, y: 1650 }
+];
+const RIDE = { on: false, kind: '', idx: 0, t: 0, sc: 1 };
+const PARK = { t: 0, el: {}, fwA: -Math.PI / 2, mgA: 0 };
+let RENDERED_ZONE = '';
+
+/* ---------- 구역 도우미 ---------- */
+function memberZone(m) {
+  const z = (m && m.extra && m.extra.zone) || (m && m.character && m.character.zone);
+  return z === 'park' ? 'park' : 'plaza';
+}
+function zoneWorld() { return state.zone === 'park' ? PARK_WORLD : PLAZA_WORLD; }
+function parkFacilById(id) {
+  for (let i = 0; i < PARK_FACIL.length; i++) if (PARK_FACIL[i].id === id) return PARK_FACIL[i];
+  return null;
+}
+function parkMembers() {
+  return dedupeMembers(Store.data.members).filter(function (m) { return memberZone(m) === 'park'; });
+}
+function parkRoster() {
+  const me = meMember();
+  return parkMembers().filter(function (m) { return !(me && m.id === me.id); });
+}
+function parkHome(m, i) {
+  const s = PARK_HOMES[(i + (hashNum(m.id) % PARK_HOMES.length)) % PARK_HOMES.length];
+  const jx = (hashNum(m.id + 'px') % 130) - 65;
+  const jy = (hashNum(m.id + 'py') % 90) - 45;
+  return {
+    x: clamp(s.x + jx, 200, PARK_WORLD.w - 200),
+    y: clamp(s.y + jy, 460, PARK_WORLD.h - 90)
+  };
+}
+/* 시설 그림의 로컬 좌표 → 월드 좌표 (ent-in 의 scale(sc) translate(-50%,-100%) 와 동일) */
+function parkPoint(f, lx, ly) {
+  const art = PARK_ART[f.id] || { w: 300, h: 300 };
+  const sc = depthScale(f.y);
+  return { x: f.x + (lx - art.w / 2) * sc, y: f.y + (ly - art.h) * sc };
+}
+
+/* ---------- 구역 월드 적용 (배경 · 크기 · 카메라) ---------- */
+function zoneWorldApply(force) {
+  const z = state.zone === 'park' ? 'park' : 'plaza';
+  const w = z === 'park' ? PARK_WORLD : PLAZA_WORLD;
+  WORLD.w = w.w;
+  WORLD.h = w.h;
+  if (camEl) {
+    camEl.style.width = WORLD.w + 'px';
+    camEl.style.height = WORLD.h + 'px';
+  }
+  if (force || RENDERED_ZONE !== z) {
+    RENDERED_ZONE = z;
+    const bg = $('#world-bg');
+    if (bg) bg.innerHTML = (z === 'park') ? parkBgSVG() : worldBgSVG();
+    const wd = $('#world');
+    if (wd) wd.setAttribute('aria-label', z === 'park'
+      ? 'ONI 랜드 — 바닥을 터치하면 그 자리로 걸어가요'
+      : 'ONI 광장 — 바닥을 터치하면 그 자리로 걸어가요');
+  }
+}
+function applyZone(initial) {
+  zoneWorldApply(true);
+  ENT.sig = '';
+  ENT.built = false;
+  nearTarget = null;
+  const pill = $('#enter-pill');
+  if (pill) pill.classList.remove('show');
+  NPCS_CLEAR();
+  placeMe(true);
+  buildEntities(true);
+  renderHud();
+  updateZonePill();
+  renderRidePill();
+  if (!LIVE) Store.persistLocal();
+}
+function NPCS_CLEAR() { Object.keys(NPCS).forEach(function (k) { delete NPCS[k]; }); }
+
+function enterPark() {
+  const me = meMember();
+  if (!me) {
+    toast('닉네임을 정하면 놀이공원에 갈 수 있어요 🙂', 'warn');
+    openWho();
+    return;
+  }
+  if (RIDE.on) endRide(true);
+  closeSheetIfOpenLight();
+  if (state.zone === 'park') return;
+  state.zone = 'park';
+  me.extra = Object.assign({}, me.extra || {}, { zone: 'park' });
+  Store.setZone(me.id, 'park').catch(function () { /* 조용히 */ });
+  applyZone(true);
+  scheduleStageSave();
+  toast('🌀 ONI 랜드에 도착! 🎡 관람차 · 🎠 회전목마 · 🎯 다트 · 🍭 솜사탕', 'good', 3600);
+  showEmote('🎡');
+  sfx('open');
+  rememberParkHint();
+}
+function exitPark(quiet) {
+  const me = meMember();
+  if (!me) return;
+  if (RIDE.on) endRide(true);
+  closeSheetIfOpenLight();
+  state.zone = 'plaza';
+  me.extra = Object.assign({}, me.extra || {}, { zone: 'plaza' });
+  Store.setZone(me.id, 'plaza').catch(function () { /* 조용히 */ });
+  state.plaza = plazaOfMember(me);
+  applyZone(true);
+  scheduleStageSave();
+  if (!quiet) {
+    toast('🌀 겨울 광장으로 돌아왔어요 — ' + state.plaza + '광장 ❄️', 'good');
+    showEmote('❄️');
+  }
+}
+function rememberParkHint() { writeLS(LS_PARK_HINT, '1'); }
+
+/* ---------- 공원 시설 상호작용 ---------- */
+function parkEnterNear(id) {
+  if (id === 'portal') { exitPark(); return; }
+  if (id === 'ferris' || id === 'merry') { boardRide(id); return; }
+  if (id === 'dart') { startDartGame(); return; }
+  if (id === 'sweet') { openSheet('sweet'); return; }
+}
+function tapParkFacil(id) {
+  const f = parkFacilById(id);
+  if (!f) return;
+  if (id === 'dart' || id === 'sweet') { walkTo(f.ix, f.iy, true); parkEnterNear(id); return; }
+  const d = Math.hypot(f.ix - mePos.x, f.iy - mePos.y);
+  if (d < NEAR_DIST * 0.9) { parkEnterNear(id); return; }
+  walkTo(f.ix, f.iy, true);
+}
+
+/* ==========================================================================
+   7-B-1. 공원 배경 — 야간 일루미네이션 놀이공원
+   ========================================================================== */
+function pkBulb(x, y, r, col, delay) {
+  return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" fill="' + col + '" opacity=".95"' +
+    ' class="glow-pulse" style="animation-delay:' + (delay || 0).toFixed(2) + 's"/>';
+}
+function pkPine(x, y, k) {
+  const s = [];
+  s.push('<g>');
+  s.push('<ellipse cx="' + x + '" cy="' + (y + 4) + '" rx="' + (26 * k).toFixed(1) + '" ry="' + (7 * k).toFixed(1) + '" fill="#050a16" opacity=".55"/>');
+  s.push('<rect x="' + (x - 4 * k).toFixed(1) + '" y="' + (y - 22 * k).toFixed(1) + '" width="' + (8 * k).toFixed(1) + '" height="' + (24 * k).toFixed(1) + '" rx="3" fill="#2b3a2e"/>');
+  s.push('<path d="M' + x + ' ' + (y - 96 * k).toFixed(1) + ' L' + (x + 30 * k).toFixed(1) + ' ' + (y - 48 * k).toFixed(1) + ' H' + (x - 30 * k).toFixed(1) + ' Z" fill="#1c4a3c"/>');
+  s.push('<path d="M' + x + ' ' + (y - 74 * k).toFixed(1) + ' L' + (x + 38 * k).toFixed(1) + ' ' + (y - 20 * k).toFixed(1) + ' H' + (x - 38 * k).toFixed(1) + ' Z" fill="#215640"/>');
+  s.push('<path d="M' + x + ' ' + (y - 96 * k).toFixed(1) + ' L' + (x + 20 * k).toFixed(1) + ' ' + (y - 66 * k).toFixed(1) + '" stroke="#eaf6ff" stroke-opacity=".5" stroke-width="' + (3 * k).toFixed(1) + '" fill="none"/>');
+  for (let i = 0; i < 5; i++) {
+    const a = -0.9 + i * 0.45;
+    s.push(pkBulb(x + Math.sin(a) * 30 * k, y - (26 + i * 13) * k, 2.1 * k, i % 2 ? '#ffd98a' : '#8ff3ff', i * 0.4));
+  }
+  s.push('</g>');
+  return s.join('');
+}
+function pkSign(x, y, text, col) {
+  return '<g opacity=".8">' +
+    '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="26" font-weight="900" letter-spacing="3" fill="' + (col || '#b9d4ff') + '" opacity=".55" font-family="sans-serif">' + text + '</text>' +
+    '</g>';
+}
+function pkBalloonArch(cx, baseY, halfW, rise) {
+  const s = [];
+  const hw = halfW || 250, up = rise || 400;
+  const cols = ['#ff5f8a', '#ffc93c', '#6be3ff', '#b28bff', '#8effa8', '#ff9d5c'];
+  /* 기둥 두 개 */
+  [cx - hw, cx + hw].forEach(function (px, pi) {
+    s.push('<rect x="' + (px - 7) + '" y="' + (baseY - 210) + '" width="14" height="212" rx="6" fill="#2b3358" stroke="#0a1120" stroke-width="2"/>');
+    for (let i = 0; i < 6; i++) {
+      const by = baseY - 26 - i * 34;
+      s.push('<circle cx="' + (px + (i % 2 ? 12 : -12)) + '" cy="' + by + '" r="17" fill="' + cols[(i + pi) % cols.length] + '" opacity=".92"/>');
+      s.push('<ellipse cx="' + (px + (i % 2 ? 7 : -17)) + '" cy="' + (by - 6) + '" rx="6" ry="4" fill="#ffffff" opacity=".4"/>');
+    }
+    s.push(pkBulb(px, baseY - 220, 4, '#ffe6a3', pi * 0.5));
+  });
+  /* 위로 둥근 아치 */
+  s.push('<path d="M' + (cx - hw) + ' ' + (baseY - 215) + ' Q' + cx + ' ' + (baseY - up) + ' ' + (cx + hw) + ' ' + (baseY - 215) + '" fill="none" stroke="#2b3358" stroke-width="6"/>');
+  for (let i = 0; i <= 16; i++) {
+    const t = i / 16, mt = 1 - t;
+    const x = mt * mt * (cx - hw) + 2 * mt * t * cx + t * t * (cx + hw);
+    const y = mt * mt * (baseY - 215) + 2 * mt * t * (baseY - up) + t * t * (baseY - 215);
+    s.push('<circle cx="' + x.toFixed(1) + '" cy="' + (y - 14).toFixed(1) + '" r="' + (13 + (i % 3)) + '" fill="' + cols[i % cols.length] + '" opacity=".9"/>');
+    if (i % 2 === 0) s.push(pkBulb(x, y + 6, 2.6, '#fff3c4', i * 0.2));
+  }
+  return s.join('');
+}
+function pkCoaster() {
+  const s = [];
+  const d = 'M 1290 520 C 1450 350 1620 440 1760 350 C 1900 260 2000 380 2120 350 C 2260 316 2330 400 2460 350 C 2620 288 2700 350 2840 280';
+  s.push('<g>' +
+    '<path id="pkCoasterPath" d="' + d + '" fill="none" stroke="#1b2547" stroke-width="24" stroke-linecap="round"/>' +
+    '<path d="' + d + '" fill="none" stroke="#46d7ff" stroke-width="4" opacity=".55"/>' +
+    '<path d="' + d + '" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="10 16" opacity=".55"/>' +
+    '</g>');
+  /* 지지대 */
+  let sup = '<g stroke="#1b2547" stroke-width="7" opacity=".9">';
+  for (let i = 0; i <= 10; i++) {
+    const t = i / 10;
+    /* 간단한 근사: 곡선 위 점을 베지어로 계산 */
+    const p = pkBezier(1290, 520, 1450, 350, 1620, 440, 1760, 350, t);
+    const p2 = pkBezier(1760, 350, 1900, 260, 2000, 380, 2120, 350, t);
+    const x = t < 0.5 ? p.x : p2.x, y = t < 0.5 ? p.y : p2.y;
+    sup += '<path d="M' + x.toFixed(0) + ' ' + y.toFixed(0) + ' L' + x.toFixed(0) + ' 592" stroke-opacity=".55"/>';
+  }
+  sup += '</g>';
+  s.push(sup);
+  /* 달리는 기차 */
+  s.push('<g class="po-train">' +
+    '<g><animateMotion dur="30s" repeatCount="indefinite" rotate="auto"><mpath href="#pkCoasterPath"/></animateMotion>' +
+    '<rect x="-26" y="-16" width="52" height="26" rx="7" fill="#ff6b8b" stroke="#0a1120" stroke-width="2"/>' +
+    '<rect x="-18" y="-10" width="14" height="10" rx="3" fill="#ffe6a3" opacity=".9"/>' +
+    '<rect x="4" y="-10" width="14" height="10" rx="3" fill="#ffe6a3" opacity=".9"/>' +
+    '<circle cx="-14" cy="12" r="5" fill="#0a1120"/><circle cx="14" cy="12" r="5" fill="#0a1120"/>' +
+    '<text x="0" y="4" text-anchor="middle" font-size="9" font-weight="900" fill="#2a0b14" font-family="sans-serif">ONI</text>' +
+    '</g></g>');
+  s.push(pkSign(2080, 660, '🎢 SNOW COASTER', '#9fe4ff'));
+  return s.join('');
+}
+function pkBezier(x0, y0, x1, y1, x2, y2, x3, y3, t) {
+  const mt = 1 - t;
+  return {
+    x: mt * mt * mt * x0 + 3 * mt * mt * t * x1 + 3 * mt * t * t * x2 + t * t * t * x3,
+    y: mt * mt * mt * y0 + 3 * mt * mt * t * y1 + 3 * mt * t * t * y2 + t * t * t * y3
+  };
+}
+
+function parkBgSVG() {
+  const W = PARK_WORLD.w, H = PARK_WORLD.h;
+  const s = [];
+  s.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">');
+  s.push('<defs>' +
+    '<radialGradient id="pkGround" cx="0.5" cy="0.5" r="0.82">' +
+    '<stop offset="0" stop-color="#283360"/><stop offset="0.48" stop-color="#1a2248"/><stop offset="1" stop-color="#070c1c"/>' +
+    '</radialGradient>' +
+    '<linearGradient id="pkAurora" x1="0" y1="0" x2="0.25" y2="1">' +
+    '<stop offset="0" stop-color="#79f0ff" stop-opacity=".26"/><stop offset="0.5" stop-color="#8a7bff" stop-opacity=".12"/><stop offset="1" stop-color="#8a7bff" stop-opacity="0"/>' +
+    '</linearGradient>' +
+    '<linearGradient id="pkPathG" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="#3b4677"/><stop offset="1" stop-color="#2a3360"/>' +
+    '</linearGradient>' +
+    '<pattern id="pkTile" width="128" height="128" patternUnits="userSpaceOnUse">' +
+    '<path d="M0 64 H128 M64 0 V128" stroke="#cfd9ff" stroke-opacity=".10" stroke-width="2"/>' +
+    '<path d="M0 32 H128 M0 96 H128 M32 0 V128 M96 0 V128" stroke="#cfd9ff" stroke-opacity=".05" stroke-width="1.4"/>' +
+    '<circle cx="64" cy="64" r="2.2" fill="#dce8ff" opacity=".22"/>' +
+    '<circle cx="12" cy="100" r="1.5" fill="#ffe6a3" opacity=".22"/>' +
+    '</pattern>' +
+    '<pattern id="pkSpark" width="240" height="240" patternUnits="userSpaceOnUse">' +
+    '<circle cx="18" cy="34" r="1.9" fill="#ffffff" opacity=".5"/>' +
+    '<circle cx="96" cy="12" r="1.4" fill="#cfe4ff" opacity=".4"/>' +
+    '<circle cx="150" cy="70" r="2.1" fill="#ffffff" opacity=".35"/>' +
+    '<circle cx="62" cy="128" r="1.5" fill="#ffe6a3" opacity=".4"/>' +
+    '<circle cx="200" cy="160" r="1.7" fill="#ffffff" opacity=".3"/>' +
+    '<circle cx="130" cy="204" r="1.3" fill="#b9ffe6" opacity=".4"/>' +
+    '<circle cx="24" cy="196" r="1.6" fill="#ffffff" opacity=".32"/>' +
+    '</pattern>' +
+    '<radialGradient id="pkWarm"><stop offset="0" stop-color="#ffb15c" stop-opacity=".5"/><stop offset="1" stop-color="#ffb15c" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="pkPink"><stop offset="0" stop-color="#ff86d8" stop-opacity=".4"/><stop offset="1" stop-color="#ff86d8" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="pkCool"><stop offset="0" stop-color="#8fe6ff" stop-opacity=".36"/><stop offset="1" stop-color="#8fe6ff" stop-opacity="0"/></radialGradient>' +
+    '<clipPath id="pkWalk">' +
+    '<rect x="1320" y="1150" width="360" height="1320" rx="80"/>' +
+    '<rect x="820" y="1440" width="1360" height="300" rx="80"/>' +
+    '<circle cx="1500" cy="1315" r="300"/>' +
+    '</clipPath>' +
+    '</defs>');
+
+  /* ---------- 바닥 ---------- */
+  s.push('<rect width="' + W + '" height="' + H + '" fill="url(#pkGround)"/>');
+  s.push('<rect width="' + W + '" height="' + Math.round(H * 0.62) + '" fill="url(#pkAurora)" opacity=".8"/>');
+  s.push('<rect width="' + W + '" height="' + H + '" fill="url(#pkSpark)"/>');
+
+  /* 눈 언덕 — 공원 가장자리 */
+  const rnd = seedRnd(20261225);
+  s.push('<g>');
+  for (let i = 0; i < 30; i++) {
+    const x = 120 + rnd() * (W - 240), y = 180 + rnd() * (H - 320);
+    const rx = 110 + rnd() * 190, ry = 34 + rnd() * 52;
+    s.push('<ellipse cx="' + x.toFixed(0) + '" cy="' + (y + ry * 0.55).toFixed(0) + '" rx="' + rx.toFixed(0) + '" ry="' + ry.toFixed(0) + '" fill="#8ea8d8" opacity=".08"/>');
+    s.push('<ellipse cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" rx="' + (rx * 0.9).toFixed(0) + '" ry="' + (ry * 0.8).toFixed(0) + '" fill="#dfe9ff" opacity="' + (0.06 + rnd() * 0.1).toFixed(2) + '"/>');
+  }
+  s.push('</g>');
+
+  /* ---------- 타일 산책로 ---------- */
+  s.push('<g clip-path="url(#pkWalk)">' +
+    '<rect x="1320" y="1150" width="360" height="1320" rx="80" fill="url(#pkPathG)"/>' +
+    '<rect x="820" y="1440" width="1360" height="300" rx="80" fill="url(#pkPathG)"/>' +
+    '<circle cx="1500" cy="1315" r="300" fill="url(#pkPathG)"/>' +
+    '<rect width="' + W + '" height="' + H + '" fill="url(#pkTile)"/>' +
+    '</g>');
+  s.push('<g fill="none" stroke="#a8d8ff" stroke-opacity=".26" stroke-width="5">' +
+    '<rect x="1320" y="1150" width="360" height="1320" rx="80"/>' +
+    '<rect x="820" y="1440" width="1360" height="300" rx="80"/>' +
+    '<circle cx="1500" cy="1315" r="300"/>' +
+    '</g>');
+
+  /* 빛 웅덩이 */
+  s.push('<ellipse cx="820" cy="1240" rx="430" ry="270" fill="url(#pkWarm)" opacity=".6"/>');
+  s.push('<ellipse cx="2140" cy="1240" rx="370" ry="250" fill="url(#pkPink)" opacity=".62"/>');
+  s.push('<ellipse cx="1500" cy="1320" rx="380" ry="270" fill="url(#pkCool)" opacity=".55"/>');
+  s.push('<ellipse cx="1060" cy="1660" rx="250" ry="150" fill="url(#pkWarm)" opacity=".5"/>');
+  s.push('<ellipse cx="2040" cy="1690" rx="250" ry="150" fill="url(#pkCool)" opacity=".45"/>');
+
+  /* ---------- 중앙 눈꽃 조명 ---------- */
+  s.push('<g transform="translate(1500,1315)">' +
+    '<circle r="190" fill="url(#pkCool)" opacity=".55"/>' +
+    '<circle r="118" fill="none" stroke="#9ff5ff" stroke-opacity=".3" stroke-width="3" stroke-dasharray="12 16"/>' +
+    '<g class="park-spin">' +
+    (function () {
+      let g = '';
+      for (let i = 0; i < 6; i++) {
+        const a = i * Math.PI / 3;
+        const x = Math.cos(a) * 96, y = Math.sin(a) * 96;
+        g += '<path d="M0 0 L' + x.toFixed(1) + ' ' + y.toFixed(1) + '" stroke="#bff4ff" stroke-width="7" stroke-linecap="round" opacity=".85"/>';
+        g += '<path d="M' + (x * 0.55).toFixed(1) + ' ' + (y * 0.55).toFixed(1) + ' l' + (Math.cos(a + 1.1) * 22).toFixed(1) + ' ' + (Math.sin(a + 1.1) * 22).toFixed(1) + '" stroke="#bff4ff" stroke-width="4" stroke-linecap="round" opacity=".7"/>';
+        g += '<path d="M' + (x * 0.55).toFixed(1) + ' ' + (y * 0.55).toFixed(1) + ' l' + (Math.cos(a - 1.1) * 22).toFixed(1) + ' ' + (Math.sin(a - 1.1) * 22).toFixed(1) + '" stroke="#bff4ff" stroke-width="4" stroke-linecap="round" opacity=".7"/>';
+        g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="6" fill="#ffe6a3"/>';
+      }
+      return g;
+    })() +
+    '</g>' +
+    '<circle r="24" fill="#0d1730" stroke="#9ff5ff" stroke-width="3"/>' +
+    '<circle r="9" fill="#eaffff"/>' +
+    '</g>');
+
+  /* ---------- 입구 풍선 아치 & 간판 ---------- */
+  s.push(pkBalloonArch(1500, 2110, 215, 400));
+  s.push('<g>' +
+    '<rect x="1300" y="1712" width="400" height="86" rx="18" fill="#101a34" stroke="#ffd98a" stroke-opacity=".55" stroke-width="3"/>' +
+    '<rect x="1312" y="1724" width="376" height="62" rx="13" fill="none" stroke="#ffd98a" stroke-opacity=".22" stroke-width="1.6"/>' +
+    '<text x="1500" y="1768" text-anchor="middle" font-size="42" font-weight="900" letter-spacing="7" fill="#ffe6a3" font-family="sans-serif">ONI LAND</text>' +
+    '<text x="1500" y="1788" text-anchor="middle" font-size="12.5" font-weight="800" letter-spacing="3" fill="#9fe4ff" opacity=".9" font-family="sans-serif">WINTER ILLUMINATION PARK</text>' +
+    '<g>' + pkBulb(1316, 1728, 3.4, '#ffe6a3', 0) + pkBulb(1684, 1728, 3.4, '#8ff3ff', 0.5) + '</g>' +
+    '</g>');
+
+  /* ---------- 전구줄 ---------- */
+  s.push(lightString(1230, 1210, 1500, 1140, 80, 0));
+  s.push(lightString(1500, 1140, 1770, 1210, 80, 0.8));
+  s.push(lightString(880, 1460, 1200, 1440, 60, 1.2));
+  s.push(lightString(1800, 1440, 2120, 1460, 60, 1.8));
+  s.push(lightString(900, 1720, 1300, 1760, 70, 2.4));
+  s.push(lightString(1700, 1760, 2100, 1720, 70, 3));
+
+  /* ---------- 롤러코스터 (배경) ---------- */
+  s.push(pkCoaster());
+
+  /* ---------- 나무 · 램프 · 벤치 ---------- */
+  [[420, 1500, 1.15], [520, 1660, 1], [380, 1780, 1.05], [2540, 1500, 1.1], [2620, 1660, 1], [2760, 1760, 1.05],
+    [600, 900, 1.1], [2400, 880, 1.15], [300, 1150, .95], [2700, 1150, 1], [1250, 760, .9], [1750, 740, .95]]
+    .forEach(function (t) { s.push(pkPine(t[0], t[1], t[2])); });
+
+  [[1120, 2020], [1880, 2020], [760, 1900], [2240, 1900], [1080, 1330], [1920, 1330], [1500, 1180], [760, 1560], [2240, 1560]]
+    .forEach(function (p) { s.push(lampSVG(p[0], p[1])); });
+
+  s.push(benchSVG(1280, 1990));
+  s.push(benchSVG(1720, 1990));
+  s.push(benchSVG(1200, 1280));
+  s.push(benchSVG(1800, 1280));
+
+  /* ---------- 바닥 라벨 ---------- */
+  s.push(pkSign(820, 1330, '🎡 FERRIS WHEEL', '#ffd98a'));
+  s.push(pkSign(2140, 1330, '🎠 MERRY-GO-ROUND', '#ffb8e6'));
+  s.push(pkSign(2040, 1770, '🎯 BALLOON DART', '#9fe4ff'));
+  s.push(pkSign(1060, 1750, '🍭 SWEET STAND', '#ffd0a8'));
+
+  s.push('</svg>');
+  return s.join('');
+}
+
+/* ==========================================================================
+   7-B-2. 공원 시설 그림 (애니메이션 SVG)
+   ========================================================================== */
+function parkArtSVG(kind) {
+  if (kind === 'ferris') return ferrisArtSVG();
+  if (kind === 'merry') return merryArtSVG();
+  if (kind === 'dart') return dartArtSVG();
+  if (kind === 'sweet') return sweetArtSVG();
+  return portalArtSVG('🌀 겨울 광장으로');
+}
+
+function ferrisArtSVG() {
+  const cx = 380, cy = 340, R = 268;
+  const cols = ['#ff6b8b', '#ffc93c', '#6be3ff', '#b28bff', '#8effa8', '#ff9d5c', '#ff86d8', '#9fd8ff'];
+  let s = '<svg class="facil-svg park-svg" width="760" height="720" viewBox="0 0 760 720" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  s += '<defs>' +
+    '<radialGradient id="fwGlow"><stop offset="0" stop-color="#8ff3ff" stop-opacity=".30"/><stop offset="1" stop-color="#8ff3ff" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="fwHub"><stop offset="0" stop-color="#ffe6a3"/><stop offset="1" stop-color="#c9922d"/></radialGradient>' +
+    '</defs>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="420" fill="url(#fwGlow)" opacity=".9"/>';
+  s += '<ellipse cx="' + cx + '" cy="708" rx="176" ry="26" fill="#060b17" opacity=".55"/>';
+  /* 다리 */
+  s += '<g stroke="#2b3760" stroke-width="14" stroke-linecap="round" fill="none">' +
+    '<path d="M' + cx + ' ' + (cy + 4) + ' L' + (cx - 108) + ' 700"/>' +
+    '<path d="M' + cx + ' ' + (cy + 4) + ' L' + (cx + 108) + ' 700"/>';
+  s += '<path d="M' + (cx - 54) + ' 570 H' + (cx + 54) + '" stroke="#233055" stroke-width="8"/>';
+  s += '<path d="M' + (cx - 82) + ' 640 H' + (cx + 82) + '" stroke="#233055" stroke-width="8"/>';
+  s += '</g>';
+  /* 받침 플랫폼 */
+  s += '<ellipse cx="' + cx + '" cy="704" rx="168" ry="28" fill="#131d33" stroke="#31406c" stroke-width="3"/>';
+  /* 회전하는 바퀴 (림 + 살 + 전구) */
+  s += '<g class="fw-rot">';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#3d4d80" stroke-width="9"/>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R - 22) + '" fill="none" stroke="#2a3760" stroke-width="3"/>';
+  for (let i = 0; i < 16; i++) {
+    const a = i * Math.PI / 8;
+    s += '<path d="M' + cx + ' ' + cy + ' L' + (cx + Math.cos(a) * (R - 6)).toFixed(1) + ' ' + (cy + Math.sin(a) * (R - 6)).toFixed(1) + '" stroke="#38477a" stroke-width="3.4" opacity=".9"/>';
+  }
+  for (let i = 0; i < 28; i++) {
+    const a = i * Math.PI * 2 / 28;
+    const col = i % 3 === 0 ? '#ffe6a3' : (i % 3 === 1 ? '#8ff3ff' : '#ff9dd6');
+    s += pkBulb(cx + Math.cos(a) * R, cy + Math.sin(a) * R, 3.6, col, i * 0.12);
+  }
+  s += '</g>';
+  /* 허브 */
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="44" fill="#101a30" stroke="#3d4d80" stroke-width="4"/>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="26" fill="url(#fwHub)"/>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="10" fill="#fff6dd"/>';
+  /* 곤돌라 8개 — JS 가 위치를 옮깁니다 (똑바로 매달린 채 회전) */
+  for (let i = 0; i < 8; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 4;
+    const gx = cx + Math.cos(a) * R, gy = cy + Math.sin(a) * R;
+    s += '<g class="fw-gond" transform="translate(' + gx.toFixed(1) + ' ' + gy.toFixed(1) + ')">' +
+      '<path d="M0 -34 L0 -18" stroke="#5a6a9c" stroke-width="4"/>' +
+      '<path d="M-34 -18 q0 -14 34 -14 q34 0 34 14 z" fill="' + cols[i % cols.length] + '" stroke="#0a1120" stroke-width="2.4"/>' +
+      '<rect x="-34" y="-18" width="68" height="46" rx="10" fill="' + cols[i % cols.length] + '" stroke="#0a1120" stroke-width="2.4"/>' +
+      '<rect x="-34" y="-18" width="68" height="12" rx="6" fill="#0a1120" opacity=".28"/>' +
+      '<rect x="-22" y="-2" width="20" height="16" rx="4" fill="#ffe6a3" opacity=".9"/>' +
+      '<rect x="4" y="-2" width="18" height="16" rx="4" fill="#ffe6a3" opacity=".65"/>' +
+      '</g>';
+  }
+  /* 터치 판정 — 탑 · 허브 · 아래쪽 바퀴 */
+  s += '<rect class="ent-hit" x="' + (cx - 150) + '" y="' + (cy - 60) + '" width="300" height="' + (720 - cy + 56) + '" fill="transparent" rx="40"/>';
+  s += '<circle class="ent-hit" cx="' + cx + '" cy="' + cy + '" r="150" fill="transparent"/>';
+  s += '</svg>';
+  return s;
+}
+
+function merryArtSVG() {
+  const cx = 360, cy = 430, R = 152;
+  let s = '<svg class="facil-svg park-svg" width="720" height="540" viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  s += '<defs>' +
+    '<linearGradient id="mgRoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fb6"/><stop offset="1" stop-color="#d43a6b"/></linearGradient>' +
+    '<radialGradient id="mgGlow"><stop offset="0" stop-color="#ffb8e6" stop-opacity=".30"/><stop offset="1" stop-color="#ffb8e6" stop-opacity="0"/></radialGradient>' +
+    '<clipPath id="mgClip"><path d="M126 318 Q360 148 594 318 Q560 336 520 320 Q480 340 440 322 Q400 342 360 322 Q320 342 280 322 Q240 340 200 320 Q160 336 126 318 Z"/></clipPath>' +
+    '</defs>';
+  s += '<circle cx="' + cx + '" cy="330" r="340" fill="url(#mgGlow)" opacity=".9"/>';
+  s += '<ellipse cx="' + cx + '" cy="' + (cy + 74) + '" rx="252" ry="40" fill="#060b17" opacity=".5"/>';
+  /* 중앙 기둥 */
+  s += '<rect x="' + (cx - 9) + '" y="286" width="18" height="150" rx="7" fill="#3a2a4a" stroke="#0a1120" stroke-width="2"/>';
+  /* 캐너피 (천장) */
+  s += '<path d="M126 318 Q360 148 594 318 Q560 336 520 320 Q480 340 440 322 Q400 342 360 322 Q320 342 280 322 Q240 340 200 320 Q160 336 126 318 Z" fill="url(#mgRoof)"/>';
+  s += '<g clip-path="url(#mgClip)" fill="#fff5fa" opacity=".22">';
+  for (let x = 140; x < 600; x += 56) s += '<rect x="' + x + '" y="140" width="24" height="220"/>';
+  s += '</g>';
+  s += '<path d="M126 318 Q360 148 594 318" fill="none" stroke="#ffd98a" stroke-width="6" opacity=".95"/>';
+  s += '<path d="M126 318 Q360 148 594 318" fill="none" stroke="#fff6dd" stroke-width="2" opacity=".7"/>';
+  s += '<path d="M' + cx + ' 150 L' + cx + ' 118" stroke="#ffd98a" stroke-width="5"/>';
+  s += '<path d="M' + cx + ' 96 l10 20 22 3 -16 15 4 22 -20 -11 -20 11 4 -22 -16 -15 22 -3 z" fill="#ffe6a3" stroke="#c9922d" stroke-width="2"/>';
+  for (let i = 0; i < 12; i++) {
+    const x = 132 + i * 40;
+    s += pkBulb(x, 330 + (i % 2 ? 6 : 0), 4.2, i % 2 ? '#ffe6a3' : '#8ff3ff', i * 0.18);
+  }
+  /* 회전하는 바닥 링 (전구가 타원 궤도로 돕니다) */
+  s += '<g transform="translate(' + cx + ' ' + cy + ') scale(1,0.34)"><g class="mg-rot">';
+  for (let i = 0; i < 18; i++) {
+    const a = i * Math.PI * 2 / 18;
+    s += pkBulb(Math.cos(a) * 202, Math.sin(a) * 202, 3.6, i % 2 ? '#8ff3ff' : '#ffe6a3', i * 0.1);
+  }
+  s += '</g></g>';
+  /* 플랫폼 */
+  s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="214" ry="72" fill="#2c2545" stroke="#ffc93c" stroke-opacity=".8" stroke-width="4"/>';
+  s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="196" ry="61" fill="none" stroke="#ff9dd6" stroke-opacity=".45" stroke-width="3"/>';
+  s += '<ellipse cx="' + cx + '" cy="' + (cy - 14) + '" rx="150" ry="44" fill="#3b3160" opacity=".55"/>';
+  /* 말 6마리 — JS 가 타원 궤도로 움직입니다 */
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI * 2 / 6;
+    const lx = cx + Math.cos(a) * R, ly = cy + Math.sin(a) * R * 0.34;
+    const k = 0.86 + 0.16 * (Math.sin(a) + 1) / 2;
+    s += '<g class="mg-horse" transform="translate(' + lx.toFixed(1) + ' ' + ly.toFixed(1) + ') scale(' + k.toFixed(3) + ')">' +
+      '<path d="M0 2 L0 -132" stroke="#e0bd6a" stroke-width="5"/>' +
+      '<path d="M-18 -72 l-8 72 M2 -70 l2 70 M18 -72 l8 70" stroke="#d8cdec" stroke-width="5" stroke-linecap="round"/>' +
+      '<ellipse cx="0" cy="-86" rx="31" ry="20" fill="#f8f4ff" stroke="#0a1120" stroke-width="2"/>' +
+      '<path d="M22 -96 q18 -2 18 -20 q0 -15 -11 -19 q-11 -4 -17 9 l-3 16 z" fill="#f8f4ff" stroke="#0a1120" stroke-width="2"/>' +
+      '<path d="M27 -132 q7 -11 11 -2 q2 6 -5 8" fill="#ece2ff" stroke="#0a1120" stroke-width="1.6"/>' +
+      '<circle cx="30" cy="-122" r="2.6" fill="#0a1120"/>' +
+      '<path d="M-31 -98 q-16 6 -18 24 q9 5 16 -5" fill="#ff9dd6" stroke="#0a1120" stroke-width="1.6"/>' +
+      '<path d="M-14 -102 q12 -8 26 0" stroke="#e23b3b" stroke-width="7" fill="none"/>' +
+      '</g>';
+  }
+  s += '<rect class="ent-hit" x="' + (cx - 240) + '" y="250" width="480" height="' + (540 - 250) + '" fill="transparent" rx="60"/>';
+  s += '</svg>';
+  return s;
+}
+
+function portalArtSVG(signText) {
+  const sign = signText || '🌀 겨울 광장으로';
+  let s = '<svg class="facil-svg park-svg" width="250" height="280" viewBox="0 0 250 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  s += '<defs>' +
+    '<radialGradient id="ptGlow"><stop offset="0" stop-color="#8ff3ff" stop-opacity=".55"/><stop offset="1" stop-color="#8ff3ff" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="ptRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8df4ff"/><stop offset="0.5" stop-color="#c9a6ff"/><stop offset="1" stop-color="#ff9dd6"/></linearGradient>' +
+    '<radialGradient id="ptCore"><stop offset="0" stop-color="#0a1730" stop-opacity=".2"/><stop offset="0.6" stop-color="#132a55"/><stop offset="1" stop-color="#2a5c94"/></radialGradient>' +
+    '</defs>';
+  s += '<ellipse cx="125" cy="268" rx="94" ry="18" fill="#060b17" opacity=".55"/>';
+  s += '<ellipse cx="125" cy="150" rx="132" ry="136" fill="url(#ptGlow)"/>';
+  s += '<path d="M125 272 C92 272 78 246 78 210 L78 122 C78 66 96 26 125 26 C154 26 172 66 172 122 L172 210 C172 246 158 272 125 272 Z" fill="#0d1934" stroke="#3a5a8c" stroke-width="3"/>';
+  s += '<path d="M125 258 C100 258 90 238 90 208 L90 124 C90 78 104 42 125 42 C146 42 160 78 160 124 L160 208 C160 238 150 258 125 258 Z" fill="url(#ptCore)"/>';
+  s += '<g class="park-spin">' +
+    '<ellipse cx="125" cy="150" rx="60" ry="104" fill="none" stroke="url(#ptRing)" stroke-width="5" opacity=".9"/>' +
+    '<ellipse cx="125" cy="150" rx="42" ry="80" fill="none" stroke="#8df4ff" stroke-width="2.4" stroke-dasharray="14 18" opacity=".8"/>' +
+    '<ellipse cx="125" cy="150" rx="24" ry="56" fill="none" stroke="#ff9dd6" stroke-width="2.2" stroke-dasharray="8 14" opacity=".75"/>' +
+    '</g>';
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI * 2 / 12 + 0.4;
+    s += pkBulb(125 + Math.cos(a) * 52, 150 + Math.sin(a) * 96, 2.6, i % 2 ? '#8ff3ff' : '#ffe6a3', i * 0.18);
+  }
+  s += '<g opacity=".9">' +
+    '<circle cx="96" cy="70" r="2.4" fill="#fff"/><circle cx="152" cy="96" r="2" fill="#fff"/>' +
+    '<circle cx="104" cy="214" r="2" fill="#fff"/><circle cx="148" cy="196" r="2.4" fill="#fff"/>' +
+    '</g>';
+  /* 표지판 */
+  s += '<g>' +
+    '<rect x="43" y="238" width="164" height="34" rx="10" fill="#0d1934" stroke="#8df4ff" stroke-opacity=".55" stroke-width="2"/>' +
+    '<text x="125" y="261" text-anchor="middle" font-size="18" font-weight="900" fill="#c9f7ff" font-family="sans-serif">' + sign + '</text>' +
+    '</g>';
+  s += '<rect class="ent-hit" x="60" y="20" width="130" height="256" rx="20" fill="transparent"/>';
+  s += '</svg>';
+  return s;
+}
+
+function dartArtSVG() {
+  let s = '<svg class="facil-svg park-svg" width="280" height="300" viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  const cols = ['#ff6b8b', '#ffc93c', '#6be3ff', '#b28bff', '#8effa8'];
+  s += '<ellipse cx="140" cy="290" rx="112" ry="16" fill="#060b17" opacity=".55"/>';
+  /* 부스 */
+  s += '<rect x="52" y="150" width="176" height="140" rx="8" fill="#241d3a" stroke="#3d3468" stroke-width="3"/>';
+  s += '<rect x="52" y="150" width="176" height="40" fill="#ff6b8b" opacity=".85"/>';
+  s += '<path d="M52 150 h22 v40 h-22 z M96 150 h22 v40 h-22 z M140 150 h22 v40 h-22 z M184 150 h22 v40 h-22 z" fill="#f6f2ff" opacity=".85"/>';
+  s += '<text x="140" y="176" text-anchor="middle" font-size="17" font-weight="900" fill="#2a0b14" font-family="sans-serif">BALLOON DART</text>';
+  s += '<rect x="74" y="206" width="132" height="58" rx="6" fill="#0d1530" stroke="#3d3468" stroke-width="2"/>';
+  /* 과녁 */
+  s += '<circle cx="140" cy="234" r="22" fill="#f6f2ff"/><circle cx="140" cy="234" r="16" fill="#e23b3b"/><circle cx="140" cy="234" r="9" fill="#f6f2ff"/><circle cx="140" cy="234" r="3.4" fill="#ffc93c"/>';
+  /* 풍선 다발 */
+  for (let i = 0; i < 7; i++) {
+    const bx = 84 + (i % 4) * 34, by = 96 - (i > 3 ? 26 : 0) + (i % 2) * 10;
+    s += '<g>' +
+      '<path d="M' + bx + ' ' + (by + 22) + ' q6 22 -2 46" fill="none" stroke="#8fa4cc" stroke-width="1.6" opacity=".7"/>' +
+      '<ellipse cx="' + bx + '" cy="' + by + '" rx="17" ry="21" fill="' + cols[i % cols.length] + '" stroke="#0a1120" stroke-width="1.8"/>' +
+      '<ellipse cx="' + (bx - 5) + '" cy="' + (by - 7) + '" rx="5" ry="7" fill="#fff" opacity=".45"/>' +
+      '</g>';
+  }
+  /* 지붕 · 깃발 */
+  s += '<path d="M40 148 L140 84 L240 148 Z" fill="#ffc93c" stroke="#0a1120" stroke-width="2.4"/>';
+  s += '<path d="M40 148 L140 84 L240 148" fill="none" stroke="#fff3c4" stroke-width="3" opacity=".6"/>';
+  s += '<path d="M140 84 L140 46" stroke="#f6f2ff" stroke-width="4"/><path d="M140 48 l30 10 -30 10 z" fill="#6be3ff"/>';
+  for (let i = 0; i < 8; i++) s += pkBulb(58 + i * 23, 144, 3.2, i % 2 ? '#ffe6a3' : '#8ff3ff', i * 0.15);
+  s += '<rect class="ent-hit" x="34" y="80" width="212" height="212" rx="16" fill="transparent"/>';
+  s += '</svg>';
+  return s;
+}
+
+function sweetArtSVG() {
+  let s = '<svg class="facil-svg park-svg" width="360" height="280" viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  s += '<defs><radialGradient id="swGlow"><stop offset="0" stop-color="#ffb8e6" stop-opacity=".34"/><stop offset="1" stop-color="#ffb8e6" stop-opacity="0"/></radialGradient></defs>';
+  s += '<ellipse cx="180" cy="270" rx="168" ry="20" fill="#060b17" opacity=".5"/>';
+  s += '<ellipse cx="180" cy="180" rx="200" ry="120" fill="url(#swGlow)"/>';
+  /* 왼쪽: 솜사탕 수레 */
+  s += '<g>' +
+    '<rect x="24" y="150" width="150" height="108" rx="10" fill="#2b1f3c" stroke="#5a3f78" stroke-width="3"/>' +
+    '<path d="M16 150 h166 l-16 -34 h-134 z" fill="#ff9dd6" stroke="#0a1120" stroke-width="2.4"/>' +
+    '<path d="M16 150 h166" stroke="#fff" stroke-opacity=".55" stroke-width="4"/>' +
+    '<circle cx="60" cy="186" r="22" fill="#ffd9ee" opacity=".95"/>' +
+    '<circle cx="92" cy="180" r="27" fill="#ffc0e6" opacity=".95"/>' +
+    '<circle cx="122" cy="188" r="20" fill="#ffe6f6" opacity=".95"/>' +
+    '<path d="M92 206 v34" stroke="#f6f2ff" stroke-width="5"/>' +
+    '<circle cx="92" cy="206" r="8" fill="#fff"/>' +
+    '<text x="99" y="246" text-anchor="middle" font-size="14" font-weight="900" fill="#ffd9ee" font-family="sans-serif">솜사탕</text>' +
+    '<circle cx="36" cy="252" r="10" fill="#1b1526" stroke="#5a3f78" stroke-width="2"/>' +
+    '<circle cx="158" cy="252" r="10" fill="#1b1526" stroke="#5a3f78" stroke-width="2"/>' +
+    '</g>';
+  /* 오른쪽: 팝콘 수레 */
+  s += '<g>' +
+    '<rect x="192" y="158" width="146" height="100" rx="10" fill="#2b1f3c" stroke="#5a3f78" stroke-width="3"/>' +
+    '<path d="M184 158 h162 l-14 -30 h-134 z" fill="#ffc93c" stroke="#0a1120" stroke-width="2.4"/>' +
+    '<path d="M184 158 h162 l-14 -30 h-134 z" fill="#e23b3b" opacity=".55"/>' +
+    '<path d="M198 128 h18 l-9 30 z M232 128 h18 l-9 30 z M266 128 h18 l-9 30 z M300 128 h18 l-9 30 z" fill="#f6f2ff" opacity=".9"/>' +
+    '<rect x="214" y="182" width="102" height="56" rx="6" fill="#f6f2ff" opacity=".9"/>' +
+    '<text x="265" y="206" text-anchor="middle" font-size="15" font-weight="900" fill="#7a2a12" font-family="sans-serif">POPCORN</text>' +
+    '<text x="265" y="226" text-anchor="middle" font-size="12" font-weight="800" fill="#a8642a" font-family="sans-serif">갓 튀김 · 1,000</text>' +
+    '<circle cx="208" cy="256" r="10" fill="#1b1526" stroke="#5a3f78" stroke-width="2"/>' +
+    '<circle cx="322" cy="256" r="10" fill="#1b1526" stroke="#5a3f78" stroke-width="2"/>' +
+    '<g fill="#ffe6a3">' +
+    '<circle cx="196" cy="140" r="7"/><circle cx="242" cy="132" r="8"/><circle cx="286" cy="142" r="7"/><circle cx="326" cy="134" r="8"/>' +
+    '</g>' +
+    '</g>';
+  /* 간판 */
+  s += '<rect x="118" y="70" width="124" height="34" rx="12" fill="#1b1526" stroke="#ff9dd6" stroke-opacity=".6" stroke-width="2"/>';
+  s += '<text x="180" y="94" text-anchor="middle" font-size="19" font-weight="900" fill="#ffd9ee" font-family="sans-serif">🍭 SWEET</text>';
+  s += pkBulb(124, 74, 3, '#ffe6a3', 0);
+  s += pkBulb(236, 74, 3, '#8ff3ff', 0.4);
+  s += '<rect class="ent-hit" x="16" y="66" width="330" height="216" rx="16" fill="transparent"/>';
+  s += '</svg>';
+  return s;
+}
+
+function parkFacilEl(f) {
+  const d = document.createElement('div');
+  d.className = 'ent facil park-facil';
+  d.dataset.facil = f.id;
+  d.style.transform = 'translate3d(' + f.x + 'px,' + f.y + 'px,0)';
+  d.style.zIndex = String(Math.round(f.y));
+  const inner = document.createElement('div');
+  inner.className = 'ent-in';
+  const sc = depthScale(f.y);
+  inner.style.transform = 'scale(' + sc.toFixed(3) + ') translate(-50%,-100%)';
+  inner.innerHTML = parkArtSVG(f.kind);
+  d.appendChild(inner);
+  return d;
+}
+
+function buildParkEntities(me) {
+  if (!entEl) return;
+  entEl.innerHTML = '';
+  ENT.targets = [];
+  ENT.houses = {};
+  PARK.el = {};
+  PARK_FACIL.forEach(function (f) {
+    entEl.appendChild(parkFacilEl(f));
+    if (f.pill) {
+      ENT.targets.push({ kind: 'facil', id: f.id, x: f.ix, y: f.iy, ax: f.x, ay: f.y, label: f.label, ico: f.ico, verb: f.verb });
+    }
+  });
+  /* 공원에 있는 클랜원 */
+  parkRoster().forEach(function (m, i) {
+    const home = parkHome(m, i);
+    if (!NPCS[m.id]) NPCS[m.id] = { hx: home.x, hy: home.y, x: home.x, y: home.y };
+    const st = NPCS[m.id];
+    entEl.appendChild(actorEl(m, st.x, st.y, false));
+  });
+  /* 내 캐릭터 */
+  if (me) {
+    if (!meEl) createMeEl();
+    entEl.appendChild(meEl);
+    refreshMeActor();
+  }
+  PARK.el.fwRot = entEl.querySelector('[data-facil="ferris"] .fw-rot');
+  PARK.el.fwGonds = Array.prototype.slice.call(entEl.querySelectorAll('[data-facil="ferris"] .fw-gond'));
+  PARK.el.mgRot = entEl.querySelector('[data-facil="merry"] .mg-rot');
+  PARK.el.mgHorses = Array.prototype.slice.call(entEl.querySelectorAll('[data-facil="merry"] .mg-horse'));
+}
+
+/* ---------- 공원 애니메이션 (대관람차 · 회전목마) ---------- */
+function animatePark(dt) {
+  if (state.zone !== 'park' || !entEl) return;
+  PARK.t += dt;
+  PARK.fwA = PARK.t * (Math.PI * 2 / 80) - Math.PI / 2;
+  PARK.mgA = PARK.t * (Math.PI * 2 / 26);
+  const el = PARK.el || {};
+  if (el.fwRot) {
+    el.fwRot.setAttribute('transform', 'rotate(' + (PARK.fwA * 180 / Math.PI).toFixed(2) + ' 380 340)');
+    const gs = el.fwGonds || [];
+    for (let i = 0; i < gs.length; i++) {
+      const a = PARK.fwA + i * Math.PI * 2 / 8;
+      gs[i].setAttribute('transform', 'translate(' + (380 + 268 * Math.cos(a)).toFixed(1) + ' ' + (340 + 268 * Math.sin(a)).toFixed(1) + ')');
+    }
+  }
+  if (el.mgRot) el.mgRot.setAttribute('transform', 'rotate(' + (PARK.mgA * 180 / Math.PI).toFixed(2) + ' 0 0)');
+  if (el.mgHorses) {
+    for (let i = 0; i < el.mgHorses.length; i++) {
+      const a = PARK.mgA + i * Math.PI * 2 / 6;
+      const sin = Math.sin(a);
+      const lx = 360 + 152 * Math.cos(a);
+      const ly = 430 + 152 * 0.34 * sin + Math.sin(PARK.t * 4.2 + i) * 9;
+      const k = 0.86 + 0.16 * (sin + 1) / 2;
+      el.mgHorses[i].setAttribute('transform', 'translate(' + lx.toFixed(1) + ' ' + ly.toFixed(1) + ') scale(' + k.toFixed(3) + ')');
+    }
+  }
+}
+
+/* ==========================================================================
+   7-B-3. 🎡 대관람차 · 🎠 회전목마 탑승
+   ========================================================================== */
+function boardRide(kind) {
+  const me = meMember();
+  if (!me) { toast('먼저 닉네임을 정해 주세요 🙂', 'warn'); openWho(); return; }
+  if (state.zone !== 'park' || RIDE.on) return;
+  const f = parkFacilById(kind);
+  if (!f) return;
+  RIDE.on = true;
+  RIDE.kind = kind;
+  RIDE.t = 0;
+  RIDE.sc = depthScale(f.y);
+  RIDE.idx = kind === 'ferris' ? (hashNum(me.id + 'fw') % 8) : (hashNum(me.id + 'mg') % 6);
+  mePos.target = null;
+  mePos.moving = false;
+  if (meEl) meEl.classList.remove('walking');
+  const pill = $('#enter-pill');
+  if (pill) pill.classList.remove('show');
+  renderRidePill();
+  showEmote(kind === 'ferris' ? '🎡' : '🎠');
+  sfx('go');
+  if (kind === 'ferris') {
+    toast('🎡 대관람차에 올랐어요 — 천천히 한 바퀴! 말풍선도 그대로 떠요', 'good', 3600);
+    mePos.x = f.x; mePos.y = f.iy;
+  } else {
+    toast('🎠 회전목마에 올랐어요 — 말 위에서 통통!', 'good', 3600);
+    mePos.x = f.x; mePos.y = f.iy;
+  }
+}
+function endRide(quiet) {
+  if (!RIDE.on) return;
+  const kind = RIDE.kind;
+  RIDE.on = false;
+  RIDE.kind = '';
+  renderRidePill();
+  const f = parkFacilById(kind);
+  if (f) { mePos.x = f.ix; mePos.y = f.iy + 34; }
+  mePos.target = null;
+  if (meEl) meEl.style.zIndex = String(Math.round(mePos.y));
+  updateMeEl();
+  if (!quiet) {
+    toast('내렸어요 — 다른 어트랙션도 타 보세요 🎠');
+    showEmote('👣');
+  }
+}
+function rideSeat(kind, t) {
+  const f = parkFacilById(kind);
+  if (!f) return { x: mePos.x, y: mePos.y, face: 1 };
+  if (kind === 'ferris') {
+    const a = PARK.fwA + RIDE.idx * Math.PI * 2 / 8;
+    const p = parkPoint(f, 380 + 268 * Math.cos(a), 340 + 268 * Math.sin(a) + 26);
+    return { x: p.x, y: p.y, face: Math.cos(a) > 0 ? 1 : -1 };
+  }
+  const a = PARK.mgA + RIDE.idx * Math.PI * 2 / 6;
+  const bob = Math.sin(t * 4.2 + RIDE.idx) * 9;
+  const p = parkPoint(f, 360 + 152 * Math.cos(a), 430 + 152 * 0.34 * Math.sin(a) + bob - 66);
+  return { x: p.x, y: p.y, face: Math.cos(a) >= 0 ? 1 : -1 };
+}
+function stepRide(dt) {
+  RIDE.t += dt;
+  const seat = rideSeat(RIDE.kind, RIDE.t);
+  mePos.x = seat.x;
+  mePos.y = seat.y;
+  mePos.face = seat.face || 1;
+  mePos.moving = false;
+  mePos.target = null;
+  const k = 1 - Math.exp(-9 * dt);
+  cam.x += (mePos.x - cam.x) * k;
+  cam.y += (mePos.y - cam.y) * k;
+  clampCam();
+  applyCam();
+  updateMeEl();
+  if (meEl) meEl.style.zIndex = String(4000 + Math.round(mePos.y));
+}
+function renderRidePill() {
+  const b = $('#ride-pill');
+  if (!b) return;
+  const on = RIDE.on;
+  b.hidden = !on;
+  b.classList.toggle('show', on);
+  const ico = $('#ride-ico'), lbl = $('#ride-label');
+  if (ico) ico.textContent = RIDE.kind === 'merry' ? '🎠' : '🎡';
+  if (lbl) lbl.textContent = (RIDE.kind === 'merry' ? '회전목마' : '대관람차') + ' 내리기';
+  if (on) b.classList.add('show');
+}
+
+/* ==========================================================================
+   7-B-4. 🎯 풍선 다트 (15초 미니게임 · 랭킹)
+   ========================================================================== */
+const DART = { on: false, running: false, score: 0, pops: 0, combo: 0, endsAt: 0, timer: null, raf: 0, spawn: null, field: null, balls: 0 };
+const DART_MS = 15000;
+const DART_COLORS = ['#ff6b8b', '#ffc93c', '#6be3ff', '#b28bff', '#8effa8', '#ff9d5c'];
+function dartRootEl() {
+  let root = $('#dart-root');
+  if (root) return root;
+  root = document.createElement('div');
+  root.id = 'dart-root';
+  root.setAttribute('aria-hidden', 'true');
+  root.innerHTML =
+    '<div class="dart-sky" aria-hidden="true"></div>' +
+    '<div class="dart-top">' +
+    '<div class="dart-hud">' +
+    '<div class="dart-stat time"><span class="k">남은 시간</span><b id="dart-time">15.0</b></div>' +
+    '<div class="dart-stat"><span class="k">점수</span><b id="dart-score">0</b></div>' +
+    '<div class="dart-stat"><span class="k">터뜨림</span><b id="dart-pops">0</b></div>' +
+    '<div class="dart-stat hot"><span class="k">콤보</span><b id="dart-combo">x1</b></div>' +
+    '</div>' +
+    '<button class="aim-quit" type="button" data-act="dart-quit" aria-label="풍선 다트 닫기">✕</button>' +
+    '</div>' +
+    '<div class="dart-field" id="dart-field"></div>' +
+    '<div class="dart-center" id="dart-center"></div>';
+  document.body.appendChild(root);
+  DART.field = $('#dart-field');
+  DART.field.addEventListener('pointerdown', onDartTap, true);
+  return root;
+}
+function dartBestOf(m) {
+  const v = m && m.extra ? Number(m.extra.parkDartBest) : 0;
+  return isFinite(v) && v > 0 ? Math.round(v) : 0;
+}
+function dartRank() {
+  return dedupeMembers(Store.data.members).map(function (m) {
+    return { nick: m.nickname, sc: dartBestOf(m), me: m.id === state.meId };
+  }).filter(function (r) { return r.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 5);
+}
+function dartRankHTML() {
+  const rows = dartRank();
+  if (!rows.length) return '<div class="dart-empty">아직 기록이 없어요 — 첫 1등이 되어 보세요!</div>';
+  return '<div class="dart-rank">' + rows.map(function (r, i) {
+    return '<div class="dart-rank-row' + (i === 0 ? ' top1' : '') + (r.me ? ' me' : '') + '">' +
+      '<span class="no">' + (i === 0 ? '👑' : (i + 1)) + '</span>' +
+      '<span class="nm">' + esc(r.nick) + '</span>' +
+      '<span class="sc">' + fmtNum(r.sc) + '점</span></div>';
+  }).join('') + '</div>';
+}
+function startDartGame() {
+  const me = meMember();
+  if (!me) { toast('먼저 닉네임을 정해 주세요 🙂', 'warn'); openWho(); return; }
+  dartRootEl();
+  const root = $('#dart-root');
+  DART.on = true;
+  root.classList.add('open');
+  root.setAttribute('aria-hidden', 'false');
+  dartShowStart();
+}
+function dartShowStart() {
+  const me = meMember();
+  const c = $('#dart-center');
+  if (!c) return;
+  const h = '<div class="dart-card">' +
+    '<div class="dart-card-ico">🎯</div>' +
+    '<h3>풍선 다트</h3>' +
+    '<p>15초 동안 하늘로 떠오르는 풍선을 터뜨려요.<br><b>작은 풍선일수록 점수가 커요.</b> 연속으로 터뜨리면 콤보 배수!</p>' +
+    '<div class="dart-best"><span>내 최고 <b>' + fmtNum(dartBestOf(me)) + '점</b></span>' +
+    (me && me.extra && me.extra.parkDartPlays ? '<span class="n">도전 ' + fmtNum(me.extra.parkDartPlays) + '회</span>' : '') + '</div>' +
+    '<div class="dart-rank-title">🏆 공원 랭킹 TOP 5</div>' + dartRankHTML() +
+    '<div class="dart-acts">' +
+    '<button class="btn btn-primary btn-block" type="button" data-act="dart-start">도전! 🎯</button>' +
+    '<button class="btn btn-ghost btn-block" type="button" data-act="dart-close">공원으로 돌아가기</button>' +
+    '</div></div>';
+  c.innerHTML = h;
+}
+function beginDart() {
+  dartRootEl();
+  if (DART.running) return;
+  DART.running = true;
+  DART.score = 0;
+  DART.pops = 0;
+  DART.combo = 0;
+  DART.balls = 0;
+  DART.endsAt = performance.now() + DART_MS;
+  const c = $('#dart-center');
+  if (c) c.innerHTML = '';
+  if (DART.field) DART.field.innerHTML = '';
+  updateDartHud();
+  sfx('go');
+  DART.spawn = setInterval(dartSpawn, 360);
+  const tick = function () {
+    if (!DART.running) return;
+    const left = Math.max(0, DART.endsAt - performance.now());
+    const t = $('#dart-time');
+    if (t) t.textContent = (left / 1000).toFixed(1);
+    if (left <= 0) { endDartGame(); return; }
+    DART.raf = requestAnimationFrame(tick);
+  };
+  DART.raf = requestAnimationFrame(tick);
+}
+function dartSpawn() {
+  if (!DART.running || !DART.field) return;
+  const f = DART.field;
+  const w = f.clientWidth || 360;
+  const size = Math.round(30 + Math.random() * 34);
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'dart-balloon';
+  b.style.width = size + 'px';
+  b.style.height = Math.round(size * 1.26) + 'px';
+  b.style.left = (4 + Math.random() * 84).toFixed(1) + '%';
+  b.style.setProperty('--dur', (2.7 + Math.random() * 1.7).toFixed(2) + 's');
+  b.style.setProperty('--sway', (Math.random() * 44 - 22).toFixed(0) + 'px');
+  const col = DART_COLORS[Math.floor(Math.random() * DART_COLORS.length)];
+  b.innerHTML = '<svg viewBox="0 0 40 50" aria-hidden="true">' +
+    '<path d="M20 34 q6 11 -2 15" fill="none" stroke="#cfe0ff" stroke-width="1.6" opacity=".8"/>' +
+    '<ellipse cx="20" cy="20" rx="16" ry="19" fill="' + col + '" stroke="#0a1120" stroke-width="2"/>' +
+    '<ellipse cx="14" cy="13" rx="5" ry="7" fill="#fff" opacity=".45"/>' +
+    '<path d="M20 39 l-4 -4 h8 z" fill="' + col + '" stroke="#0a1120" stroke-width="1.4"/>' +
+    '</svg>';
+  b.dataset.pts = String(Math.max(12, Math.round(40 - size * 0.3)));
+  DART.field.appendChild(b);
+  DART.balls++;
+  setTimeout(function () { if (b.parentNode && b.dataset.popped !== '1') b.parentNode.removeChild(b); }, 5400);
+  if (DART.balls > 120) { DART.balls = 0; if (f.children.length > 24) f.removeChild(f.firstChild); }
+}
+function onDartTap(e) {
+  if (!DART.running) return;
+  const b = e.target && e.target.closest ? e.target.closest('.dart-balloon') : null;
+  if (!b) { DART.combo = 0; sfx('miss'); updateDartHud(); return; }
+  const rect = b.getBoundingClientRect();
+  const fr = DART.field.getBoundingClientRect();
+  const px = rect.left + rect.width / 2 - fr.left;
+  const py = rect.top + rect.height / 2 - fr.top;
+  DART.combo++;
+  const mult = 1 + Math.min(1.5, Math.floor(DART.combo / 5) * 0.5);
+  const pts = Math.round(Number(b.dataset.pts || 12) * mult);
+  DART.score += pts;
+  DART.pops++;
+  b.dataset.popped = '1';
+  b.classList.add('pop');
+  setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 240);
+  dartBurst(px, py);
+  dartPop(px, py, '+' + pts + (mult > 1 ? ' x' + mult : ''));
+  sfx(mult > 1 ? 'bull' : 'hit');
+  updateDartHud();
+}
+function dartBurst(x, y) {
+  const host = DART.field;
+  if (!host) return;
+  const b = document.createElement('div');
+  b.className = 'aim-burst';
+  b.style.left = x + 'px';
+  b.style.top = y + 'px';
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement('i');
+    const a = (Math.PI * 2 * i) / 8;
+    s.style.setProperty('--dx', (Math.cos(a) * 34).toFixed(0) + 'px');
+    s.style.setProperty('--dy', (Math.sin(a) * 34).toFixed(0) + 'px');
+    s.style.background = DART_COLORS[i % DART_COLORS.length];
+    b.appendChild(s);
+  }
+  host.appendChild(b);
+  setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 560);
+}
+function dartPop(x, y, text) {
+  const host = DART.field;
+  if (!host) return;
+  const p = document.createElement('div');
+  p.className = 'aim-pop';
+  p.textContent = text;
+  p.style.left = x + 'px';
+  p.style.top = y + 'px';
+  host.appendChild(p);
+  setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 780);
+}
+function updateDartHud() {
+  const sc = $('#dart-score'), po = $('#dart-pops'), co = $('#dart-combo');
+  if (sc) sc.textContent = fmtNum(DART.score);
+  if (po) po.textContent = String(DART.pops);
+  if (co) co.textContent = 'x' + (1 + Math.min(1.5, Math.floor(DART.combo / 5) * 0.5)).toFixed(1).replace('.0', '');
+}
+function endDartGame() {
+  if (!DART.running) return;
+  DART.running = false;
+  if (DART.spawn) clearInterval(DART.spawn);
+  DART.spawn = null;
+  if (DART.raf) cancelAnimationFrame(DART.raf);
+  DART.raf = 0;
+  if (DART.field) DART.field.innerHTML = '';
+  const me = meMember();
+  const before = dartBestOf(me);
+  const isBest = DART.score > before;
+  const c = $('#dart-center');
+  const sc = DART.score;
+  if (c) {
+    c.innerHTML = '<div class="dart-card">' +
+      '<div class="dart-card-ico">' + (isBest ? '🏆' : '🎈') + '</div>' +
+      '<h3>' + (isBest ? '신기록!' : '수고했어요!') + '</h3>' +
+      '<div class="dart-score-big">' + fmtNum(sc) + '<small>점</small></div>' +
+      '<div class="dart-best"><span>터뜨린 풍선 <b>' + DART.pops + '개</b></span>' +
+      '<span>내 최고 <b>' + fmtNum(Math.max(before, sc)) + '점</b></span></div>' +
+      '<div class="dart-rank-title">🏆 공원 랭킹 TOP 5</div>' + dartRankHTML() +
+      '<div class="dart-acts">' +
+      '<button class="btn btn-primary btn-block" type="button" data-act="dart-again">한 번 더 🎯</button>' +
+      '<button class="btn btn-ghost btn-block" type="button" data-act="dart-close">공원으로 돌아가기</button>' +
+      '</div></div>';
+  }
+  sfx('end');
+  if (!me) return;
+  const ex = {
+    parkDartPlays: (Number(me.extra && me.extra.parkDartPlays) || 0) + 1,
+    parkDartAt: new Date().toISOString()
+  };
+  if (isBest) ex.parkDartBest = sc;
+  Store.saveCharacterExtras(me.id, ex).then(function () {
+    if (isBest) { showEmote('🏆'); toast('🎯 새 기록 ' + fmtNum(sc) + '점! 공원 랭킹에 올랐어요', 'good'); }
+    else toast('🎯 ' + fmtNum(sc) + '점 · 내 최고 ' + fmtNum(before) + '점');
+  }).catch(function () { /* 조용히 */ });
+}
+function closeDart() {
+  DART.running = false;
+  if (DART.spawn) clearInterval(DART.spawn);
+  DART.spawn = null;
+  if (DART.raf) cancelAnimationFrame(DART.raf);
+  DART.raf = 0;
+  const root = $('#dart-root');
+  if (root) { root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); }
+  if (DART.field) DART.field.innerHTML = '';
+  const c = $('#dart-center');
+  if (c) c.innerHTML = '';
+  DART.on = false;
+  renderHud();
+}
+
+/* ==========================================================================
+   7-B-5. 🍭 솜사탕 · 팝콘 가판대 (oni_board "[놀이공원]" 행으로 저장)
+   ========================================================================== */
+const SWEET_TAG = '[놀이공원]';
+const SWEET_SEP = ' ｜ ';
+const SWEET_MENU = [
+  { id: 'candy', name: '솜사탕', ico: '🍭', sub: '구름처럼 폭신' },
+  { id: 'popcorn', name: '팝콘', ico: '🍿', sub: '따끈따끈 갓 튀김' }
+];
+const SWEET_MENU_MAP = {};
+SWEET_MENU.forEach(function (m) { SWEET_MENU_MAP[m.id] = m; });
+const SWEET_QUICK = ['오늘도 신나게! 🎡', '관람차 보고 왔어요', '메리 크리스마스! 🎄', '스쿼드 전에 간식 🔫'];
+const LS_SWEET_SEEN = 'oni_sweet_seen';
+function sweetMenu(id) { return SWEET_MENU_MAP[id] || SWEET_MENU[0]; }
+function isParkPost(b) { return !!b && String(b.message || '').indexOf(SWEET_TAG) === 0; }
+function sweetParse(b) {
+  if (!isParkPost(b)) return null;
+  const rest = String(b.message).slice(SWEET_TAG.length).trim();
+  const parts = rest.split('｜');
+  if (parts.length < 2) return null;
+  const to = String(parts[0] || '').trim();
+  if (!to) return null;
+  return {
+    id: String(b.id || ''),
+    to: to,
+    menu: sweetMenu(String(parts[1] || '').trim()).id,
+    msg: parts.slice(2).join('｜').trim().slice(0, 60),
+    from: String(b.writer || ''),
+    at: String(b.created_at || '')
+  };
+}
+function sweetPosts() {
+  const out = [];
+  (Store.data.board || []).forEach(function (b) { const p = sweetParse(b); if (p) out.push(p); });
+  out.sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+  return out;
+}
+function sweetToMember(m) {
+  if (!m) return [];
+  const k = nickKey(m.nickname);
+  return sweetPosts().filter(function (p) { return nickKey(p.to) === k; });
+}
+function sweetTodayCount() {
+  const t = todayYmd();
+  return sweetPosts().filter(function (p) {
+    const d = new Date(p.at);
+    return !isNaN(d.getTime()) && ymd(d) === t;
+  }).length;
+}
+function sweetText(toNick, menuId, msg) {
+  const to = String(toNick || '').replace(/[｜]/g, ' ').trim();
+  const m = String(msg || '').replace(/[｜]/g, ' ').trim();
+  return SWEET_TAG + ' ' + to + SWEET_SEP + sweetMenu(menuId).id + SWEET_SEP + m;
+}
+function sweetSeenAt() {
+  const v = Number(readLS(LS_SWEET_SEEN));
+  return isFinite(v) ? v : 0;
+}
+function sweetUnread() {
+  const me = meMember();
+  if (!me) return 0;
+  const seen = sweetSeenAt();
+  return sweetToMember(me).filter(function (p) {
+    const t = Date.parse(p.at);
+    return isFinite(t) && t > seen;
+  }).length;
+}
+let SWEET_KNOWN = null;
+function noteParkPosts() {
+  const me = meMember();
+  if (!me) return;
+  const list = sweetToMember(me);
+  if (SWEET_KNOWN === null) {
+    SWEET_KNOWN = {};
+    list.forEach(function (p) { SWEET_KNOWN[p.id] = 1; });
+    return;
+  }
+  const fresh = list.filter(function (p) { return !SWEET_KNOWN[p.id]; });
+  if (!fresh.length) return;
+  fresh.forEach(function (p) { SWEET_KNOWN[p.id] = 1; });
+  const p = fresh[0];
+  toast(sweetMenu(p.menu).ico + ' ' + (p.from || '클랜원') + '님이 ' + sweetMenu(p.menu).name + '을(를) 건넸어요!', 'good');
+  showEmote(sweetMenu(p.menu).ico);
+}
+function sweetSig() {
+  const b = Store.data.board;
+  return (state.meId || '') + '|' + b.length + '|' + (b.length ? String(b[b.length - 1].id) : '') + '|' + Store.data.members.length;
+}
+function renderSweetSheet() {
+  const me = meMember();
+  const pick = SWEET_MENU_MAP[state.sweetPick] ? state.sweetPick : 'candy';
+  const toId = state.sweetTo || '';
+  const others = dedupeMembers(Store.data.members).filter(function (m) { return !me || m.id !== me.id; });
+  const list = sweetPosts().slice(0, 10);
+  let h = '';
+  h += '<div class="sweet-hero">' +
+    '<span class="sweet-hero-ico">🍭</span>' +
+    '<div><h3>솜사탕 &amp; 팝콘 가판대</h3>' +
+    '<p>구름처럼 폭신한 솜사탕, 따끈한 팝콘 한 봉지.<br>나도 받고, 클랜원에게도 건네 보세요.</p>' +
+    '<div class="chips"><span class="chip">오늘 나간 간식 <b>' + sweetTodayCount() + '</b>개</span>' +
+    '<span class="chip gold">내가 받은 <b>' + sweetToMember(me).length + '</b>개</span></div></div></div>';
+  h += '<div class="sweet-picks">' + SWEET_MENU.map(function (m) {
+    return '<button type="button" class="sweet-pick' + (m.id === pick ? ' active' : '') + '" data-act="sweet-pick" data-menu="' + m.id + '">' +
+      '<span class="ico">' + m.ico + '</span><b>' + m.name + '</b><small>' + m.sub + '</small></button>';
+  }).join('') + '</div>';
+  h += '<div class="sweet-form">' +
+    '<label class="sweet-label" for="sweet-to">받는 사람</label>' +
+    '<select id="sweet-to" class="input">' +
+    '<option value="">' + esc(me ? (me.nickname + ' (나)') : '나') + '</option>' +
+    others.map(function (m) {
+      return '<option value="' + esc(m.nickname) + '"' + (nickKey(m.nickname) === nickKey(toId) ? ' selected' : '') + '>' + esc(m.nickname) + '</option>';
+    }).join('') +
+    '</select>' +
+    '<input class="input" id="sweet-msg" maxlength="40" placeholder="한마디 (예: 관람차 보고 왔어요!)" autocomplete="off" aria-label="간식과 함께 건넬 한마디" />' +
+    '<div class="chip-row">' + SWEET_QUICK.map(function (t) {
+      return '<button class="chip-btn" type="button" data-act="sweet-quick" data-text="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join('') + '</div>' +
+    '<button class="btn btn-primary btn-block" type="button" data-act="sweet-send" id="sweet-send">' +
+    sweetMenu(pick).ico + ' ' + sweetMenu(pick).name + ' 뽑기</button>' +
+    '</div>';
+  h += '<div class="sec-title">🍬 오늘의 간식 <span class="hint">누가 누구에게</span></div>';
+  h += '<div class="sweet-list">' + (list.length ? list.map(function (p) {
+    const cm = sweetMenu(p.menu);
+    const meTo = me && nickKey(p.to) === nickKey(me.nickname);
+    return '<div class="sweet-row' + (meTo ? ' me' : '') + '">' +
+      '<span class="ico">' + cm.ico + '</span>' +
+      '<div class="body"><b>' + esc(p.from || '클랜원') + '</b> → <b>' + esc(p.to) + '</b>' +
+      (p.msg ? '<div class="msg">' + esc(p.msg) + '</div>' : '') + '</div>' +
+      '<span class="t">' + esc(fmtRel(p.at)) + '</span></div>';
+  }).join('') : '<div class="empty-state">아직 간식이 없어요 — 첫 솜사탕의 주인공이 되어 보세요 🍭</div>') + '</div>';
+  $('#sheet-body').innerHTML = h;
+}
+function giveSweet() {
+  const me = meMember();
+  if (!me) { toast('먼저 닉네임을 정해 주세요 🙂', 'warn'); openWho(); return; }
+  const menu = sweetMenu(state.sweetPick || 'candy');
+  const sel = $('#sweet-to');
+  const toNick = (sel && sel.value) ? sel.value : me.nickname;
+  const inp = $('#sweet-msg');
+  const msg = (inp ? inp.value : '').trim().slice(0, 40);
+  const btn = $('#sweet-send');
+  if (btn) { btn.disabled = true; btn.textContent = '뽑는 중…'; }
+  const text = sweetText(toNick, menu.id, msg);
+  const tmpId = 'tmp' + Date.now();
+  Store.data.board.push({ id: tmpId, tmp: true, writer: me.nickname, message: text, is_notice: false, created_at: new Date().toISOString() });
+  if (inp) inp.value = '';
+  showEmote(menu.ico);
+  renderSweetSheet();
+  SHEET_SIG.sweet = sweetSig();
+  Store.addBoard(me.nickname, text, false).then(function () {
+    Store.data.board = Store.data.board.filter(function (p) { return p.id !== tmpId; });
+    const mine = nickKey(toNick) === nickKey(me.nickname);
+    toast(menu.ico + (mine ? ' ' + menu.name + '을(를) 받았어요! 맛있겠다 🎡' : ' ' + toNick + '님에게 ' + menu.name + '을(를) 건넸어요!'), 'good');
+    if (state.sheet === 'sweet') { renderSweetSheet(); SHEET_SIG.sweet = sweetSig(); }
+  }).catch(function (err) {
+    Store.data.board = Store.data.board.filter(function (p) { return p.id !== tmpId; });
+    if (state.sheet === 'sweet') { renderSweetSheet(); SHEET_SIG.sweet = sweetSig(); }
+    toast('간식 기록을 남기지 못했어요: ' + (err && err.message ? err.message : err), 'warn');
+  });
+}
+
+/* ---------- 구역 전환 알약 (좌측 상단 광장 스위치 자리) ---------- */
+function updateZonePill() {
+  renderPlazaSwitch();
+}
+
+/* ==========================================================================
    8. 카메라 · 이동 · 터치
    ========================================================================== */
 function layoutView() {
@@ -4402,15 +5839,18 @@ function clampCam() {
 }
 function updateMeEl() {
   if (!meEl || meEl.hidden) return;
-  const key = mePos.x.toFixed(2) + ',' + mePos.y.toFixed(2) + ',' + mePos.face;
+  /* 탑승 중에는 곤돌라/목마와 같은 크기로 — 올라갈수록 작아지지 않게 */
+  const sc = RIDE.on ? RIDE.sc : depthScale(mePos.y);
+  const key = mePos.x.toFixed(2) + ',' + mePos.y.toFixed(2) + ',' + mePos.face + ',' + sc.toFixed(3);
   if (key === meLastKey) return;                  /* 가만히 있을 땐 DOM 안 건드림 */
   meLastKey = key;
   meEl.style.transform = 'translate3d(' + mePos.x.toFixed(1) + 'px,' + mePos.y.toFixed(1) + 'px,0)';
   meEl.style.zIndex = String(Math.round(mePos.y));
-  if (meInner) meInner.style.transform = 'scale(' + depthScale(mePos.y).toFixed(3) + ') translate(-50%,-100%)';
+  if (meInner) meInner.style.transform = 'scale(' + sc.toFixed(3) + ') translate(-50%,-100%)';
   if (meChar) meChar.style.transform = 'scaleX(' + mePos.face + ')';
 }
 function walkTo(x, y, showMark) {
+  if (RIDE.on) { toast('타는 중이에요 — 아래 🎡 내리기 버튼을 눌러 주세요'); return; }
   const me = meMember();
   if (!me) {
     if (!$('#who-root').classList.contains('open')) {
@@ -4449,18 +5889,30 @@ function scheduleStageSave() {
     Store.saveStage(me.id, {
       x: clamp(mePos.x / WORLD.w * 100, 2, 98),
       y: clamp(mePos.y / WORLD.h * 100, 2, 98)
-    }).catch(function () { /* 조용히 */ });
+    }, state.zone).catch(function () { /* 조용히 */ });
   }, 1100);
 }
 function placeMe(initial) {
   const me = meMember();
-  if (me) state.plaza = plazaOfMember(me);
-  if (me && me.stage && me.stage.x != null && me.stage.y != null) {
-    mePos.x = me.stage.x / 100 * WORLD.w;
-    mePos.y = me.stage.y / 100 * WORLD.h;
+  if (me) {
+    state.plaza = plazaOfMember(me);
+    state.zone = memberZone(me);
+  }
+  zoneWorldApply();
+  let pct = null;
+  if (me) {
+    if (state.zone === 'park') {
+      if (me.extra && me.extra.parkX != null && me.extra.parkY != null) pct = { x: me.extra.parkX, y: me.extra.parkY };
+    } else if (me.stage && me.stage.x != null && me.stage.y != null) {
+      pct = { x: me.stage.x, y: me.stage.y };
+    }
+  }
+  if (pct) {
+    mePos.x = pct.x / 100 * WORLD.w;
+    mePos.y = pct.y / 100 * WORLD.h;
   } else {
-    mePos.x = START_POS.x;
-    mePos.y = START_POS.y;
+    mePos.x = state.zone === 'park' ? PARK_START.x : START_POS.x;
+    mePos.y = state.zone === 'park' ? PARK_START.y : START_POS.y;
   }
   const safe = safeStandPos(mePos.x, mePos.y);
   mePos.x = safe.x;
@@ -4481,6 +5933,15 @@ function travelTo(x, y, quiet) {
 }
 
 function step(dt) {
+  if (state.zone === 'park') animatePark(dt);
+  if (RIDE.on) {
+    stepRide(dt);
+    nearTick += dt;
+    if (nearTick > 0.12) { nearTick = 0; updateNear(); }
+    updateMeBubble();
+    drawSnow(dt);
+    return;
+  }
   let vx = 0, vy = 0;
   if (KEYS.size) {
     if (KEYS.has('ArrowLeft') || KEYS.has('KeyA')) vx -= 1;
@@ -4545,6 +6006,12 @@ function startLoop() {
 /* ---------- 근접 입장 알약 ---------- */
 let nearTarget = null;
 function updateNear() {
+  if (RIDE.on) {
+    nearTarget = null;
+    const p0 = $('#enter-pill');
+    if (p0) p0.classList.remove('show');
+    return;
+  }
   let best = null, bd = NEAR_DIST;
   const list = ENT.targets || [];
   for (let i = 0; i < list.length; i++) {
@@ -4583,6 +6050,8 @@ function applyNearClass(t) {
 }
 function enterNear() {
   if (!nearTarget) return;
+  if (state.zone === 'park') { parkEnterNear(nearTarget.id); return; }
+  if (nearTarget.id === 'portal') { enterPark(); return; }
   if (nearTarget.kind === 'house') openModal(nearTarget.memberId);
   else if (nearTarget.id === 'board') openSheet('board');
   else if (nearTarget.id === 'booth') openSheet('check');
@@ -4627,10 +6096,18 @@ function tapHouse(id) {
   if (m2) toast(m2.nickname + '님의 보급상자로 걸어가는 중… 📦');
 }
 function tapFacil(id) {
+  if (state.zone === 'park') { tapParkFacil(id); return; }
   /* 트리는 시설 목록 밖에서 그리는 오브젝트라 먼저 처리 */
   if (id === 'tree') { openWinter('tree'); return; }
   const f = FACIL.filter(function (x) { return x.id === id; })[0];
   if (!f) return;
+  if (id === 'portal') {
+    const dp = Math.hypot(f.ix - mePos.x, f.iy - mePos.y);
+    if (dp < NEAR_DIST) { enterPark(); return; }
+    walkTo(f.ix, f.iy, true);
+    toast('🌀 놀이공원 차원문으로 걸어가는 중…', 'good');
+    return;
+  }
   /* 오락실 · 핫초코 · 눈밭 · 트리는 멀리서 터치해도 바로 열려요 (하단 독과 같은 동작) */
   if (id === 'arcade') { openSheet('arcade'); return; }
   if (id === 'fire') { openWinter('roast'); return; }
@@ -4691,6 +6168,9 @@ function renderHud() {
       (drewToday ? '' : '<span class="badge" style="background:#ff6b6b;box-shadow:0 0 8px rgba(255,107,107,.9)"></span>');
     if (da.innerHTML !== h) da.innerHTML = h;
   }
+  const ml = $('#map-lbl'), mi = $('#map-ico');
+  if (ml) ml.textContent = state.zone === 'park' ? '공원 안내' : '광장 안내';
+  if (mi) mi.textContent = state.zone === 'park' ? '🎡' : '🗺️';
   renderBgmBtn();
   renderPlazaSwitch();
   renderWinterDock();
@@ -4732,7 +6212,8 @@ const SHEET_META = {
   map: { ico: '🗺️', title: '광장 안내' },
   edit: { ico: '🎨', title: '내 보급상자 꾸미기' },
   arcade: { ico: '🎮', title: '배그 오락실' },
-  winter: { ico: '❄️', title: '겨울 놀이' }
+  winter: { ico: '❄️', title: '겨울 놀이' },
+  sweet: { ico: '🍭', title: '솜사탕 · 팝콘 가판대' }
 };
 function openSheet(kind) {
   state.sheet = kind;
@@ -4754,6 +6235,7 @@ function openSheet(kind) {
   else if (kind === 'map') { renderMapSheet(); SHEET_SIG.map = mapSheetSig(); }
   else if (kind === 'edit') renderEditSheet();
   else if (kind === 'arcade') renderArcadeSheet();
+  else if (kind === 'sweet') { renderSweetSheet(); SHEET_SIG.sweet = sweetSig(); }
   else if (kind === 'winter') {
     renderWinterSheet();
     SHEET_SIG.winter = winterSig();
@@ -4991,18 +6473,23 @@ function renderMapSheet() {
   const todayN = all.filter(function (m) { return attendedToday(m.id); }).length;
   const counts = plazaMemberCounts();
   const n = plazaCount();
-  let h = '<div class="map-wrap">' + miniMapSVG() + '</div>';
+  const inPark = state.zone === 'park';
+  let h = inPark
+    ? '<p class="hint" style="margin:0 0 10px">🎡 공원에 있어요 — 지금 놀이공원에 있는 클랜원은 목록에 <b style="color:#ffd6ef">공원</b> 표시가 붙어요.</p>'
+    : '<div class="map-wrap">' + miniMapSVG() + '</div>';
   h += '<div class="map-stats">' +
     '<span class="chip">클랜원 <b>' + all.length + '</b>명</span>' +
     '<span class="chip green">오늘 출석 <b>' + todayN + '</b></span>' +
-    '<span class="chip gold">' + state.plaza + '광장에 <b>' + Object.keys(ENT.houses || {}).length + '</b>채</span>' +
-    '<span class="chip neon">집 자리 <b>' + PLAZA_CAP + '</b>칸 × ' + n + '광장</span>' +
+    '<span class="chip gold">🎡 공원에 <b>' + parkMembers().length + '</b>명</span>' +
+    (inPark ? '' : '<span class="chip neon">집 자리 <b>' + PLAZA_CAP + '</b>칸 × ' + n + '광장</span>') +
     '</div>';
-  h += '<div class="seg" id="map-plaza-tabs">';
-  for (let i = 1; i <= n; i++) {
-    h += '<button type="button" data-act="plaza" data-plaza="' + i + '" class="' + (state.plaza === i ? 'active' : '') + '">' + i + '광장 <b style="font-family:var(--mono);font-size:10px">' + (counts[i] || 0) + '</b></button>';
+  if (!inPark) {
+    h += '<div class="seg" id="map-plaza-tabs">';
+    for (let i = 1; i <= n; i++) {
+      h += '<button type="button" data-act="plaza" data-plaza="' + i + '" class="' + (state.plaza === i ? 'active' : '') + '">' + i + '광장 <b style="font-family:var(--mono);font-size:10px">' + (counts[i] || 0) + '</b></button>';
+    }
+    h += '</div>';
   }
-  h += '</div>';
   h += '<div class="search-wrap"><input class="input" id="map-search" type="search" inputmode="search" placeholder="닉네임 검색 (100명까지)" autocomplete="off" value="' + esc(state.query) + '" aria-label="클랜원 닉네임 검색" />' +
     '<button class="search-clear" id="map-clear" type="button" data-act="search-clear" aria-label="검색어 지우기"' + (state.query ? '' : ' hidden') + '>✕</button></div>';
   h += '<div class="filter-row">' +
@@ -5021,13 +6508,14 @@ function mapListHTML() {
     const mine = m.id === state.meId;
     const p = plazaOfMember(m);
     const here = p === state.plaza;
+    const inParkM = memberZone(m) === 'park';
     return '<div class="map-row' + (mine ? ' me' : '') + '">' +
       '<span class="dot" style="background:' + themeDot(m) + '"></span>' +
       '<div class="who"><div class="nm"><span class="n">' + esc(m.nickname) + '</span>' +
       (m.role === 'leader' ? '<span>👑</span>' : (m.role === 'officer' ? '<span>🎖</span>' : '')) +
       (mine ? '<span class="chip gold" style="padding:0 5px;font-size:9px">나</span>' : '') +
       (attendedToday(m.id) ? '<span class="chip green" style="padding:0 5px;font-size:9px">출석</span>' : '') +
-      '</div><div class="sub"><span class="chip' + (here ? ' neon' : '') + '" style="padding:0 5px;font-size:9px">' + p + '광장 · ' + memberNo(m.id) + '번</span> ' +
+      '</div><div class="sub"><span class="chip' + (inParkM ? '' : (here ? ' neon' : '')) + '" style="padding:0 5px;font-size:9px' + (inParkM ? ';background:rgba(255,110,190,.16);border-color:rgba(255,150,210,.4);color:#ffd6ef' : '') + '">' + (inParkM ? '🎡 공원' : (p + '광장 · ' + memberNo(m.id) + '번')) + '</span> ' +
       esc(m.status_msg || '상태메시지 없음') + '</div></div>' +
       '<div class="acts">' +
       '<button class="btn btn-sm" type="button" data-act="goto" data-id="' + esc(m.id) + '">' + (here ? '바로 이동' : p + '광장으로') + '</button>' +
@@ -5319,24 +6807,38 @@ let PLAZA_SW_SIG = '';
 function renderPlazaSwitch() {
   const box = $('#plaza-switch');
   if (!box) return;
-  const n = plazaCount();
-  const counts = plazaMemberCounts();
   const total = dedupeMembers(Store.data.members).length;
-  const me = meMember();
-  const mine = me ? plazaOfMember(me) : 0;
+  const inPark = parkMembers().length;
   let h = '';
-  for (let i = 1; i <= n; i++) {
-    const on = state.plaza === i;
-    h += '<button type="button" data-act="plaza" data-plaza="' + i + '"' +
-      (on ? ' class="active"' : '') + ' aria-pressed="' + (on ? 'true' : 'false') + '"' +
-      ' title="' + i + '광장 — 클랜원 ' + (counts[i] || 0) + '명">' +
-      '<span>' + i + '광장</span><span class="n">' + (counts[i] || 0) + '</span>' +
-      (mine === i ? '<span class="n" style="color:#5ee1a0">●</span>' : '') +
-      '</button>';
+  if (state.zone === 'park') {
+    /* 놀이공원 — 현재 위치 표시 + 광장으로 돌아가기 */
+    h += '<button type="button" class="zone-back" data-act="zone-exit" title="🌀 겨울 광장(1·2광장)으로 돌아가기">' +
+      '<span>🌀</span><span>겨울 광장으로</span></button>';
+    h += '<span class="zone-now" aria-current="true" title="지금 놀이공원 ONI 랜드에 있어요">' +
+      '<span>🎡</span><span>ONI 랜드</span><span class="n">' + inPark + '</span></span>';
+    h += '<span class="total" title="클랜원 총 ' + total + '명 · 8초마다 자동 갱신">' +
+      '<span class="live-dot"></span>👥 <b>' + total + '</b>명</span>';
+  } else {
+    const n = plazaCount();
+    const counts = plazaMemberCounts();
+    const me = meMember();
+    const mine = me ? plazaOfMember(me) : 0;
+    for (let i = 1; i <= n; i++) {
+      const on = state.plaza === i;
+      h += '<button type="button" data-act="plaza" data-plaza="' + i + '"' +
+        (on ? ' class="active"' : '') + ' aria-pressed="' + (on ? 'true' : 'false') + '"' +
+        ' title="' + i + '광장 — 클랜원 ' + (counts[i] || 0) + '명">' +
+        '<span>' + i + '광장</span><span class="n">' + (counts[i] || 0) + '</span>' +
+        (mine === i ? '<span class="n" style="color:#5ee1a0">●</span>' : '') +
+        '</button>';
+    }
+    /* 🌀 놀이공원 빠른 전환 */
+    h += '<button type="button" class="zone-go" data-act="zone-enter" title="🌀 놀이공원 차원문 — ONI 랜드로">' +
+      '<span>🎡</span><span>놀이공원</span>' + (inPark ? '<span class="n">' + inPark + '</span>' : '') + '</button>';
+    /* 실시간 총 인원 — 8초 자동 갱신으로 바로바로 바뀝니다 */
+    h += '<span class="total" title="클랜원 총 ' + total + '명 · 8초마다 자동 갱신">' +
+      '<span class="live-dot"></span>👥 <b>' + total + '</b>명</span>';
   }
-  /* 실시간 총 인원 — 8초 자동 갱신으로 바로바로 바뀝니다 */
-  h += '<span class="total" title="클랜원 총 ' + total + '명 · 8초마다 자동 갱신">' +
-    '<span class="live-dot"></span>👥 <b>' + total + '</b>명</span>';
   if (h === PLAZA_SW_SIG) return;          /* 숫자가 그대로면 DOM 그리지 않음 */
   PLAZA_SW_SIG = h;
   box.innerHTML = h;
@@ -7555,7 +9057,7 @@ const ODEN_QUICK = ['국물 한 잔 하고 가세요 🥣', '오늘도 화이팅
 function odenMenu(id) { return ODEN_MENU_MAP[id] || ODEN_MENU[0]; }
 function isOdenPost(b) { return !!b && String(b.message || '').indexOf(ODEN_TAG) === 0; }
 /* 활동 기록(핫초코 · 오뎅바)은 게시판 · 말풍선에 올리지 않습니다 */
-function isSidePost(b) { return isHotPost(b) || isOdenPost(b); }
+function isSidePost(b) { return isHotPost(b) || isOdenPost(b) || isParkPost(b); }
 /* "[오뎅바] 메뉴 | 한마디" → { id, menu, msg, from, at } */
 function odenParse(b) {
   if (!isOdenPost(b)) return null;
@@ -9438,6 +10940,7 @@ function doCheckIn() {
 function travelToMember(id) {
   const m = Store.memberById(id);
   if (!m) return;
+  if (state.zone === 'park') exitPark(true);      /* 공원에서 광장으로 먼저 */
   const p = plazaOfMember(m);
   closeSheet();
   if (p !== state.plaza) switchPlaza(p, true);
@@ -9458,7 +10961,7 @@ function travelToMember(id) {
    ========================================================================== */
 /* 8초 자동 갱신 때 시트를 무조건 다시 그리면 입력 중인 글·스크롤이 날아가므로,
    내용이 실제로 바뀜 때만 다시 그립니다. */
-const SHEET_SIG = { check: '', board: '', map: '', edit: '', winter: '' };
+const SHEET_SIG = { check: '', board: '', map: '', edit: '', winter: '', sweet: '' };
 function checkSheetSig() {
   return [state.rankMode || '', state.meId || '', Store.data.attendance.length, todayYmd()].join('|');
 }
@@ -9474,6 +10977,7 @@ function mapSheetSig() {
 function renderAll() {
   refreshAttSet();
   noteHotPosts();
+  noteParkPosts();
   if (state.plaza > plazaCount()) state.plaza = 1;
   renderHud();
   buildEntities();
@@ -9498,6 +11002,14 @@ function renderAll() {
     }
   }
   else if (state.sheet === 'edit') { if (!state.dirty && state.draft) { syncEditorState(); renderPreview(); } }
+  else if (state.sheet === 'sweet') {
+    const sig = sweetSig();
+    if (sig !== SHEET_SIG.sweet) {
+      const ae2 = document.activeElement;
+      const busy2 = !!(ae2 && ae2.tagName === 'INPUT' && ae2.closest && ae2.closest('#sheet-body'));
+      if (!busy2) { SHEET_SIG.sweet = sig; renderSweetSheet(); }
+    }
+  }
   else if (state.sheet === 'winter') {
     const sig = winterSig();
     if (sig !== SHEET_SIG.winter) {
@@ -9598,6 +11110,22 @@ function bindEvents() {
     }
     else if (act === 'tree-save') { hangTree(); }
     else if (act === 'tree-off') { unhangTree(); }
+    else if (act === 'zone-enter') { enterPark(); }
+    else if (act === 'zone-exit') { exitPark(); }
+    else if (act === 'ride-off') { endRide(); }
+    else if (act === 'dart-start') { beginDart(); }
+    else if (act === 'dart-again') { beginDart(); }
+    else if (act === 'dart-quit' || act === 'dart-close') { closeDart(); }
+    else if (act === 'sweet-pick') {
+      state.sweetPick = SWEET_MENU_MAP[t.dataset.menu] ? t.dataset.menu : 'candy';
+      renderSweetSheet();
+      SHEET_SIG.sweet = sweetSig();
+    }
+    else if (act === 'sweet-quick') {
+      const si = $('#sweet-msg');
+      if (si) { si.value = t.dataset.text || ''; si.focus(); }
+    }
+    else if (act === 'sweet-send') { giveSweet(); }
     else if (act === 'plaza') { switchPlaza(Number(t.dataset.plaza)); }
     else if (act === 'aim-start') { startAimGame(); }
     else if (act === 'aim-quit') { endAimGame(true); }
@@ -9675,6 +11203,12 @@ function bindEvents() {
       if (!state.treeDraft) state.treeDraft = { kind: 'star', msg: '' };
       state.treeDraft.msg = String(t.value || '').replace(/\s+/g, ' ').trim().slice(0, TREE_MSG_MAX);
     }
+  });
+
+  root.addEventListener('change', function (e) {
+    const t = e.target;
+    if (!t || !t.id) return;
+    if (t.id === 'sweet-to') state.sweetTo = String(t.value || '');
   });
 
   /* 폼 제출 */
@@ -9794,7 +11328,8 @@ function bindEvents() {
       armAudio();
     }
     if (e.key === 'Escape') {
-      if ($('#aim-root') && $('#aim-root').classList.contains('open')) endAimGame(true);
+      if ($('#dart-root') && $('#dart-root').classList.contains('open')) closeDart();
+      else if ($('#aim-root') && $('#aim-root').classList.contains('open')) endAimGame(true);
       else if ($('#who-root').classList.contains('open')) closeWho();
       else if ($('#modal-root').classList.contains('open')) closeModal();
       else if (state.sheet) closeSheet();
@@ -9916,6 +11451,7 @@ function buildWorld() {
   if (camEl) { camEl.style.width = WORLD.w + 'px'; camEl.style.height = WORLD.h + 'px'; }
   const bg = $('#world-bg');
   if (bg) bg.innerHTML = worldBgSVG();
+  RENDERED_ZONE = 'plaza';
   layoutView();
   cam.x = START_POS.x;
   cam.y = START_POS.y;
@@ -9940,6 +11476,16 @@ function boot() {
     renderBgmBtn();
     if (!meMember()) setTimeout(openWho, 520);
     setTimeout(function () { hideHint(); }, 9000);
+    /* 처음 한 번 — 새로 생긴 놀이공원 차원문 안내 */
+    if (!readLS(LS_PARK_HINT)) {
+      setTimeout(function () {
+        const mm = meMember();
+        if (mm && state.zone === 'plaza') {
+          toast('🌀 광장 왼쪽에 놀이공원 차원문이 생겼어요 — 가까이 가서 입장!', 'good', 4800);
+          rememberParkHint();
+        }
+      }, 3400);
+    }
   }).catch(function (err) {
     renderAll();
     startLoop();
